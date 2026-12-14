@@ -1,0 +1,113 @@
+{
+  "nodes": [
+    {
+      "color": "#22d3ee",
+      "id": 1,
+      "kind": "folder",
+      "name": "KORVIL APP",
+      "note": "App pronto pra clientes",
+      "parentId": null,
+      "sortOrder": 0
+    },
+    {
+      "color": "#22d3ee",
+      "id": 2,
+      "kind": "folder",
+      "name": "ALFA",
+      "note": "Primeiro e primário — a semente: criações e invenções",
+      "parentId": 1,
+      "sortOrder": 0
+    },
+    {
+      "color": "#2dd4bf",
+      "id": 10,
+      "kind": "folder",
+      "name": "Laboratório",
+      "note": "Onde o Cientista pesquisa e o Inventor prototipa",
+      "parentId": 2,
+      "sortOrder": 0
+    },
+    {
+      "color": "#38bdf8",
+      "id": 11,
+      "kind": "folder",
+      "name": "Fluxo / Vision",
+      "note": "Imagens, vídeos e arquivos da visão da marca",
+      "parentId": 7,
+      "sortOrder": 0
+    },
+    {
+      "color": "#38bdf8",
+      "id": 12,
+      "kind": "folder",
+      "name": "SDK",
+      "note": "Códigos e prompts — GitHub e pastas locais",
+      "parentId": 3,
+      "sortOrder": 0
+    },
+    {
+      "color": "#38bdf8",
+      "id": 3,
+      "kind": "folder",
+      "name": "S.O.K.",
+      "note": "Sistema Operacional KORVIL",
+      "parentId": 1,
+      "sortOrder": 1
+    },
+    {
+      "color": "#818cf8",
+      "id": 5,
+      "kind": "folder",
+      "name": "K-A.I — Kai",
+      "note": "Arquiteto · Todas as IA",
+      "parentId": null,
+      "sortOrder": 1
+    },
+    {
+      "color": "#818cf8",
+      "id": 6,
+      "kind": "folder",
+      "name": "K-B.D",
+      "note": "Engenheiro · KORVIL Banco de Dados",
+      "parentId": 1,
+      "sortOrder": 2
+    },
+    {
+      "color": "#818cf8",
+      "id": 7,
+      "kind": "folder",
+      "name": "K-O.R — Core",
+      "note": "Construtor · Todas as IA de vídeo, imagens etc",
+      "parentId": 1,
+      "sortOrder": 3
+    },
+    {
+      "color": "#f5b942",
+      "id": 8,
+      "kind": "folder",
+      "name": "FORJA",
+      "note": "A máquina que gera e instala as criações",
+      "parentId": 1,
+      "sortOrder": 4
+    },
+    {
+      "color": "#f5b942",
+      "id": 9,
+      "kind": "folder",
+      "name": "ÔMEGA",
+      "note": "Por último — a conclusão final das criações",
+      "parentId": 8,
+      "sortOrder": 8
+    }
+  ],
+  "attachments": [
+    {
+      "createdAt": "2026-12-08T18:28:20.386Z",
+      "id": 1,
+      "mimeType": "image/png",
+      "name": "imagem-editada (1).png",
+      "nodeId": 8,
+      "sizeBytes": 129636
+    }
+  ]
+}
