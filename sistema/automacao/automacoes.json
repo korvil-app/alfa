@@ -1,0 +1,10 @@
+{
+ "ia": "Alfa",
+ "automacoes": [
+  {
+   "nome": "backup automático de cada criação nova",
+   "quando": "sempre, em segundo plano",
+   "salva": "memoria/memoria.json"
+  }
+ ]
+}

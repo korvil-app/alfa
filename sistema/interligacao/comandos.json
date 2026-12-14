@@ -1,0 +1,17 @@
+{
+ "ia": "Alfa",
+ "meus_comandos": [
+  "guardar criação",
+  "ver origem",
+  "fazer backup"
+ ],
+ "chamo": {
+  "voz": "K-ONVERSA",
+  "visao": "K-O.R",
+  "clonar": "K-LONE",
+  "concluir": "Ômega",
+  "fonte": "Alfa",
+  "sistema": "S.O.K."
+ },
+ "regra": "não duplicar função de outra IA; chamar o comando dela"
+}
