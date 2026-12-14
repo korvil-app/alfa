@@ -149,7 +149,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 14px 40px;color:var(--muted);fon
 @media(prefers-reduced-motion:reduce){.anim-spin,.anim-bob,.anim-blink{animation:none}}
 @media print{body{background:#fff;color:#000}.topbar,.controls,.coverbtns,.pagebtns,.closeX{display:none!important}.card,.page{border-color:#999;background:#fff;color:#000}}
 </style>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#050510"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script></head>
 <body>
 
 <!-- TOPO SIMPLES — baixar já atualizado, copiar, voz. Só isso. -->
@@ -785,5 +785,11 @@ persistir();
 </script>
 <style id="korvil-pasta-mae-css">#korvil-pasta-mae{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:99999;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:96vw;padding:8px;border:1px solid #00e5ff;border-radius:16px;background:rgba(3,6,20,.92);box-shadow:0 0 18px rgba(0,229,255,.45);font-family:system-ui,sans-serif}
 #korvil-pasta-mae a,#korvil-pasta-mae button{color:#dff8ff;background:#101a3d;border:1px solid #762ed0;border-radius:999px;padding:7px 11px;font-size:12px;text-decoration:none;cursor:pointer}
-#korvil-pasta-mae a:hover,#korvil-pasta-mae button:hover{background:#1d2a63}</style><nav id="korvil-pasta-mae" aria-label="Pastas mãe KORVIL"><a href="../">⌂ Alfa (raiz)</a><a href="logotipo/">Logotipo do Estruturário</a><a href="logotipos-das-ias/">Logotipos das IAs</a><a href="texto-original/">Texto original</a><a href="mundo-korvil/">Mundo KORVIL</a><a href="../logotipo/">Logotipo do Alfa</a><a href="../alfa-estrutura/">Alfa Estrutura</a></nav></body>
+#korvil-pasta-mae a:hover,#korvil-pasta-mae button:hover{background:#1d2a63}</style><nav id="korvil-pasta-mae" aria-label="Pastas mãe KORVIL"><a href="../">⌂ Alfa (raiz)</a><a href="logotipo/">Logotipo do Estruturário</a><a href="logotipos-das-ias/">Logotipos das IAs</a><a href="texto-original/">Texto original</a><a href="mundo-korvil/">Mundo KORVIL</a><a href="../logotipo/">Logotipo do Alfa</a><a href="../alfa-estrutura/">Alfa Estrutura</a></nav><button id="korvil-instalar-app" style="display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:2147483647;background:linear-gradient(135deg,#762ed0,#00b8d9);color:#fff;border:0;border-radius:999px;padding:11px 18px;font:700 15px system-ui,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer">Instalar app</button>
+<script>(function(){var p=null,b=document.getElementById('korvil-instalar-app');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;b.style.display='block';
+if(location.search.indexOf('instalar')>=0){b.textContent='Toque para instalar o app';b.style.fontSize='17px';}});
+b.onclick=function(){if(p){p.prompt();p.userChoice.then(function(){b.style.display='none';});}};
+addEventListener('appinstalled',function(){b.style.display='none';});})();</script>
+</body>
 </html>
