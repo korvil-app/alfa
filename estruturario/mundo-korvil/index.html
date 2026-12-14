@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>MUNDO KORVIL</title>
+<style>*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#2a1060,#05060f 60%);color:#eef4ff;font-family:system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+header{padding:14px 16px 8px;text-align:center}h1{margin:0;font-size:clamp(22px,5vw,40px);letter-spacing:.04em;text-shadow:0 0 18px #762ed0,0 0 8px #00e5ff}header p{color:#a9bce8;margin:6px 0 0}
+main{flex:1;overflow:auto;padding:12px 14px 92px;max-width:1100px;width:100%;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:rgba(13,18,38,.92);border:1px solid #26356e;border-radius:18px;padding:14px;text-align:center;box-shadow:0 0 16px rgba(118,46,208,.35)}
+.card img,.card video{width:100%;max-height:52dvh;object-fit:contain;border-radius:14px;background:#000}
+.card h2{font-size:18px;margin:10px 0 4px}.card p{color:#a9bce8;font-size:14px;line-height:1.5}
+.btn{display:inline-block;margin:4px;color:#dff8ff;background:#101a3d;border:1px solid #00e5ff;border-radius:999px;padding:8px 13px;font-size:13px;text-decoration:none;cursor:pointer}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(13,18,38,.92);border:1px solid #26356e;border-radius:16px;padding:16px;line-height:1.65;font-size:15px}
+</style></head><body><header><h1>MUNDO KORVIL</h1><p>A história do mundo KORVIL — Temporada 1.</p></header><main><section class="card"><h2>Anime • Série • Livro • Filme — um mundo só</h2>
+<p>A história do mundo KORVIL contada como anime, episódio por episódio, cena por cena — com os vídeos reais dos Criados quando eles aparecem. Quem pensa é o Kai, sem voz; quem fala pelo mundo é a Conversa. A mesma história é o livro, a série e o filme do mundo: um mundo só.</p>
+<p><b>Temporada 1 — 10 episódios, 50 cenas.</b> A história vive dentro do Estruturário completo, na mesma página, sem separar.</p>
+<a class="btn" href="../#historia">▶ Abrir a história no Estruturário completo</a>
+<a class="btn" href="../">Abrir o Estruturário completo</a></section></main>
+<style id="korvil-pasta-mae-css">#korvil-pasta-mae{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:99999;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:96vw;padding:8px;border:1px solid #00e5ff;border-radius:16px;background:rgba(3,6,20,.92);box-shadow:0 0 18px rgba(0,229,255,.45);font-family:system-ui,sans-serif}
+#korvil-pasta-mae a,#korvil-pasta-mae button{color:#dff8ff;background:#101a3d;border:1px solid #762ed0;border-radius:999px;padding:7px 11px;font-size:12px;text-decoration:none;cursor:pointer}
+#korvil-pasta-mae a:hover,#korvil-pasta-mae button:hover{background:#1d2a63}</style><nav id="korvil-pasta-mae" aria-label="Pastas mãe KORVIL"><a href="../">⌂ Estruturário</a><a href="../logotipo/">Logotipo</a><a href="../logotipos-das-ias/">Logotipos das IAs</a><a href="../texto-original/">Texto original</a><a href="../../">⌂ Alfa (raiz)</a><button type="button" onclick="korvilBaixar()">⬇ BAIXAR ARQUIVO COMPLETO</button><button type="button" onclick="korvilCopiar()">COPIAR CÓDIGO COMPLETO</button></nav><script id="korvil-pasta-mae-js">function korvilCodigo(){return '<!DOCTYPE html>\n'+document.documentElement.outerHTML}
+function korvilBaixar(){var b=new Blob([korvilCodigo()],{type:'text/html;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(document.title||'pagina-korvil')+'.html';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+async function korvilCopiar(){try{await navigator.clipboard.writeText(korvilCodigo());alert('Código completo copiado.')}catch(e){var t=document.createElement('textarea');t.value=korvilCodigo();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert('Código completo copiado.')}}</script></body></html>
