@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loop Automático de Prompts — KORVIL</title><style>body{background:#05030d;color:#e8f6ff;font-family:system-ui;margin:0;padding:20px}h1{color:#37e6ff}button,input{font-size:16px;padding:10px 14px;border-radius:10px;border:1px solid #7b2ff7;background:#14092b;color:#fff}pre{background:#0b0620;border:1px solid #37e6ff55;border-radius:12px;padding:14px;white-space:pre-wrap}</style></head>
+<body><h1>Loop Automático de Prompts do KORVIL</h1>
+<p>Kai cria prompt masters → cada IA cria prompts/funções/criações → K-B.D comandos/códigos multilinguagem + K-O.D → S.O.K. controla → Forja cria → Ômega executa/finaliza → volta Alfa/Estruturário → clientes só com seleção do dono no Ômega.</p>
+<input id="ideia" size="40" placeholder="Ideia ou prompt para rodar o loop"> <button onclick="rodar()">Rodar loop</button>
+<button onclick="baixar()">Baixar registro</button> <button onclick="copiar()">Copiar registro</button>
+<pre id="saida">Pronto.</pre><script>
+const IAS=["K-A.I", "K-B.D", "K-O.R", "SISTEMA K", "K-TP", "K-AFORTUNADO", "K-ALMA", "S.O.K.", "Alfa", "Ômega", "Forja", "K.L", "K-OMFOME", "K-ONVERSA", "K-EDITOR", "K-LONE", "K-O.D"];let registro="";
+function rodar(){const ideia=document.getElementById('ideia').value||'evoluir o KORVIL';const linhas=[];
+linhas.push('[K-A.I/Kai] capturou e testou: "'+ideia+'"');
+IAS.forEach(ia=>linhas.push('['+ia+'] prompt master gerou prompt/função/criação própria'));
+linhas.push('[K-B.D] comandos/códigos: Node, Python, JavaScript, TypeScript, HTML/CSS, Java, Kotlin, Swift, C, C++, C#, Go, Rust, PHP, Ruby, SQL, Bash e K-O.D');
+linhas.push('[S.O.K.] controlou regras/fluxos/distribuição');linhas.push('[Forja] criou/montou/gerou');
+linhas.push('[Ômega] executou tudo e fez a finalização total');
+linhas.push('[Alfa+Estruturário] registro primário guardado; Prompt Master Universal atualizado');
+linhas.push('[Ômega→Clientes] aguardando seleção do dono no botão da central do Ômega');
+registro=linhas.join('\n');document.getElementById('saida').textContent=registro;
+localStorage.setItem('korvil-loop-registro',registro);}
+function baixar(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([registro],{type:'text/plain'}));a.download='registro-loop-korvil.txt';a.click();}
+function copiar(){navigator.clipboard&&navigator.clipboard.writeText(registro);}
+const salvo=localStorage.getItem('korvil-loop-registro');if(salvo){registro=salvo;document.getElementById('saida').textContent=salvo;}
+</script></body></html>
