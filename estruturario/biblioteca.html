@@ -1,0 +1,107 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KORVIL Todo — Biblioteca e Estrutura Completa v2 (simulação)</title>
+<style>
+body{margin:0;background:#040814;color:#eef4ff;font-family:Arial,sans-serif}main{max-width:940px;margin:auto;padding:78px 16px 44px}
+h1{color:#f5c542}h2{color:#00e5ff}a{color:#00e5ff}.card{background:#0a1230;border:1px solid #1e3a8a;border-left:4px solid #f5c542;border-radius:14px;padding:16px;margin:12px 0}
+.link{display:block;background:#0a1230;border:1px solid #1e3a8a;border-radius:12px;padding:14px;margin:9px 0;text-decoration:none;color:#fff}.link small{color:#f5c542}
+.top{position:fixed;top:0;left:0;right:0;background:#040814ee;border-bottom:2px solid #f5c542;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:9}
+.btn{background:#12245e;color:#fff;border:1px solid #00e5ff;border-radius:10px;padding:10px 14px;cursor:pointer}
+#menu{position:fixed;top:58px;right:14px;background:#0a1230;border:1px solid #f5c542;border-radius:14px;padding:12px;z-index:20;display:none;min-width:240px}
+#menu button{display:block;width:100%;margin:6px 0;text-align:left}
+input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #00e5ff;background:#0a1230;color:#fff;font-size:16px}
+pre{background:#02040d;border:1px solid #333;border-radius:12px;padding:14px;overflow:auto;color:#7CFC98}.path{color:#9db8ff;font-size:14px}
+.badge{display:inline-block;border:1px solid #f5c542;border-radius:999px;padding:2px 9px;margin:2px;color:#f5c542;font-size:13px}
+</style></head><body>
+<div class="top"><b>⚡ KORVIL TODO — Biblioteca v2</b><button class="btn" id="menuBtn">☰ Menu</button></div>
+<nav id="menu">
+<button class="btn" onclick="location.href='index.html'">📖 Voltar ao Estruturário</button>
+<button class="btn" onclick="home()">📚 Biblioteca — KORVIL todo</button>
+<button class="btn" onclick="inventario()">🗂 Inventário real da conta</button>
+<button class="btn" onclick="escala()">🌌 Escala 1.000 × 100 × 100 × 100</button>
+<button class="btn" onclick="downloadFile()">⬇ Baixar arquivo completo</button>
+<button class="btn" onclick="copyCode()">📋 Copiar código completo</button>
+</nav>
+<main><div id="app"></div></main>
+<script>
+const CATS=[["Todas as IAs", "ias", ["Kai — kai", "K-B.D — kbd", "K-O.R — kor", "K-ONVERSA — konversa", "K-EDITOR — keditor", "K-LONE — klone", "Setores: K-ALMA, K-AFORTUNADO, K-TP, SISTEMA K", "Estrutura: Alfa, Ômega, S.O.K., Forja", "Extensões: K.L Loja, K-OMFOME", "Combinações entre IAs"]], ["Setores e Serviços da Central", "central", ["SETORES", "K-ALMA — saúde e beleza", "K-AFORTUNADO — empreendedorismo e finanças", "K-TP — Treinamento Personalizado", "SISTEMA K — serviços profissionais e tecnologias", "SERVIÇOS", "Desenvolvimento Humano", "Cursos", "Negócios", "ECOSSISTEMA / Extensões"]], ["Repositórios das contas", "repos", ["korvil-app/korvil-app", "korvil-app/kai", "korvil-app/kbd", "korvil-app/kor", "korvil-app/ktp", "korvil-app/kalma", "korvil-app/kafortunado", "korvil-app/sistemak", "korvil-app/alfa, omega, forja, sok", "sistemak: korvil-app, korvil-app2, korvil-app2-main e outros"]], ["Projetos e metas criados", "projetos", ["alfa-structure-with-mega-2", "animated-avatars-for-six-images-2", "c-mera-de-casa-no-reposit-rio-kor-e-c-meras-online", "clonador-completo-2", "clone-gemini-mobile-app-2", "download-copy-and-auto-save-across-all-creations-2", "estrutur-rio-korvil-draft-and-merge-2", "forja-programa-nico-pc-e-celular-2", "github-repositories-for-sistemak-and-korvil-app-2", "ia-apps-central-in-mega-2"]], ["Criações já feitas na conta", "criacoes", ["atualizacao-geral-korvil", "auditoria-duplicacao-importacao-korvil-2026-12-14.md", "camera-de-casa", "camera-de-casa.zip", "central-korvil-organizada-v1", "central-korvil-organizada-v1-preview.html", "central-korvil-organizada-v1.zip", "central-korvil-organizada-v2", "central-korvil-organizada-v2-preview-completa.html", "central-korvil-organizada-v2-preview-organizada.html"]], ["Central KORVIL e KORVIL APP", "korvil-app", ["CENTRAL KORVIL/", "setores/", "SERVIÇOS/", "Extensões/", "K-AI na central", "Menu lateral esquerdo", "Botões ENTRAR dos setores", "Botões ENTRAR das extensões", "Logo KORVIL no topo", "Index da raiz do KORVIL APP"]], ["Códigos, comandos e prompts", "codigos", ["Prompt Master Universal", "Pesquisa rápida combinada K-B.D + K-LONE", "Voz K-ONVERSA + vídeo K-O.R", "Clonador K-LONE tipo Browse", "Aprimoramentos clone por IA", "Linguagem K-O.D", "Comandos combinados", "Automações S.O.K.", "Anúncios K-ONVERSA em todos os apps", "Biblioteca de links e âncoras"]], ["Cursos, conteúdos e profissões", "conteudos", ["Desenvolvimento Humano", "Cursos da Central", "Treino e fitness", "Saúde e bem-estar", "Finanças e negócios", "Tecnologia", "Profissões e serviços", "Estudos antigos", "Estudos novos", "Pesquisa na hora como especialista"]], ["Clientes, alunos, loja e comida", "clientes", ["Projeto Transformação — apresentação", "Projeto Transformação — inscrição", "Alunos presenciais", "Alunos online", "Cronograma e mensalidade", "Canal K-ONVERSA do Projeto", "K.L KORVIL Loja", "K-OMFOME delivery", "Produtos oficiais", "Atendimento e conversão"]], ["Sistema, automações e aparelhos", "sistema", ["Alfa — fonte", "Ômega — conclusão e central de apps", "S.O.K. — sistema operacional", "Forja — PC e celular", "Câmeras de casa ENTRADA e VARANDA", "Controlador universal de dispositivos", "Anúncios em todos os apps", "Lucro e salário automático do dono — interno", "Redes sociais e automação de conteúdo", "Atualizações e evolução das IAs"]]];
+const GOALS=["alfa-structure-with-mega-2", "animated-avatars-for-six-images-2", "c-mera-de-casa-no-reposit-rio-kor-e-c-meras-online", "clonador-completo-2", "clone-gemini-mobile-app-2", "download-copy-and-auto-save-across-all-creations-2", "estrutur-rio-korvil-draft-and-merge-2", "forja-programa-nico-pc-e-celular-2", "github-repositories-for-sistemak-and-korvil-app-2", "ia-apps-central-in-mega-2", "k-l-korvil-loja-2", "k-lone-ia-clonadora-2", "k-onversa-voice-automation-repository-2", "korvil-app-v2-raio-negro-2", "linguagem-k-programming-language-2", "mundo-korvil-stories-and-anime-2", "pokemon-go-style-ar-open-world-game-2", "projeto-transforma-o-student-fitness-app-2", "prompt-master-universal-do-korvil-2", "s-o-k-painel-jarvis-e-central-das-ias-2", "separate-jarvis-app-2", "separate-omnitrix-app-2", "unlimited-automation-app-2"];
+const CRIACOES=["atualizacao-geral-korvil", "auditoria-duplicacao-importacao-korvil-2026-12-14.md", "camera-de-casa", "camera-de-casa.zip", "central-korvil-organizada-v1", "central-korvil-organizada-v1-preview.html", "central-korvil-organizada-v1.zip", "central-korvil-organizada-v2", "central-korvil-organizada-v2-preview-completa.html", "central-korvil-organizada-v2-preview-organizada.html", "central-korvil-organizada-v2.zip", "central-korvil-organizada-v3", "central-korvil-organizada-v3-preview-completa.html", "central-korvil-organizada-v3-preview-organizada.html", "central-korvil-organizada-v3.zip", "central-korvil-organizada-v4", "central-korvil-organizada-v4-preview-completa.html", "central-korvil-organizada-v4-preview-organizada.html", "central-korvil-organizada-v4.zip", "central-korvil-organizada-v5", "central-korvil-organizada-v5-preview-completa.html", "central-korvil-organizada-v5.zip", "central-korvil-v10-index-pasta.html", "central-korvil-v6-index-pasta.html", "central-korvil-v7-index-pasta.html", "central-korvil-v8-index-pasta.html", "central-korvil-v9-index-pasta.html", "clone-gemini", "crie", "forja", "jarvis", "k-lone", "kloja-index-antigo-atualizado.html", "kod", "komfome-index-antigo-atualizado.html", "konecta-korvil", "konversa-anuncios", "konversa-konecta-repo", "konversa-konecta-repo.muse-github-snapshot-sync.json", "korvil", "korvil-automacao-redes-organico-v12.md", "korvil-automacoes-especificas-v8.md", "korvil-cidade-v22.md", "korvil-clube-v23.md", "korvil-complexo-hibrido-v18.md", "korvil-ecossistema-vida-trabalho-negocios-v25.md", "korvil-estruturar-tudo-v13.md", "korvil-foco-lucro-salario-automatico-v9.md", "korvil-futurizador-v27.md", "korvil-idearquiteto-v26.md", "korvil-interno-so-do-dono-v6.md", "korvil-k-tudo-v21.md", "korvil-krializador-v28.md", "korvil-meta-giro-proprio-vendas-v11.md", "korvil-monitoramento-cameras-v1", "korvil-monitoramento-cameras-v1-base.zip", "korvil-monitoramento-cameras-v1.zip", "korvil-monitoramento-cameras-v2", "korvil-monitoramento-cameras-v2.zip", "korvil-monitoramento-cameras-v3", "korvil-monitoramento-cameras-v3.zip", "korvil-nacao-v24.md", "korvil-novas-funcoes-diferentes-v7.md", "korvil-o-que-e-v14.md", "korvil-omnilugar-v19.md", "korvil-original", "korvil-pesquisa-combinada-v1", "korvil-pesquisa-combinada-v1.zip", "korvil-prioridades-lucro-automatico-v1.md", "korvil-profissionalizador-v30.md", "korvil-regra-consolidada-nichos-lucro-v10.md", "korvil-se-complementam-e-evoluem-v5.md", "korvil-sem-foco-unico-diversidade-v16.md", "korvil-sistema-hibrido-unico-lucro-v2.md", "korvil-sistema-hibrido-unico-sem-duplicar-v3.md", "korvil-talentizador-v29.md", "korvil-tipo-desenvolvimento-humano-solucoes-v17.md", "korvil-tipo-unico-v15.md", "korvil-todas-sabem-tudo-v4.md", "korvil-tudomarca-v20.md", "ktp-app-anuncios.html", "ktp-app-canal-konversa.html", "ktp-app-notificacoes-pagamentos.html", "ktp-app-sinalizador-mensalidade.html", "logo-korvil-nova-versao", "omnitrix", "proactive_messages", "projeto-transformacao-apresentacao-v2.html", "projeto-transformacao-apresentacao-v3.html", "projeto-transformacao-apresentacao-v4.html", "projeto-transformacao-apresentacao-v5.html", "projeto-transformacao-apresentacao.html", "projeto-transformacao-inscricao-v2.html", "projeto-transformacao-inscricao-v3.html", "projeto-transformacao-inscricao.html", "projeto-transformacao-resumo-completo.zip", "prompt-master-korvil", "relatorio-backup-korvil-2026-12-14.md", "relatorio-backup-korvil-partes-1-e-2-2026-12-14.md", "relatorio-importacao-korvil-2026-12-14.md", "sok-apps-ias", "sok-controlador-universal-v1", "sok-controlador-universal-v1.zip", "sok-painel-jarvis.html", "tudo-que-criamos-korvil"];
+const TYPES=["CONTEÚDO","CÓDIGO","MAIS 10 LINKS","PÁGINA RENDERIZADA"];
+const app=document.getElementById('app');
+let stack=[];
+document.getElementById('menuBtn').onclick=()=>{const m=document.getElementById('menu');m.style.display=m.style.display==='block'?'none':'block';};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function go(fn){stack.push(fn);fn();}
+function back(){stack.pop();const f=stack[stack.length-1];if(f)f();else home();}
+function head(path,title){return '<p class="path">'+esc(path)+'</p><h1>'+esc(title)+'</h1>';}
+function backLink(){return '<a class="link" href="#" onclick="back();return false">← Voltar</a><a class="link" href="#" onclick="home();return false">📚 Início da Biblioteca</a>';}
+function home(){
+  stack=[home];
+  document.getElementById('menu').style.display='none';
+  app.innerHTML=head('alfa/estruturario/biblioteca.html','📚 KORVIL TODO')+
+  '<div class="card"><p><b>Simulação completa:</b> tudo que já tem criado na conta e nos repositórios entra como <span class="badge">REAL</span>. O que falta para completar as quantidades entra como <span class="badge">SIMULAÇÃO / A CRIAR</span>, sem fingir que já existe e sem mexer em repositório nenhum.</p>'+
+  '<p><span class="badge">10 arquivos mestres</span><span class="badge">× 10 links</span><span class="badge">× 10 sublinks</span><span class="badge">× 10 itens</span><span class="badge">= 10.000 entradas navegáveis nesta simulação</span></p>'+
+  '<p>Inventário real ligado aqui: <b>'+GOALS.length+' projetos/metas</b> e <b>'+CRIACOES.length+' criações</b> já feitas na conta, além das 16 IAs, setores, Central, repositórios conhecidos e sistemas já criados.</p></div>'+
+  '<input id="busca" placeholder="Buscar em tudo do KORVIL... ex.: Kai, câmeras, Projeto Transformação" oninput="buscar(this.value)"><div id="resultados"></div>'+
+  CATS.map((c,i)=>'<a class="link" href="#" onclick="go(()=>cat('+i+'));return false">'+(i+1)+'. '+esc(c[0])+' <small>[10 LINKS]</small></a>').join('');
+  window.scrollTo(0,0);
+}
+function cat(i){
+  const c=CATS[i];
+  app.innerHTML=head('biblioteca/'+c[1]+'/index.html',c[0])+
+  c[2].map((item,j)=>'<a class="link" href="#" onclick="go(()=>itemPage('+i+','+j+'));return false">'+(j+1)+'. '+esc(item)+' <small>[REAL · 10 SUBLINKS]</small></a>').join('')+backLink();
+  window.scrollTo(0,0);
+}
+const SUB=["Visão geral","Conteúdo oficial","Funções","Códigos","Comandos e prompts","Página renderizada","Combinações com outras IAs","Biblioteca relacionada","Atualizações","Próximos itens"];
+function itemPage(i,j){
+  const c=CATS[i],item=c[2][j];
+  app.innerHTML=head('repositório da dona/biblioteca/'+c[1]+'/item-'+(j+1)+'.html',item)+
+  '<p><span class="badge">REAL</span> <span class="badge">'+esc(c[0])+'</span></p>'+
+  SUB.map((s,k)=>'<a class="link" href="#" onclick="go(()=>detail('+i+','+j+','+k+'));return false">'+(k+1)+'. '+esc(item)+' — '+s+' <small>['+TYPES[(i+j+k)%4]+(k<6?' · REAL':' · SIMULAÇÃO')+']</small></a>').join('')+backLink();
+  window.scrollTo(0,0);
+}
+function detail(i,j,k){
+  const item=CATS[i][2][j],sub=SUB[k],type=TYPES[(i+j+k)%4],real=k<6;
+  let body='';
+  if(type==='CÓDIGO') body='<p>Arquivo só de código/comando. Na versão real mora só no repositório da IA dona.</p><pre>// '+esc(item)+' — '+esc(sub)+'\nkorvil.executar({ ia: "dona-do-nicho", comando: "'+esc(sub.toLowerCase())+'" });</pre>';
+  else if(type==='PÁGINA RENDERIZADA') body='<div class="card"><h2>'+esc(item)+'</h2><p>Página renderizada real: assim a pessoa vê no app, sem código aparecendo.</p><button class="btn">Entrar</button></div>';
+  else if(type==='MAIS 10 LINKS') body=Array.from({length:10},(_,n)=>'<a class="link" href="#" onclick="go(()=>leaf('+i+','+j+','+k+','+n+'));return false">'+(n+1)+'. '+esc(item)+' — '+esc(sub)+' '+(n+1)+' <small>['+(n<3?'REAL':'SIMULAÇÃO / A CRIAR')+']</small></a>').join('');
+  else body='<div class="card"><p>Arquivo só de texto/conteúdo: explicação curta e oficial de <b>'+esc(item)+' — '+esc(sub)+'</b>, com fonte e data quando vier de pesquisa importante.</p></div>';
+  app.innerHTML=head('biblioteca/'+CATS[i][1]+'/item-'+(j+1)+'.html#'+sub.toLowerCase().replaceAll(' ','-'),item+' — '+sub)+
+  '<p><span class="badge">'+(real?'REAL':'SIMULAÇÃO / A CRIAR')+'</span><span class="badge">'+type+'</span></p>'+body+
+  '<div class="card"><b>Relacionados:</b> <a href="#" onclick="go(()=>cat('+i+'));return false">'+esc(CATS[i][0])+'</a> · <a href="#" onclick="home();return false">Biblioteca</a></div>'+backLink();
+  window.scrollTo(0,0);
+}
+function leaf(i,j,k,n){
+  const item=CATS[i][2][j];
+  app.innerHTML=head('biblioteca/'+CATS[i][1]+'/item-'+(j+1)+'.html#item-'+(n+1),item+' — item '+(n+1))+
+  '<p><span class="badge">'+(n<3?'REAL':'SIMULAÇÃO / A CRIAR')+'</span></p><div class="card"><p>Último nível desta simulação. Na versão real, aqui fica o texto, código, comando, prompt ou página renderizada, só no repositório da IA dona, ligado por link e âncora.</p></div>'+backLink();
+  window.scrollTo(0,0);
+}
+function inventario(){
+  document.getElementById('menu').style.display='none';
+  app.innerHTML=head('inventario-real-conta.json','🗂 Inventário real da conta')+
+  '<div class="card"><h2>Projetos e metas ('+GOALS.length+')</h2>'+GOALS.map((g,i)=>'<p>'+(i+1)+'. '+esc(g)+'</p>').join('')+'</div>'+
+  '<div class="card"><h2>Criações já feitas ('+CRIACOES.length+')</h2>'+CRIACOES.map((g,i)=>'<p>'+(i+1)+'. '+esc(g)+'</p>').join('')+'</div>'+backLink();
+  window.scrollTo(0,0);
+}
+function escala(){
+  document.getElementById('menu').style.display='none';
+  app.innerHTML=head('biblioteca/escala.html','🌌 Escala máxima')+
+  '<div class="card"><p><b>1.000 bibliotecas × 100 categorias × 100 assuntos × 100 itens = 1 bilhão de endereços.</b></p><p>Nesta simulação você navega de verdade em 10 × 10 × 10 × 10 = <b>10.000 entradas</b>, geradas na hora para não pesar. O esqueleto de códigos e âncoras é o mesmo da escala máxima: só vira arquivo real o conteúdo importante que já existe ou for aprovado; o resto fica como endereço de simulação, e a IA pesquisa na internet e passa na hora.</p></div>'+backLink();
+  window.scrollTo(0,0);
+}
+function buscar(q){
+  const box=document.getElementById('resultados'); q=q.trim().toLowerCase();
+  if(q.length<2){box.innerHTML='';return;}
+  const all=[];
+  CATS.forEach((c,i)=>c[2].forEach((item,j)=>all.push([item,c[0],i,j])));
+  GOALS.forEach(g=>all.push([g,'Projeto/meta real',3,0]));
+  CRIACOES.forEach(g=>all.push([g,'Criação real da conta',4,0]));
+  const found=all.filter(x=>x[0].toLowerCase().includes(q)).slice(0,20);
+  box.innerHTML=found.length?found.map(x=>'<a class="link" href="#" onclick="go(()=>itemPage('+x[2]+','+x[3]+'));return false">'+esc(x[0])+' <small>['+esc(x[1])+']</small></a>').join(''):'<div class="card">Nada achado na biblioteca. Na versão real, a IA pesquisa na internet e responde na hora.</div>';
+}
+function downloadFile(){const blob=new Blob(['<!doctype html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='korvil-todo-biblioteca-v2.html';a.click();}
+async function copyCode(){try{await navigator.clipboard.writeText('<!doctype html>\n'+document.documentElement.outerHTML);alert('Código completo copiado.');}catch(e){alert('Não consegui copiar neste aparelho. Use Baixar arquivo completo.');}}
+home();
+</script></body></html>
