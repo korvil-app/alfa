@@ -1,0 +1,26 @@
+{
+  "repo": "alfa",
+  "observacao": "so URLs oficiais confirmadas na pesquisa; funcao resumida em palavras nossas, sem copiar texto, logo ou codigo fechado",
+  "fontes": [
+    {
+      "fonte": "ChatGPT memory help",
+      "url": "https://help.openai.com/articles/8590148",
+      "funcao_resumida": "memoria guarda preferencias e detalhes relevantes, nao tudo, com revisao e remocao pelo usuario"
+    },
+    {
+      "fonte": "Google Personal Intelligence Nano Banana",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/personal-intelligence-nano-banana/",
+      "funcao_resumida": "contexto pessoal e preferencias usados para personalizar criacao, com conexao opcional e ajustes pelo usuario"
+    },
+    {
+      "fonte": "Meta Muse Image contexto",
+      "url": "https://about.fb.com/news/2026/07/introducing-muse-image-meta-ai/",
+      "funcao_resumida": "contexto completo da conversa permite refinar sem recomecar; video citado como em desenvolvimento"
+    },
+    {
+      "fonte": "Supabase features",
+      "url": "https://supabase.com/features",
+      "funcao_resumida": "referencia de guarda estruturada: Postgres, Vector, Storage e Row Level Security; a guarda em si e da alfa, o banco e do kbd"
+    }
+  ]
+}
