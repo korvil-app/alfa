@@ -888,6 +888,31 @@ holoPanel('SISTEMAS','#a78bfa','bars',0.72);
 holoPanel('ENERGIA','#34d399','grid',-0.85);
 holoPanel('ARMADURA','#fbbf24','armor',-2.35);
 
+
+/* ===== ESCRITUÁRIO flutuante (logo original) — Central sobre a mesa, Alfa na parede esquerda ===== */
+var escrituarioMeshes=[],escrituarioBooks=[];
+function makeEscrituarioBook(x,y,z,ry){
+  var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
+  var coverTex=new THREE.TextureLoader().load('escrituario/icon.svg',function(){needsRender=true;});
+  coverTex.colorSpace=THREE.SRGBColorSpace;
+  var pages=rbox(0.40,0.54,0.055,0.015,std(0xf3ead2,0.85,0),0,0,0,g);
+  var cover=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.56),
+    new THREE.MeshBasicMaterial({map:coverTex,transparent:true}));
+  cover.position.z=0.032;g.add(cover);
+  var back=cover.clone();back.position.z=-0.032;back.rotation.y=Math.PI;g.add(back);
+  box(0.035,0.56,0.07,M.neonViolet,-0.215,0,0,g).castShadow=false;
+  var glow=ringMesh(0.34,0.012,M.neonCyan,0,-0.36,0,g);
+  glow.rotation.x=Math.PI/2;glow.castShadow=false;
+  g.traverse(function(o){if(o.isMesh)escrituarioMeshes.push(o);});
+  escrituarioBooks.push({group:g,baseY:y});
+  return g;
+}
+/* Central: lado esquerdo, flutuando meio metro acima da mesa */
+var escrituarioCentral=makeEscrituarioBook(-0.95,deskTopY+0.50,-1.25,0.35);
+/* Alfa: lado da parede esquerda, flutuando meio metro acima do console */
+var escrituarioAlfa=makeEscrituarioBook(-2.42,1.22,-0.15,Math.PI/2);
+escrituarioAlfa.visible=false;
+
 register('mesaHolo',mesaHoloG,'MESA HOLOGRÁFICA — ALFA',
   'Clique na mesa para ativar os gestos. Os hologramas aparecem sobre ela: arraste para mover, pinça para ampliar e girar, igual no filme.',
   '● PROJETANDO','on',[-0.45,2.1,2.9],[-0.45,1.05,0.18],'◎ Mesa holográfica');
@@ -1055,6 +1080,9 @@ renderer.domElement.addEventListener('pointerup',function(e){
   var dx=e.clientX-downPos[0],dy=e.clientY-downPos[1];downPos=null;
   if(dx*dx+dy*dy>49)return;
   setRay(e);
+  if(ray.intersectObjects(escrituarioMeshes.filter(function(m){var o=m;while(o){if(!o.visible)return false;o=o.parent;}return true;}),false).length){
+    window.location.href='escrituario/';return;
+  }
   var hits=ray.intersectObjects(pickables,false);
   var hit=null;
   for(var i=0;i<hits.length;i++){
@@ -1178,6 +1206,7 @@ function setEnv(name,skipFly){
   var alfa=(name==='alfa');
   centralObjects.forEach(function(o){o.visible=!alfa;});
   alfaGroup.visible=alfa;
+  escrituarioCentral.visible=!alfa;escrituarioAlfa.visible=alfa;
   hideLabels();selectedId=null;
   if(highlight){scene.remove(highlight);highlight.geometry.dispose();highlight=null;}
   Object.keys(items).forEach(function(id){
@@ -1380,7 +1409,7 @@ function fallbackCopy(text,done){
   ta.remove();
 }
 
-setEnv('central',true);
+setEnv(new URLSearchParams(location.search).get('env')==='alfa'?'alfa':'central',true);
 
 /* ================= loop ================= */
 var lastT=performance.now(),elapsed=0,needsRender=true,lastBlink=0,shadowDirty=true,lastHoloFrame=0;
@@ -1427,6 +1456,12 @@ function animate(){
         beamMat.opacity=0.10+0.05*Math.sin(elapsed*3.1);
       }
       if(holoOutline&&gestureActive)holoOutline.update();
+      if(now-lastHoloFrame>42){lastHoloFrame=now;needsRender=true;}
+    }
+    if(!reduced){
+      escrituarioBooks.forEach(function(b,i){
+        if(b.group.visible)b.group.position.y=b.baseY+Math.sin(elapsed*1.6+i*1.3)*0.035;
+      });
       if(now-lastHoloFrame>42){lastHoloFrame=now;needsRender=true;}
     }
     if(highlight)highlight.update();
