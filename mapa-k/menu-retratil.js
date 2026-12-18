@@ -166,3 +166,13 @@ function ligar(menu){
 function init(){['sideMenu','envMenu'].forEach(function(id){ligar(el(id));});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* UI unica no Mapa K e na Torre K: 1 botao CG, 1 previa, 1 status.
+   Dentro de iframe o topo ja tem; aqui dentro nao duplica (ui-unica.js). */
+(function(){
+ if(window.__korvilUiUnica)return;
+ var atual=document.currentScript;
+ var base=atual&&atual.src?atual.src.replace(/[^/]*$/,""):"";
+ var s=document.createElement("script");s.src=base+"ui-unica.js";
+ document.head.appendChild(s);
+})();
