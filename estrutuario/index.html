@@ -896,9 +896,28 @@ holoPanel('ARMADURA','#fbbf24','armor',-2.35);
 var escrituarioMeshes=[],escrituarioBooks=[],escrituarioLabelSprites=[];
 function makeEscrituarioBook(x,y,z,ry){
   var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
-  /* imagem da logo ORIGINAL dele (livro azul), sem redesenhar nada */
-  var coverTex=new THREE.TextureLoader().load('escrituario/icon.svg',function(){needsRender=true;});
+  /* IMAGEM REAL do ESTRUTUÁRIO (logotipo hexagonal azul neon que já existe
+     no repo, logo-estrutuario.svg), sem redesenhar nada. Rasteriza num
+     canvas antes de virar textura: SVG direto no WebGL saía roxo/branco. */
+  var coverCanvas=document.createElement('canvas');coverCanvas.width=coverCanvas.height=1024;
+  var coverCtx=coverCanvas.getContext('2d');
+  coverCtx.fillStyle='#050510';coverCtx.fillRect(0,0,1024,1024);
+  var coverTex=new THREE.CanvasTexture(coverCanvas);
   coverTex.colorSpace=THREE.SRGBColorSpace;
+  (function(){
+    var img=new Image();
+    img.onload=function(){
+      coverCtx.fillStyle='#050510';coverCtx.fillRect(0,0,1024,1024);
+      coverCtx.drawImage(img,0,0,1024,1024);
+      coverTex.needsUpdate=true;needsRender=true;
+    };
+    img.onerror=function(){
+      var fb=new Image();
+      fb.onload=function(){coverCtx.drawImage(fb,0,0,1024,1024);coverTex.needsUpdate=true;needsRender=true;};
+      fb.src='escrituario/icon.svg';
+    };
+    img.src='logo-estrutuario.svg';
+  })();
   /* volume de livro de verdade: bloco de páginas com espessura visível */
   var pages=rbox(0.40,0.54,0.09,0.015,std(0xf3ead2,0.85,0),0,0,0,g);
   /* filetes das folhas na borda da frente e em cima */
