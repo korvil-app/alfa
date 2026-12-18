@@ -2502,33 +2502,65 @@
  bar.style.cssText='position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;background:#050512cc;border:1px solid #0057ff;border-radius:999px;padding:6px;font-family:Arial,sans-serif';
  bar.innerHTML='<button id="abaExt" style="border:0;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;background:#00a2ff;color:#fff">Estrutura EXTERNA</button><button id="abaInt" style="border:0;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;background:#0a0a1e;color:#8fd0ff">Estrutura INTERNA</button>';
  document.body.appendChild(bar);
- var SALAS={'T':['Recepção de entrada','Central KORVIL','Atendimento','Espera'],'1':['Recepção','SISTEMA K','Serviços','Tecnologia'],'2':['Recepção','K-TP','Treino','Avaliação'],'3':['Recepção','K-AFORTUNADO','Finanças','Negócios'],'4':['Recepção','K-ALMA','Saúde','Beleza'],'K':['Recepção','Morada do Dono','Sala do dono','Descanso'],'H':['Heliponto'],'0':['Garagem Exclusiva'],'-1':['Laboratório Privado']};
+ var ANDARES={
+ 'T':{p:'elevador/comum/andares/t-terreo-central',s:[['Recepção de entrada','salas/recepcao-de-entrada'],['Central KORVIL','salas/central-korvil'],['Atendimento','salas/atendimento'],['Espera','salas/espera']]},
+ '1':{p:'elevador/comum/andares/1-sistema-k',s:[['Recepção','salas/recepcao'],['SISTEMA K','salas/sistema-k'],['Serviços','salas/servicos'],['Tecnologia','salas/tecnologia']]},
+ '2':{p:'elevador/comum/andares/2-k-tp',s:[['Recepção','salas/recepcao'],['K-TP','salas/k-tp'],['Treino','salas/treino'],['Avaliação','salas/avaliacao']]},
+ '3':{p:'elevador/comum/andares/3-k-afortunado',s:[['Recepção','salas/recepcao'],['K-AFORTUNADO','salas/k-afortunado'],['Finanças','salas/financas'],['Negócios','salas/negocios']]},
+ '4':{p:'elevador/comum/andares/4-k-alma',s:[['Recepção','salas/recepcao'],['K-ALMA','salas/k-alma'],['Saúde','salas/saude'],['Beleza','salas/beleza']]},
+ 'K':{p:'elevador/comum/andares/k-morada-do-dono',s:[['Recepção','salas/recepcao'],['Morada do Dono','salas/morada-do-dono'],['Sala do dono','salas/sala-do-dono'],['Descanso','salas/descanso']]},
+ 'H':{p:'elevador/comum/andares/h-heliponto',s:[['Heliponto','salas/heliponto']]},
+ '0':{p:'elevador/comum/andares/0-meio-subsolo-garagem-exclusiva',s:[['Garagem Exclusiva','salas/garagem-exclusiva']]},
+ '-1':{p:'elevador/privado/andares/-1-subsolo-laboratorio-privado',s:[['Laboratório Privado','']]}
+ };
+ var ESTRUTUARIOS=[
+  {n:'ESTRUTUÁRIO: ALFA',p:'elevador/privado/andares/estrutuario-alfa',s:[['Ambiente ALFA',''],['Salas','salas'],['Sub-IAs','salas/sub-ias']]},
+  {n:'ESTRUTUÁRIO: S.O.K.',p:'elevador/privado/andares/estrutuario-sok',s:[['Ambiente S.O.K.',''],['Salas das 16 IAs','salas']]},
+  {n:'ESTRUTUÁRIO: Kai',p:'elevador/privado/andares/estrutuario-kai',s:[['Ambiente Kai',''],['Salas','salas'],['Sub-IAs','salas/sub-ias']]},
+  {n:'ESTRUTUÁRIO: K-B.D',p:'elevador/privado/andares/estrutuario-k-bd',s:[['Ambiente K-B.D',''],['Salas','salas'],['Sub-IAs','salas/sub-ias']]},
+  {n:'ESTRUTUÁRIO: K-O.R',p:'elevador/privado/andares/estrutuario-kor',s:[['Ambiente K-O.R',''],['Salas','salas'],['Sala K-EDITOR','salas/k-editor']]},
+  {n:'ESTRUTUÁRIO: Forja',p:'elevador/privado/andares/estrutuario-forja',s:[['Ambiente Forja',''],['Salas','salas'],['Sala Ômega','salas/omega']]}
+ ];
  function pintar(){document.getElementById('abaExt').style.background=modo==='externa'?'#00a2ff':'#0a0a1e';document.getElementById('abaExt').style.color=modo==='externa'?'#fff':'#8fd0ff';document.getElementById('abaInt').style.background=modo==='interna'?'#00a2ff':'#0a0a1e';document.getElementById('abaInt').style.color=modo==='interna'?'#fff':'#8fd0ff';}
  document.getElementById('abaExt').onclick=function(){modo='externa';pintar();fechar();};
- document.getElementById('abaInt').onclick=function(){modo='interna';pintar();};
+ document.getElementById('abaInt').onclick=function(){modo='interna';pintar();dica();};
  var ov=null;
  function fechar(){if(ov)ov.remove();ov=null;}
- function abrirInterno(tag,nome){
+ function dica(){
+   var d=document.createElement('div');
+   d.textContent='Estrutura INTERNA: clique num andar no menu — abre pela recepção, com o menu dos ambientes 3D dele.';
+   d.style.cssText='position:fixed;left:50%;top:118px;transform:translateX(-50%);z-index:31;background:#050512e6;color:#fff;border:1px solid #00a2ff;border-radius:12px;padding:10px 14px;font-family:Arial,sans-serif;font-size:13px;transition:opacity .8s;max-width:92vw;text-align:center';
+   document.body.appendChild(d);setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove()},900);},4200);
+ }
+ function urlSala(base,slug){return base+(slug?'/'+slug:'')+'/ambiente.html';}
+ function abrirInterno(titulo,base,salas){
    fechar();
    ov=document.createElement('div');
    ov.style.cssText='position:fixed;inset:0;z-index:40;background:#020208;color:#fff;font-family:Arial,sans-serif;display:flex;flex-direction:column;animation:korvilEntra 1.2s ease';
-   var st=document.createElement('style');st.textContent='@keyframes korvilEntra{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:scale(1)}}';ov.appendChild(st);
-   var salas=SALAS[tag]||['Recepção de entrada','Sala principal'];
-   ov.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:#050512;border-bottom:1px solid #0057ff"><button id="intVoltar" style="background:#0a0a1e;color:#fff;border:1px solid #00a2ff;border-radius:9px;padding:8px 12px;cursor:pointer">← Torre externa</button><b style="letter-spacing:1px">INTERNO · '+tag+' — '+nome+'</b><span style="color:#8fd0ff;font-size:13px">entrando pela recepção…</span></div>'
+   var st=document.createElement('style');st.textContent='@keyframes korvilEntra{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:scale(1)}}@media(max-width:640px){#intSalas{width:150px!important;flex-basis:150px!important}}';ov.appendChild(st);
+   ov.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:#050512;border-bottom:1px solid #0057ff;flex-wrap:wrap"><button id="intVoltar" style="background:#0a0a1e;color:#fff;border:1px solid #00a2ff;border-radius:9px;padding:8px 12px;cursor:pointer">← Torre externa</button><b style="letter-spacing:1px">INTERNO · '+titulo+'</b><span style="color:#8fd0ff;font-size:13px">entrando pela recepção…</span></div>'
    +'<div style="display:flex;flex:1;min-height:0"><aside id="intSalas" style="width:230px;flex:0 0 230px;overflow-y:auto;background:#04040e;border-right:1px solid #003a8a;padding:10px"></aside>'
-   +'<main style="flex:1;position:relative;min-width:0"><iframe id="intFrame" title="Ambiente 3D" src="../../estrutuario/" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#020208"></iframe>'
-   +'<div id="intSalaNome" style="position:absolute;left:14px;top:14px;background:#050512cc;border:1px solid #00a2ff;border-radius:12px;padding:10px 14px;font-weight:800">Recepção de entrada</div></main></div>';
+   +'<main style="flex:1;position:relative;min-width:0"><iframe id="intFrame" title="Ambiente 3D" src="'+urlSala(base,salas[0][1])+'" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#020208"></iframe></main></div>';
    document.body.appendChild(ov);
    var aside=ov.querySelector('#intSalas');
+   var rot=document.createElement('div');rot.textContent='Ambientes 3D';rot.style.cssText='color:#8fd0ff;font-size:12px;font-weight:800;letter-spacing:1px;margin:2px 2px 8px';aside.appendChild(rot);
    salas.forEach(function(sala,i){
-     var b=document.createElement('button');b.textContent=sala;
+     var b=document.createElement('button');b.textContent=sala[0];
      b.style.cssText='display:block;width:100%;text-align:left;background:'+(i===0?'#0a2a4e':'#070714')+';color:#fff;border:1px solid #123;border-radius:9px;padding:11px;margin:4px 0;cursor:pointer';
-     b.onclick=function(){ov.querySelector('#intSalaNome').textContent=sala+' · '+tag+' '+nome;var f=ov.querySelector('#intFrame');f.src='../../estrutuario/';Array.prototype.forEach.call(aside.children,function(x){x.style.background='#070714'});b.style.background='#0a2a4e';};
+     b.onclick=function(){ov.querySelector('#intFrame').src=urlSala(base,sala[1]);Array.prototype.forEach.call(aside.querySelectorAll('button'),function(x){x.style.background='#070714'});b.style.background='#0a2a4e';};
+     aside.appendChild(b);
+   });
+   /* estrutuários também no menu interno, cada um na pasta dele */
+   var rot2=document.createElement('div');rot2.textContent='Estrutuários (só dono)';rot2.style.cssText='color:#8fd0ff;font-size:12px;font-weight:800;letter-spacing:1px;margin:14px 2px 8px';aside.appendChild(rot2);
+   ESTRUTUARIOS.forEach(function(e){
+     var b=document.createElement('button');b.textContent=e.n;
+     b.style.cssText='display:block;width:100%;text-align:left;background:#070714;color:#fff;border:1px solid #123;border-radius:9px;padding:11px;margin:4px 0;cursor:pointer';
+     b.onclick=function(){abrirInterno(e.n,e.p,e.s);};
      aside.appendChild(b);
    });
    ov.querySelector('#intVoltar').onclick=function(){modo='externa';pintar();fechar();};
  }
- // Clique num andar: externa destaca (comportamento atual), interna abre por dentro
+ // Clique num andar: externa destaca (comportamento atual), interna abre por dentro na pasta dele
  document.addEventListener('click',function(ev){
    if(modo!=='interna')return;
    var b=ev.target.closest('#legend button,#elevPanel button');
@@ -2536,8 +2568,9 @@
    var txt=(b.textContent||'').trim();
    var m=txt.match(/^(-1|0|T|1|2|3|4|K|H)\b/);
    if(!m)return;
+   var a=ANDARES[m[1]];if(!a)return;
    ev.preventDefault();ev.stopPropagation();
-   abrirInterno(m[1],txt.replace(/^-?\w+\s*[—-]?\s*/,'')||txt);
+   abrirInterno(m[1]+' — '+(txt.replace(/^-?\w+\s*[—-]?\s*/,'')||txt),a.p,a.s);
  },true);
  pintar();
 })();
