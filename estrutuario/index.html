@@ -889,28 +889,46 @@ holoPanel('ENERGIA','#34d399','grid',-0.85);
 holoPanel('ARMADURA','#fbbf24','armor',-2.35);
 
 
-/* ===== ESCRITUÁRIO flutuante (logo original) — Central sobre a mesa, Alfa na parede esquerda ===== */
-var escrituarioMeshes=[],escrituarioBooks=[];
+/* ===== ESCRITUÁRIO flutuante (logo original, livro azul em 3D) =====
+   Mesmo padrão nos dois ambientes: flutuando perto da parede esquerda,
+   capa voltada para dentro da sala. 1 clique mostra a mensagem nele;
+   2 cliques abrem a página inicial original (escrituario/). */
+var escrituarioMeshes=[],escrituarioBooks=[],escrituarioLabelSprites=[];
 function makeEscrituarioBook(x,y,z,ry){
   var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
+  /* imagem da logo ORIGINAL dele (livro azul), sem redesenhar nada */
   var coverTex=new THREE.TextureLoader().load('escrituario/icon.svg',function(){needsRender=true;});
   coverTex.colorSpace=THREE.SRGBColorSpace;
-  var pages=rbox(0.40,0.54,0.055,0.015,std(0xf3ead2,0.85,0),0,0,0,g);
+  /* volume de livro de verdade: bloco de páginas com espessura visível */
+  var pages=rbox(0.40,0.54,0.09,0.015,std(0xf3ead2,0.85,0),0,0,0,g);
+  /* filetes das folhas na borda da frente e em cima */
+  [-0.028,0,0.028].forEach(function(dz){
+    box(0.012,0.52,0.008,std(0xd8c9a3,0.9,0),0.202,0,dz,g).castShadow=false;
+    box(0.38,0.012,0.008,std(0xd8c9a3,0.9,0),0,0.272,dz,g).castShadow=false;
+  });
+  /* capas duras (frente e verso) com a imagem original por cima */
+  var boardMat=std(0x050510,0.5,0.2);
+  box(0.44,0.58,0.018,boardMat,0,0,0.052,g);
+  box(0.44,0.58,0.018,boardMat,0,0,-0.052,g);
   var cover=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.56),
     new THREE.MeshBasicMaterial({map:coverTex,transparent:true}));
-  cover.position.z=0.032;g.add(cover);
-  var back=cover.clone();back.position.z=-0.032;back.rotation.y=Math.PI;g.add(back);
-  box(0.035,0.56,0.07,M.neonViolet,-0.215,0,0,g).castShadow=false;
-  var glow=ringMesh(0.34,0.012,M.neonCyan,0,-0.36,0,g);
+  cover.position.z=0.063;g.add(cover);
+  var back=cover.clone();back.position.z=-0.063;back.rotation.y=Math.PI;g.add(back);
+  /* lombada */
+  box(0.05,0.58,0.12,M.neonViolet,-0.215,0,0,g).castShadow=false;
+  var glow=ringMesh(0.34,0.012,M.neonCyan,0,-0.38,0,g);
   glow.rotation.x=Math.PI/2;glow.castShadow=false;
   g.traverse(function(o){if(o.isMesh)escrituarioMeshes.push(o);});
-  escrituarioBooks.push({group:g,baseY:y});
+  /* mensagem nele: etiqueta escondida, aparece no 1º clique */
+  var msg=label('ESCRITUÁRIO — clique 2x para abrir',x+0.22,y+0.58,z,'#38bdf8',1.18);
+  escrituarioLabelSprites.push(msg);
+  escrituarioBooks.push({group:g,baseY:y,baseRy:ry,msg:msg});
   return g;
 }
-/* Central: lado esquerdo, flutuando meio metro acima da mesa */
-var escrituarioCentral=makeEscrituarioBook(-0.95,deskTopY+0.50,-1.25,0.35);
-/* Alfa: lado da parede esquerda, flutuando meio metro acima do console */
-var escrituarioAlfa=makeEscrituarioBook(-2.42,1.22,-0.15,Math.PI/2);
+/* Central e Alfa: mesma posição, flutuando perto da parede esquerda (x=-3),
+   no vão livre entre os consoles do Alfa, sem atravessar parede nem telas */
+var escrituarioCentral=makeEscrituarioBook(-2.55,1.35,-0.15,Math.PI/2);
+var escrituarioAlfa=makeEscrituarioBook(-2.55,1.35,-0.15,Math.PI/2);
 escrituarioAlfa.visible=false;
 
 register('mesaHolo',mesaHoloG,'MESA HOLOGRÁFICA — ALFA',
@@ -943,7 +961,10 @@ var itemLabels={notebook:'NOTEBOOK — COMANDA TUDO',drive1:'DRIVE 1 · TRABALHO
   hub:'HUB USB',cadeira:'CADEIRA',roteador:'ROTEADOR',drive2:'DRIVE 2 · ORIGINAL',
   energia:'ENERGIA',mesa:'MESA',mesaHolo:'MESA HOLOGRÁFICA',monitores:'MONITORES ALFA',
   holograma:'HOLOGRAMA ALFA',consoles:'CONSOLES'};
-function hideLabels(){Object.keys(labelSprites).forEach(function(k){labelSprites[k].visible=false;});}
+function hideLabels(){
+  Object.keys(labelSprites).forEach(function(k){labelSprites[k].visible=false;});
+  escrituarioLabelSprites.forEach(function(sp){sp.visible=false;});
+}
 function selectItem(id,fly){
   var it=items[id];if(!it)return;
   selectedId=id;
@@ -995,6 +1016,7 @@ viewBtns.forEach(function(b){
 
 /* toque/clique num material + arrastar hologramas do ALFA */
 var ray=new THREE.Raycaster(),downPos=null,dragHolo=null,activePointers={},pinchStart=null;
+var lastEscrituarioClick=0,lastEscrituarioEnv='';
 function setRay(e){
   var ndc=new THREE.Vector2((e.clientX/window.innerWidth)*2-1,-(e.clientY/window.innerHeight)*2+1);
   ray.setFromCamera(ndc,camera);
@@ -1081,7 +1103,19 @@ renderer.domElement.addEventListener('pointerup',function(e){
   if(dx*dx+dy*dy>49)return;
   setRay(e);
   if(ray.intersectObjects(escrituarioMeshes.filter(function(m){var o=m;while(o){if(!o.visible)return false;o=o.parent;}return true;}),false).length){
-    window.location.href='escrituario/';return;
+    var agora=performance.now();
+    if(agora-lastEscrituarioClick<450&&lastEscrituarioEnv===currentEnv){
+      window.location.href='escrituario/';return;
+    }
+    lastEscrituarioClick=agora;lastEscrituarioEnv=currentEnv;
+    hideLabels();
+    var livro=currentEnv==='alfa'?escrituarioBooks[1]:escrituarioBooks[0];
+    if(livro&&livro.msg)livro.msg.visible=true;
+    infoTitle.textContent='📘 ESCRITUÁRIO';
+    infoText.textContent='O livro azul original, flutuando perto da parede esquerda. Clique 2x nele para abrir a página inicial do ESCRITUÁRIO.';
+    infoStatus.textContent='CLIQUE 2X PARA ABRIR';infoStatus.className='st on';
+    needsRender=true;
+    return;
   }
   var hits=ray.intersectObjects(pickables,false);
   var hit=null;
@@ -1460,7 +1494,11 @@ function animate(){
     }
     if(!reduced){
       escrituarioBooks.forEach(function(b,i){
-        if(b.group.visible)b.group.position.y=b.baseY+Math.sin(elapsed*1.6+i*1.3)*0.035;
+        if(b.group.visible){
+          b.group.position.y=b.baseY+Math.sin(elapsed*1.6+i*1.3)*0.035;
+          b.group.rotation.y=b.baseRy+Math.sin(elapsed*0.9+i*1.3)*0.20;
+          b.group.rotation.x=Math.sin(elapsed*1.1+i*1.3)*0.05;
+        }
       });
       if(now-lastHoloFrame>42){lastHoloFrame=now;needsRender=true;}
     }
