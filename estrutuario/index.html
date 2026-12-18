@@ -86,18 +86,27 @@
     #items .cap{display:none}
     body.fp #info{right:186px}
   }
+  #views a{border:1px solid rgba(212,175,55,.65);background:rgba(38,28,8,.85);color:#fde68a;
+    border-radius:11px;padding:7px 13px;font-size:15px;font-weight:700;letter-spacing:.04em;
+    text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+  #views a:hover{background:rgba(120,85,10,.9);color:#fff}
+  #views .logo{height:34px;width:34px;object-fit:cover;border-radius:9px;align-self:center}
+  @media (max-width:640px){#views a{padding:5px 4px;font-size:13.5px;min-height:36px;justify-content:center;white-space:nowrap}}
 </style>
 </head>
 <body>
 <div id="scene" aria-label="ESTRUTUÁRIO 3D interativo"></div>
 
 <nav id="views" aria-label="Vistas da câmera">
+  <img class="logo" src="logo-estrutuario.svg" alt="Logotipo do ESTRUTUÁRIO">
   <button data-view="topo">⬆ De cima</button>
   <button data-view="frente" class="on">Frente</button>
   <button data-view="direita">Direita</button>
   <button data-view="costas">Costas</button>
   <button data-view="esquerda">Esquerda</button>
   <button id="fpBtn" class="fp">👁 Primeira pessoa</button>
+  <a href="escrituario/">📖 ESCRITUÁRIO</a>
+  <a href="escrituario/biblioteca.html">📚 Biblioteca</a>
 </nav>
 
 <div id="cross"></div>
@@ -779,5 +788,5 @@ if(document.readyState==='loading'){
   setTimeout(initHomelab,30);
 }
 </script>
-<a href="escrituario/" style="position:fixed;left:14px;bottom:14px;z-index:99999;background:#120a2a;color:#38bdf8;border:1px solid #7c3aed;border-radius:999px;padding:10px 16px;font:700 14px Arial;text-decoration:none;box-shadow:0 0 18px #7c3aed66">📖 ESCRITUÁRIO</a></body>
+</body>
 </html>
