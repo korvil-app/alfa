@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sala FORJA — Torre K · Mapa K</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#020208;color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh;padding:22px}main{max-width:760px;margin:0 auto}h1{font-size:26px;letter-spacing:1px;text-shadow:0 0 14px #0057ff}.crumb{color:#8fd0ff;font-size:13px;margin:10px 0 18px;word-break:break-all}p{color:#cfd8ff;line-height:1.6;margin-bottom:18px}a.card{display:block;background:#070714;border:1px solid #0057ff;border-radius:14px;padding:15px 17px;color:#fff;text-decoration:none;margin:10px 0;box-shadow:0 0 12px rgba(0,87,255,.25)}a.card:active{transform:scale(.99)}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button,.btn{background:#0a0a1e;color:#fff;border:1px solid #00a2ff;border-radius:10px;padding:10px 14px;font-size:13px;cursor:pointer;text-decoration:none}</style></head><body><main>
+<h1>⚡ Sala FORJA</h1>
+<div class="crumb">mapa-k / torre-k / elevador / privado / andares / estrutuario-sok / salas / forja</div>
+<p>Sala da IA FORJA dentro do estrutuário S.O.K.</p>
+<a class="card" href="sub-ias/">Sub-IAs de FORJA ›</a>
+<div class="row"><a class="btn" href="../">← Voltar</a><a class="btn" href="../../../../../../../">🗺 Mapa K</a>
+<button onclick="baixar()">⬇ Baixar</button><button onclick="copiar(event)">⧉ Copiar código</button></div>
+</main><script>function baixar(){var b=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='index.html';a.click();URL.revokeObjectURL(a.href)}
+async function copiar(e){try{await navigator.clipboard.writeText('<!DOCTYPE html>\n'+document.documentElement.outerHTML);e.target.textContent='✓ Copiado!'}catch(_){e.target.textContent='Não deu p/ copiar'}setTimeout(()=>e.target.textContent='⧉ Copiar código',1800)}</script></body></html>
