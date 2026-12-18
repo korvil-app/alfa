@@ -87,7 +87,7 @@ function counter(x,z,ry,letra){
  var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;scene.add(g);
  box(7.2,1.12,0.95,MAT.black,0,0.56,0,g);box(7.5,0.09,1.15,MAT.desk,0,1.17,0,g);
  box(7.2,0.1,0.05,MAT.neon,0,0.92,0.51,g);
- var linhas=[{t:"KORVIL",s:110,b:1},{t:"RECEPCAO"+(letra?" CENTRAL · "+letra:" · "+nome.toUpperCase()),s:50,c:"#7dd3fc"}];
+ var linhas=[{t:(C.setor||"KORVIL"),s:92,b:1},{t:"RECEPCAO"+(letra?" · ALA "+letra:""),s:54,c:"#7dd3fc"}];
  sign(linhas,3.6,1.0,0,0.58,0.53,0,g);
  [-2.2,0,2.2].forEach(function(mx){
   box(0.95,0.58,0.05,MAT.black,mx,1.55,-0.18,g);
@@ -234,6 +234,54 @@ function cenaTerreo(){
   carro.position.set(14.2,0.05-1.9*s,19.5-12*s);
   carro.rotation.y=u<0.5?Math.PI:0;
   carro.rotation.x=(u<0.5?1:-1)*Math.atan2(2.3,11)*0.85;});
+}
+
+function cenaRecepcaoAndar(){
+ /* andar inteiro 36x36, pe-direito 4,4: uma recepcao dentro de cada ala
+    A/B/C/D, mesmo padrao visual, so muda a letra e a identidade do setor.
+    As recepcoes sao as entradas internas; as salas vem depois delas. */
+ W=36;D=36;camDist=30;camPhi=0.95;
+ var f=plane(36,36,MAT.floor,0,0,0);f.rotation.x=-Math.PI/2;
+ [[9.25,9.25],[-9.25,9.25],[9.25,-9.25],[-9.25,-9.25]].forEach(function(p){
+  var q=plane(13.5,13.5,MAT.carpet,p[0],0.012,p[1]);q.rotation.x=-Math.PI/2;});
+ [[0.16,36,0,0],[36,0.16,0,0]].forEach(function(s){
+  var st=plane(s[0],s[1],MAT.neonSoft,s[2],0.03,s[3]);st.rotation.x=-Math.PI/2;});
+ var ring=new THREE.Mesh(new THREE.RingGeometry(3.1,3.35,64),MAT.neon);
+ ring.rotation.x=-Math.PI/2;ring.position.y=0.035;scene.add(ring);
+ var alas=[["A",0],["B",Math.PI/2],["C",Math.PI],["D",-Math.PI/2]];
+ alas.forEach(function(ala){
+  var g=new THREE.Group();g.rotation.y=ala[1];scene.add(g);
+  /* fachada do andar: porta de pessoas 1,05x2,35 no meio da ala */
+  box(16.95,H,0.35,MAT.wall,-9.02,H/2,18,g);box(16.95,H,0.35,MAT.wall,9.02,H/2,18,g);
+  box(1.05,H-2.35,0.35,MAT.wall,0,(H+2.35)/2,18,g);
+  box(1.3,0.12,0.08,MAT.neon,0,2.42,17.78,g);
+  var dl=box(0.52,2.35,0.06,MAT.glass,-0.27,1.18,17.85,g);
+  var dr=box(0.52,2.35,0.06,MAT.glass,0.27,1.18,17.85,g);
+  animados.push(function(t){var o=(Math.sin(t*0.7)+1)/2*0.34;
+   dl.position.x=-0.27-o;dr.position.x=0.27+o;});
+  sign([{t:ala[0],s:150,b:1,c:corCss}],0.85,0.85,0,3.1,17.75,Math.PI,g);
+  box(35.6,0.09,0.05,MAT.neonSoft,0,H-0.45,17.78,g);
+  /* recepcao da ala: mesmo padrao nas 4, so a letra muda */
+  var balcao=counter(0,0,0,ala[0]);scene.remove(balcao);g.add(balcao);
+  balcao.position.set(0,0,9.6);balcao.rotation.y=Math.PI;
+  var sf=sofa(-6.4,12.6,Math.PI/2);scene.remove(sf);g.add(sf);
+  var sf2=sofa(6.4,12.6,-Math.PI/2);scene.remove(sf2);g.add(sf2);
+ });
+ /* elevador de vidro no centro da cruz (+) */
+ [[-1.7,-1.7],[1.7,-1.7],[-1.7,1.7],[1.7,1.7]].forEach(function(p){
+  box(0.18,H,0.18,MAT.neon,p[0],H/2,p[1]);});
+ box(3.7,0.22,3.7,MAT.black,0,H-0.11,0);
+ box(3.1,2.9,3.1,MAT.glass,0,1.55,0);
+ cyl(0.3,0.3,2.6,neon(0xe0f2fe,0.95),0,1.55,0);
+ var portas=[];
+ alas.forEach(function(ala){var g=new THREE.Group();g.rotation.y=ala[1];scene.add(g);
+  var dl=box(0.62,2.4,0.06,MAT.desk,-0.32,1.32,1.58,g);
+  var dr=box(0.62,2.4,0.06,MAT.desk,0.32,1.32,1.58,g);portas.push([dl,dr]);});
+ animados.push(function(t){var c=(t%7)/7,o=c<0.18?c/0.18:(c<0.55?1:(c<0.73?1-(c-0.55)/0.18:0));
+  portas.forEach(function(d){d[0].position.x=-0.32-o*0.55;d[1].position.x=0.32+o*0.55;});});
+ sign([{t:"ELEVADOR",s:72,b:1},{t:(C.setor||nome.toUpperCase()),s:54,c:"#7dd3fc"}],2.6,0.85,0,3.62,1.9,0);
+ box(0.5,0.06,36,neon(0xbae6fd,0.95),0,H-0.05,0);box(36,0.06,0.5,neon(0xbae6fd,0.95),0,H-0.05,0);
+ walker(0,17,0,11.4,0.05);walker(17,0,2.8,0,0.35);walker(-17,0,-2.8,0,0.6);walker(0,-17,0,-2.8,0.85);
 }
 function cenaSala(){
  room(18,14);screenWall(0,-6.55,0);
@@ -443,7 +491,7 @@ var CENAS={terreo:cenaTerreo,recepcao:cenaRecepcao,central:cenaSala,atendimento:
  saude:cenaSaude,beleza:cenaBeleza,alma:cenaAlma,morada:cenaMorada,descanso:cenaMorada,
  heliponto:cenaHeliponto,garagem:cenaGaragem,laboratorio:cenaLaboratorio,ia:cenaIA,
  mesa:cenaIA,subias:cenaSubIAs};
-(CENAS[tipo]||cenaSala)();
+if(tipo==="recepcao"&&C.andar)cenaRecepcaoAndar();else (CENAS[tipo]||cenaSala)();
 
 /* ---------- menu lateral esquerdo do topo + seta (visao limpa) ---------- */
 var style=document.createElement("style");
@@ -488,8 +536,8 @@ var html="<h1>"+nome.toUpperCase()+"</h1><div class=\"sub\">"+sub+
 if(menuItens.length){html+="<h2>AMBIENTES</h2>";
  menuItens.forEach(function(m){
   html+='<a href="'+m[1]+'"'+(m[0]===nome?' class="ativo"':"")+">"+m[0]+"</a>";});}
-if(tipo==="terreo"){
- html+="<h2>RECEPCAO CENTRAL</h2><div class=\"linha\">"+
+if(tipo==="terreo"||(tipo==="recepcao"&&C.andar)){
+ html+="<h2>RECEPCAO "+(C.setor||"CENTRAL")+"</h2><div class=\"linha\">"+
   ["A","B","C","D"].map(function(l){
    return '<button type="button" data-ala="'+l+'">'+l+"</button>";}).join("")+"</div>";}
 html+="<h2>VISTA</h2><div class=\"linha\">"+
@@ -547,7 +595,7 @@ Array.prototype.forEach.call(nav.querySelectorAll("[data-ala]"),function(b){
   var rot={A:0,B:Math.PI/2,C:Math.PI,D:-Math.PI/2}[b.getAttribute("data-ala")]||0;
   girando=false;syncGirar();camTheta=rot;camPhi=1.32;camDist=15;
   camAlvo.set(Math.sin(rot)*6,1.7,Math.cos(rot)*6);
-  showToast("Recepcao Central - ala "+b.getAttribute("data-ala"));});});
+  showToast("Recepcao "+(C.setor||"Central")+" - ala "+b.getAttribute("data-ala"));});});
 var pointers={},lastPinch=0;
 canvas.addEventListener("pointerdown",function(e){
  canvas.setPointerCapture(e.pointerId);

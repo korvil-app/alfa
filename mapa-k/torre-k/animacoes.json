@@ -423,5 +423,42 @@
    "nome": "Sub-IAs de S.O.K.",
    "tipo": "subias"
   }
- ]
+ ],
+ "recepcoes": {
+  "total": 20,
+  "por_andar": {
+   "T Central": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "1 SISTEMA K": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "2 K-TP": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "3 K-AFORTUNADO": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "4 K-ALMA": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  "regra": "uma recepcao dentro de cada ala A/B/C/D em cada andar T,1,2,3,4; mesmo padrao visual, muda a letra da ala e a identidade do andar/setor; recepcoes sao as entradas internas, salas vem depois (detalhamento aguardando o usuario explicar)",
+  "estado": "prontas-lote1"
+ }
 }
