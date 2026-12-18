@@ -8,16 +8,24 @@
 #btnMenu{background:#0a0a1e;color:#fff;border:1px solid #00a2ff;border-radius:9px;padding:8px 12px;cursor:pointer}
 #atual{color:#8fd0ff;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #corpo{display:flex;height:calc(100% - 56px)}
-aside{width:300px;flex:0 0 300px;overflow-y:auto;background:#04040e;border-right:1px solid #003a8a;padding:10px}
+aside{width:340px;flex:0 0 340px;overflow-y:auto;background:#04040e;border-right:1px solid #003a8a;padding:10px}
 aside details{margin:4px 0}aside summary{cursor:pointer;padding:9px 10px;color:#8fd0ff;font-weight:bold}
-.mi{display:block;width:100%;text-align:left;background:#070714;color:#fff;border:1px solid #123;border-radius:9px;padding:9px 11px;margin:4px 0;cursor:pointer;font-size:14px}
+.mi{display:block;width:100%;white-space:normal;word-break:break-word;line-height:1.3;text-align:left;background:#070714;color:#fff;border:1px solid #123;border-radius:9px;padding:9px 11px;margin:4px 0;cursor:pointer;font-size:14px}
 .mi.top{border-color:#0057ff;font-weight:bold}.mi.sub{margin-left:14px;width:calc(100% - 14px)}.mi.sub2{margin-left:28px;width:calc(100% - 28px);font-size:13px}
 .mi.ativo{border-color:#00e5ff;box-shadow:0 0 10px rgba(0,162,255,.6)}
 main{flex:1;position:relative;min-width:0}
 #mapa{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
 #mapa svg{max-width:100%;max-height:100%}
 #quadro{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#020208}
-@media(max-width:760px){aside{position:fixed;z-index:9;top:56px;bottom:0;left:0;transform:translateX(-105%);transition:transform .25s;width:82vw;max-width:320px}aside.aberto{transform:none}}
+@media(max-width:760px){aside{position:fixed;z-index:9;top:56px;bottom:0;left:0;transform:translateX(-105%);transition:transform .25s;width:90vw;max-width:360px}aside.aberto{transform:none}}
+/* um menu so: com a Torre/ambiente aberto no quadro, o menu do Mapa vira gaveta
+   fechada e o topo some (fica so o ☰ flutuante p/ voltar); o menu que fica na
+   tela e o da Torre/ambiente, sem duplicar cabecalho nem menu */
+body.quadro-aberto #topo{position:fixed;top:0;left:0;z-index:70;background:transparent;border-bottom:none;height:auto;padding:10px}
+body.quadro-aberto #topo h1,body.quadro-aberto #atual{display:none}
+body.quadro-aberto #corpo{height:100%}
+body.quadro-aberto aside{position:fixed;z-index:60;top:0;bottom:0;left:0;width:min(360px,90vw);flex:none;box-shadow:12px 0 40px rgba(0,0,0,.6)}
+body.quadro-aberto .korvil-seta-mapa{display:none!important}
 </style></head><body>
 <div id="topo"><button id="btnMenu">☰ Menu</button><h1>⚡ MAPA K</h1><span id="atual">Mapa grande completo</span></div>
 <div id="corpo">
@@ -111,7 +119,7 @@ var menu=document.getElementById('menu'),quadro=document.getElementById('quadro'
 document.getElementById('btnMenu').onclick=function(){menu.classList.toggle('aberto')};
 menu.querySelectorAll('.mi').forEach(function(b){b.onclick=function(){
   menu.querySelectorAll('.mi').forEach(function(x){x.classList.remove('ativo')});b.classList.add('ativo');
-  atual.textContent=b.textContent.trim();menu.classList.remove('aberto');
+  atual.textContent=b.textContent.trim();menu.classList.remove('aberto');document.body.classList.toggle('quadro-aberto',!!b.dataset.src);if(b.dataset.src&&menu._korvilFechar)menu._korvilFechar();if(!b.dataset.src&&menu._korvilAbrir)menu._korvilAbrir();
   if(!b.dataset.src){quadro.style.display='none';quadro.removeAttribute('src');mapa.style.display='flex';}
   else{mapa.style.display='none';quadro.style.display='block';quadro.src=b.dataset.src;}
 }});

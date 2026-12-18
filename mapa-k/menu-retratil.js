@@ -9,14 +9,16 @@ function estilo(){
  var s=document.createElement('style');s.id='korvil-visao-limpa';
  s.textContent=[
   '#title,#hint,.envHint{display:none!important}',
-  '#sideMenu{top:max(14px,env(safe-area-inset-top))!important;max-height:calc(100dvh - 28px);overflow-y:auto;scrollbar-width:thin}',
+  '#sideMenu{top:max(14px,env(safe-area-inset-top))!important;width:min(340px,90vw)!important;max-height:calc(100dvh - 28px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}',
+  '#sideMenu .elevFloor .name,#sideMenu .roomBtn{white-space:normal!important;word-break:break-word;line-height:1.25}',
+  '#sideMenu #elevPanel,#sideMenu #estrPanel,#sideMenu #editPanel{overflow-x:hidden}',
   '#sideMenu #actions,#sideMenu #controls,#sideMenu #legend{position:static!important;transform:none!important;width:100%!important;max-width:none!important;margin-top:8px}',
   '#sideMenu #actions{display:flex;gap:6px}#sideMenu #actions button{flex:1}',
   '#sideMenu #controls{display:flex;flex-wrap:wrap;justify-content:flex-start}',
   '#sideMenu #legend{max-height:38dvh;overflow-y:auto}',
   '#sideMenu .korvil-abas{position:static!important;transform:none!important;margin:0 0 8px;justify-content:center}',
-  '#sideMenu .korvil-abas button{flex:1;padding:9px 4px!important;font-size:13px}',
-  '#envMenu{max-height:calc(100dvh - 20px);overflow-y:auto;scrollbar-width:thin}',
+  '#sideMenu .korvil-abas button{flex:1;padding:9px 4px!important;font-size:12.5px;white-space:normal;line-height:1.2}',
+  '#envMenu{width:min(340px,90vw)!important;max-height:calc(100dvh - 20px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}',
   '#envMenu #views,#envMenu #items{position:static!important;transform:none!important;width:100%!important;max-width:none!important;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0;background:none;border:none;box-shadow:none;backdrop-filter:none}',
   '#envMenu #items .cap{display:none}',
   '#info{opacity:0;pointer-events:none;transition:opacity .4s}',
@@ -122,7 +124,7 @@ function ligar(menu){
  var aberto=true;
  menu.style.transition=(menu.style.transition?menu.style.transition+',':'')+'transform .35s ease,margin-left .35s ease,opacity .35s ease';
  var seta=document.createElement('button');
- seta.type='button';seta.textContent='‹';seta.title='Mostrar/esconder menu';seta.setAttribute('aria-label','Mostrar ou esconder o menu lateral');
+ seta.type='button';seta.className='korvil-seta'+(menu.id==='menu'?' korvil-seta-mapa':'');seta.textContent='‹';seta.title='Mostrar/esconder menu';seta.setAttribute('aria-label','Mostrar ou esconder o menu lateral');
  seta.style.cssText='position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:99999;width:26px;height:72px;padding:0;border:1px solid rgba(0,162,255,.7);border-left:none;border-radius:0 10px 10px 0;background:rgba(5,5,18,.72);color:#8fd0ff;font-size:20px;line-height:1;cursor:pointer;backdrop-filter:blur(6px);pointer-events:auto;touch-action:manipulation';
  document.body.appendChild(seta);
  function aplicar(){
@@ -144,6 +146,8 @@ function ligar(menu){
  }
  menu.dataset.transformOriginal=menu.style.transform||'';
  function alternar(){aberto=!aberto;aplicar();}
+ menu._korvilFechar=function(){if(aberto)alternar();};
+ menu._korvilAbrir=function(){if(!aberto)alternar();};
  seta.addEventListener('pointerdown',function(e){e.stopPropagation();});
  seta.addEventListener('click',function(e){e.stopPropagation();alternar();});
  /* Mapa K: o botao ☰ Menu da barra do topo alterna o mesmo menu, junto com a seta */

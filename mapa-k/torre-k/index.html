@@ -92,7 +92,7 @@
     padding:16px 20px; font-size:16px; font-weight:600; z-index:20;
   }
   /* menu lateral esquerdo: elevador + painel dos andares */
-  #sideMenu { left:14px; top:106px; width:240px; z-index:6; }
+  #sideMenu { left:14px; top:106px; width:min(340px,90vw); z-index:6; }
   #btnElevator {
     width:100%; display:flex; align-items:center; gap:10px; justify-content:flex-start;
     font-family:"Orbitron",sans-serif; font-size:15px; letter-spacing:.14em; min-height:46px;
@@ -109,7 +109,7 @@
     display:none; margin-top:8px; padding:10px;
     background:rgba(2,8,20,.78); border:1px solid rgba(56,189,248,.5); border-radius:14px;
     backdrop-filter:blur(10px); box-shadow:0 12px 36px rgba(0,0,0,.6);
-    max-height:calc(100dvh - 320px); overflow-y:auto;
+    max-height:calc(100dvh - 320px); overflow-y:auto; overflow-x:hidden;
   }
   #sideMenu.open #elevPanel { display:block; }
   .accessToggle { display:flex; gap:6px; }
@@ -126,7 +126,7 @@
     font-size:9.5px; font-weight:800; letter-spacing:.06em; padding:4px 4px; border-radius:6px;
     color:#0b0618; background:var(--c); box-shadow:0 0 10px var(--c);
   }
-  .elevFloor .name { font-weight:700; letter-spacing:.03em; white-space:nowrap; }
+  .elevFloor .name { font-weight:700; letter-spacing:.03em; white-space:normal; word-break:break-word; line-height:1.25; }
   .elevFloor .lock { margin-left:auto; font-size:13px; display:none; }
   .elevFloor.active { background:rgba(14,116,233,.55); border-color:#bae6fd; color:#fff; }
   .elevFloor.blocked { opacity:.45; }
@@ -190,7 +190,7 @@
     #actions { right:10px; flex-direction:column; align-items:flex-end; gap:6px; }
     #actions button { padding:6px 11px; font-size:13.5px; min-height:36px; }
     #hint { display:none; }
-    #sideMenu { left:8px; top:92px; width:204px; }
+    #sideMenu { left:8px; top:92px; width:min(340px,90vw); }
     #btnElevator { min-height:42px; font-size:13.5px; }
     #elevPanel { max-height:calc(100dvh - 390px); padding:8px; }
     .accessToggle button { min-height:34px; font-size:13px; white-space:nowrap; }
@@ -1811,11 +1811,16 @@
         };
       });
     }
-    var named = env.id === "estr-kor" ? "Sala K-EDITOR"
-      : env.id === "estr-forja" ? "Sala ÔMEGA" : null;
+    var reais = {
+      "estr-alfa": ["ESTRUTUÁRIO: CENTRAL", "ESTRUTUÁRIO: ALFA", "Salas", "Sub-IAs"],
+      "estr-kai": ["Ambiente Kai", "Salas", "Sub-IAs", "ESTRUTUÁRIO: CENTRAL"],
+      "estr-kbd": ["Ambiente K-B.D", "Salas", "Sub-IAs", "ESTRUTUÁRIO: CENTRAL"],
+      "estr-kor": ["Sala K-EDITOR", "Ambiente K-O.R", "Salas", "ESTRUTUÁRIO: CENTRAL"],
+      "estr-forja": ["Sala ÔMEGA", "Ambiente Forja", "Salas", "ESTRUTUÁRIO: CENTRAL"]
+    }[env.id] || ["Ambiente " + env.name, "Salas", "Sub-IAs", "ESTRUTUÁRIO: CENTRAL"];
     return [[8.2, 8.2], [-8.2, -8.2], [-8.2, 8.2], [8.2, -8.2]].map(function (p, i) {
       return {
-        name: i === 0 && named ? named : "Sala interna " + (i + 1),
+        name: reais[i],
         cx: p[0], cz: p[1], w: 15, d: 15, subs: []
       };
     });
@@ -2543,33 +2548,33 @@
  var menu=document.getElementById('sideMenu'),be=document.getElementById('btnEdit'),ep=document.getElementById('editPanel'),bv=document.getElementById('btnElevator');
  if(menu&&be&&bv){menu.insertBefore(be,bv);if(ep)menu.insertBefore(ep,bv);}
  // Abas EXTERNA / INTERNA
- var modo='externa';
+ var modo='externa';var ultimoAndar='T';
  var bar=document.createElement('div');
  bar.style.cssText='position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;background:#050512cc;border:1px solid #0057ff;border-radius:999px;padding:6px;font-family:Arial,sans-serif';
  bar.innerHTML='<button id="abaExt" style="border:0;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;background:#00a2ff;color:#fff">Estrutura EXTERNA</button><button id="abaInt" style="border:0;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;background:#0a0a1e;color:#8fd0ff">Estrutura INTERNA</button>';
  document.body.appendChild(bar);
  var ANDARES={
- 'T':{p:'elevador/comum/andares/t-terreo-central',s:[['Recepção Central A·B·C·D','salas/recepcao-de-entrada'],['Desenvolvimento Humano','salas/desenvolvimento-humano'],['› Agência de Talentos','salas/desenvolvimento-humano/salas/agencia-de-talentos'],['Cursos / Áreas','salas/cursos-areas'],['› Tecnologias','salas/cursos-areas/salas/tecnologias'],['› › Manutenção de Celulares','salas/cursos-areas/salas/tecnologias/salas/manutencao-de-celulares'],['› Educação Física','salas/cursos-areas/salas/educacao-fisica'],['› › K-TP','salas/cursos-areas/salas/educacao-fisica/salas/k-tp'],['› Empreendedorismo','salas/cursos-areas/salas/empreendedorismo'],['› Finanças','salas/cursos-areas/salas/financas'],['› Saúde','salas/cursos-areas/salas/saude'],['› › K-TH','salas/cursos-areas/salas/saude/salas/k-th'],['› › Massoterapia','salas/cursos-areas/salas/saude/salas/massoterapia'],['› › Terapia Holística','salas/cursos-areas/salas/saude/salas/terapia-holistica'],['› Beleza','salas/cursos-areas/salas/beleza'],['› › Cabeleireiro','salas/cursos-areas/salas/beleza/salas/cabeleireiro'],['› › Barbeiro','salas/cursos-areas/salas/beleza/salas/barbeiro'],['› › Manicure e Pedicure','salas/cursos-areas/salas/beleza/salas/manicure-e-pedicure'],['› › Estética','salas/cursos-areas/salas/beleza/salas/estetica'],['Negócios','salas/negocios'],['› Parcerias','salas/negocios/salas/parcerias'],['Central KORVIL','salas/central-korvil'],['Atendimento','salas/atendimento'],['Espera','salas/espera']]},
- '1':{p:'elevador/comum/andares/1-sistema-k',s:[['Recepção A·B·C·D','salas/recepcao'],['Serviços Profissionais','salas/servicos'],['› Eletricista','salas/servicos/salas/eletricista'],['› Faxineira','salas/servicos/salas/faxineira'],['› Piscineiro','salas/servicos/salas/piscineiro'],['Tecnologias','salas/tecnologia'],['SISTEMA K','salas/sistema-k']]},
- '2':{p:'elevador/comum/andares/2-k-tp',s:[['Recepção A·B·C·D','salas/recepcao'],['Treinamento Personalizado','salas/treinamento-personalizado'],['Projeto Transformação','salas/projeto-transformacao'],['K-TP','salas/k-tp'],['Treino','salas/treino'],['Avaliação','salas/avaliacao']]},
- '3':{p:'elevador/comum/andares/3-k-afortunado',s:[['Recepção A·B·C·D','salas/recepcao'],['Empreendedorismo','salas/empreendedorismo'],['› Consultoria','salas/empreendedorismo/salas/consultoria'],['Finanças','salas/financas'],['› Consultoria','salas/financas/salas/consultoria'],['Negócios','salas/negocios'],['K-AFORTUNADO','salas/k-afortunado']]},
- '4':{p:'elevador/comum/andares/4-k-alma',s:[['Recepção A·B·C·D','salas/recepcao'],['Saúde','salas/saude'],['› Terapia Holística','salas/saude/salas/terapia-holistica'],['› Fisioterapia','salas/saude/salas/fisioterapia'],['› Dentista','salas/saude/salas/dentista'],['Beleza','salas/beleza'],['› Cabeleireiro Unissex','salas/beleza/salas/cabeleireiro-unissex'],['› Manicure e Pedicure','salas/beleza/salas/manicure-e-pedicure'],['› Esteticista','salas/beleza/salas/esteticista'],['K-ALMA','salas/k-alma']]},
- 'K':{p:'elevador/comum/andares/k-morada-do-dono',s:[['Recepção','salas/recepcao'],['Morada do Dono','salas/morada-do-dono'],['Sala do dono','salas/sala-do-dono'],['Descanso','salas/descanso']]},
- 'H':{p:'elevador/comum/andares/h-heliponto',s:[['Heliponto','salas/heliponto']]},
- '0':{p:'elevador/comum/andares/0-meio-subsolo-garagem-exclusiva',s:[['Garagem Exclusiva','salas/garagem-exclusiva']]},
- '-1':{p:'elevador/privado/andares/-1-subsolo-laboratorio-privado',s:[['Laboratório Privado','']]}
+ 'T':{nome:'Central',p:'elevador/comum/andares/t-terreo-central',s:[['Recepção Central A·B·C·D','salas/recepcao-de-entrada'],['Desenvolvimento Humano','salas/desenvolvimento-humano'],['› Agência de Talentos','salas/desenvolvimento-humano/salas/agencia-de-talentos'],['Cursos / Áreas','salas/cursos-areas'],['› Tecnologias','salas/cursos-areas/salas/tecnologias'],['› › Manutenção de Celulares','salas/cursos-areas/salas/tecnologias/salas/manutencao-de-celulares'],['› Educação Física','salas/cursos-areas/salas/educacao-fisica'],['› › K-TP','salas/cursos-areas/salas/educacao-fisica/salas/k-tp'],['› Empreendedorismo','salas/cursos-areas/salas/empreendedorismo'],['› Finanças','salas/cursos-areas/salas/financas'],['› Saúde','salas/cursos-areas/salas/saude'],['› › K-TH','salas/cursos-areas/salas/saude/salas/k-th'],['› › Massoterapia','salas/cursos-areas/salas/saude/salas/massoterapia'],['› › Terapia Holística','salas/cursos-areas/salas/saude/salas/terapia-holistica'],['› Beleza','salas/cursos-areas/salas/beleza'],['› › Cabeleireiro','salas/cursos-areas/salas/beleza/salas/cabeleireiro'],['› › Barbeiro','salas/cursos-areas/salas/beleza/salas/barbeiro'],['› › Manicure e Pedicure','salas/cursos-areas/salas/beleza/salas/manicure-e-pedicure'],['› › Estética','salas/cursos-areas/salas/beleza/salas/estetica'],['Negócios','salas/negocios'],['› Parcerias','salas/negocios/salas/parcerias'],['Central KORVIL','salas/central-korvil'],['Atendimento','salas/atendimento'],['Espera','salas/espera']]},
+ '1':{nome:'SISTEMA K',p:'elevador/comum/andares/1-sistema-k',s:[['Recepção A·B·C·D','salas/recepcao'],['Serviços Profissionais','salas/servicos'],['› Eletricista','salas/servicos/salas/eletricista'],['› Faxineira','salas/servicos/salas/faxineira'],['› Piscineiro','salas/servicos/salas/piscineiro'],['Tecnologias','salas/tecnologia'],['SISTEMA K','salas/sistema-k']]},
+ '2':{nome:'K-TP',p:'elevador/comum/andares/2-k-tp',s:[['Recepção A·B·C·D','salas/recepcao'],['Treinamento Personalizado','salas/treinamento-personalizado'],['Projeto Transformação','salas/projeto-transformacao'],['K-TP','salas/k-tp'],['Treino','salas/treino'],['Avaliação','salas/avaliacao']]},
+ '3':{nome:'K-AFORTUNADO',p:'elevador/comum/andares/3-k-afortunado',s:[['Recepção A·B·C·D','salas/recepcao'],['Empreendedorismo','salas/empreendedorismo'],['› Consultoria','salas/empreendedorismo/salas/consultoria'],['Finanças','salas/financas'],['› Consultoria','salas/financas/salas/consultoria'],['Negócios','salas/negocios'],['K-AFORTUNADO','salas/k-afortunado']]},
+ '4':{nome:'K-ALMA',p:'elevador/comum/andares/4-k-alma',s:[['Recepção A·B·C·D','salas/recepcao'],['Saúde','salas/saude'],['› Terapia Holística','salas/saude/salas/terapia-holistica'],['› Fisioterapia','salas/saude/salas/fisioterapia'],['› Dentista','salas/saude/salas/dentista'],['Beleza','salas/beleza'],['› Cabeleireiro Unissex','salas/beleza/salas/cabeleireiro-unissex'],['› Manicure e Pedicure','salas/beleza/salas/manicure-e-pedicure'],['› Esteticista','salas/beleza/salas/esteticista'],['K-ALMA','salas/k-alma']]},
+ 'K':{nome:'Morada do Dono',p:'elevador/comum/andares/k-morada-do-dono',s:[['Recepção','salas/recepcao'],['Morada do Dono','salas/morada-do-dono'],['Sala do dono','salas/sala-do-dono'],['Descanso','salas/descanso']]},
+ 'H':{nome:'Heliponto',p:'elevador/comum/andares/h-heliponto',s:[['Heliponto','salas/heliponto']]},
+ '0':{nome:'Garagem Exclusiva',p:'elevador/comum/andares/0-meio-subsolo-garagem-exclusiva',s:[['Garagem Exclusiva','salas/garagem-exclusiva']]},
+ '-1':{nome:'Laboratório Privado',p:'elevador/privado/andares/-1-subsolo-laboratorio-privado',s:[['Laboratório Privado','']]}
  };
  var ESTRUTUARIOS=[
-  {n:'ESTRUTUÁRIO: ALFA',p:'elevador/privado/andares/estrutuario-alfa',s:[['Ambiente ALFA',''],['Salas','salas'],['Sub-IAs','salas/sub-ias']]},
-  {n:'ESTRUTUÁRIO: S.O.K.',p:'elevador/privado/andares/estrutuario-sok',s:[['Ambiente S.O.K.',''],['Salas das 16 IAs','salas']]},
-  {n:'ESTRUTUÁRIO: Kai',p:'elevador/privado/andares/estrutuario-kai',s:[['Ambiente Kai',''],['Salas','salas'],['Sub-IAs','salas/sub-ias']]},
-  {n:'ESTRUTUÁRIO: K-B.D',p:'elevador/privado/andares/estrutuario-k-bd',s:[['Ambiente K-B.D',''],['Salas','salas'],['Sub-IAs','salas/sub-ias']]},
-  {n:'ESTRUTUÁRIO: K-O.R',p:'elevador/privado/andares/estrutuario-kor',s:[['Ambiente K-O.R',''],['Salas','salas'],['Sala K-EDITOR','salas/k-editor']]},
-  {n:'ESTRUTUÁRIO: Forja',p:'elevador/privado/andares/estrutuario-forja',s:[['Ambiente Forja',''],['Salas','salas'],['Sala Ômega','salas/omega']]}
+  {tag:'-2',n:'ESTRUTUÁRIO: ALFA',p:'elevador/privado/andares/estrutuario-alfa',s:[['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central'],['ESTRUTUÁRIO: ALFA','../../estrutuario/?env=alfa'],['Ambiente ALFA',''],['Salas','salas'],['Sub-IAs','salas/sub-ias']]},
+  {tag:'-3',n:'ESTRUTUÁRIO: S.O.K.',p:'elevador/privado/andares/estrutuario-sok',s:[['Ambiente S.O.K.',''],['Salas das 16 IAs','salas'],['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central'],['ESTRUTUÁRIO: ALFA','../../estrutuario/?env=alfa']]},
+  {tag:'-4',n:'ESTRUTUÁRIO: Kai',p:'elevador/privado/andares/estrutuario-kai',s:[['Ambiente Kai',''],['Salas','salas'],['Sub-IAs','salas/sub-ias'],['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central']]},
+  {tag:'-5',n:'ESTRUTUÁRIO: K-B.D',p:'elevador/privado/andares/estrutuario-k-bd',s:[['Ambiente K-B.D',''],['Salas','salas'],['Sub-IAs','salas/sub-ias'],['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central']]},
+  {tag:'-6',n:'ESTRUTUÁRIO: K-O.R',p:'elevador/privado/andares/estrutuario-kor',s:[['Sala K-EDITOR','salas/k-editor'],['Ambiente K-O.R',''],['Salas','salas'],['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central']]},
+  {tag:'-7',n:'ESTRUTUÁRIO: Forja',p:'elevador/privado/andares/estrutuario-forja',s:[['Sala Ômega','salas/omega'],['Ambiente Forja',''],['Salas','salas'],['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central']]}
  ];
  function pintar(){document.getElementById('abaExt').style.background=modo==='externa'?'#00a2ff':'#0a0a1e';document.getElementById('abaExt').style.color=modo==='externa'?'#fff':'#8fd0ff';document.getElementById('abaInt').style.background=modo==='interna'?'#00a2ff':'#0a0a1e';document.getElementById('abaInt').style.color=modo==='interna'?'#fff':'#8fd0ff';}
  document.getElementById('abaExt').onclick=function(){modo='externa';pintar();fechar();};
- document.getElementById('abaInt').onclick=function(){modo='interna';pintar();dica();};
+ document.getElementById('abaInt').onclick=function(){modo='interna';pintar();if(!ov){var a=ANDARES[ultimoAndar]||ANDARES['T'];abrirInterno(ultimoAndar+' — '+a.nome,a.p,a.s);}};
  var ov=null;
  function fechar(){if(ov)ov.remove();ov=null;}
  function dica(){
@@ -2578,21 +2583,21 @@
    d.style.cssText='position:fixed;left:50%;top:118px;transform:translateX(-50%);z-index:31;background:#050512e6;color:#fff;border:1px solid #00a2ff;border-radius:12px;padding:10px 14px;font-family:Arial,sans-serif;font-size:13px;transition:opacity .8s;max-width:92vw;text-align:center';
    document.body.appendChild(d);setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove()},900);},4200);
  }
- function urlSala(base,slug){return base+(slug?'/'+slug:'')+'/ambiente.html';}
- function abrirInterno(titulo,base,salas){
+ function urlSala(base,slug){if(slug&&(slug.indexOf('?')>=0||slug.slice(-5)==='.html'||slug.charAt(0)==='.'))return slug;return base+(slug?'/'+slug:'')+'/ambiente.html';}
+ function abrirInterno(titulo,base,salas,idxInicial){idxInicial=idxInicial||0;
    fechar();
    ov=document.createElement('div');
    ov.style.cssText='position:fixed;inset:0;z-index:40;background:#020208;color:#fff;font-family:Arial,sans-serif;display:flex;flex-direction:column;animation:korvilEntra 1.2s ease';
-   var st=document.createElement('style');st.textContent='@keyframes korvilEntra{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:scale(1)}}@media(max-width:640px){#intSalas{width:150px!important;flex-basis:150px!important}}';ov.appendChild(st);
+   var st=document.createElement('style');st.textContent='@keyframes korvilEntra{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:scale(1)}}@media(max-width:640px){#intSalas{width:min(270px,74vw)!important;flex-basis:min(270px,74vw)!important}}#intSalas button{white-space:normal;word-break:break-word;line-height:1.3}';ov.appendChild(st);
    ov.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:#050512;border-bottom:1px solid #0057ff;flex-wrap:wrap"><button id="intVoltar" style="background:#0a0a1e;color:#fff;border:1px solid #00a2ff;border-radius:9px;padding:8px 12px;cursor:pointer">← Torre externa</button><b style="letter-spacing:1px">INTERNO · '+titulo+'</b><span style="color:#8fd0ff;font-size:13px">entrando pela recepção…</span></div>'
-   +'<div style="display:flex;flex:1;min-height:0"><aside id="intSalas" style="width:230px;flex:0 0 230px;overflow-y:auto;background:#04040e;border-right:1px solid #003a8a;padding:10px"></aside>'
-   +'<main style="flex:1;position:relative;min-width:0"><iframe id="intFrame" title="Ambiente 3D" src="'+urlSala(base,salas[0][1])+'" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#020208"></iframe></main></div>';
+   +'<div style="display:flex;flex:1;min-height:0"><aside id="intSalas" style="width:min(310px,84vw);flex:0 0 min(310px,84vw);overflow-y:auto;background:#04040e;border-right:1px solid #003a8a;padding:10px"></aside>'
+   +'<main style="flex:1;position:relative;min-width:0"><iframe id="intFrame" title="Ambiente 3D" src="'+urlSala(base,salas[idxInicial][1])+'" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#020208"></iframe></main></div>';
    document.body.appendChild(ov);
    var aside=ov.querySelector('#intSalas');
    var rot=document.createElement('div');rot.textContent='Ambientes 3D';rot.style.cssText='color:#8fd0ff;font-size:12px;font-weight:800;letter-spacing:1px;margin:2px 2px 8px';aside.appendChild(rot);
    salas.forEach(function(sala,i){
      var b=document.createElement('button');b.textContent=sala[0];
-     b.style.cssText='display:block;width:100%;text-align:left;background:'+(i===0?'#0a2a4e':'#070714')+';color:#fff;border:1px solid #123;border-radius:9px;padding:11px;margin:4px 0;cursor:pointer';
+     b.style.cssText='display:block;width:100%;text-align:left;background:'+(i===idxInicial?'#0a2a4e':'#070714')+';color:#fff;border:1px solid #123;border-radius:9px;padding:11px;margin:4px 0;cursor:pointer';
      b.onclick=function(){ov.querySelector('#intFrame').src=urlSala(base,sala[1]);Array.prototype.forEach.call(aside.querySelectorAll('button'),function(x){x.style.background='#070714'});b.style.background='#0a2a4e';};
      aside.appendChild(b);
    });
@@ -2604,19 +2609,43 @@
      b.onclick=function(){abrirInterno(e.n,e.p,e.s);};
      aside.appendChild(b);
    });
+   var fr=ov.querySelector('#intFrame');
+   fr.addEventListener('load',function(){try{var d=fr.contentDocument;if(!d)return;var st2=d.createElement('style');st2.textContent='#korvilMenu,#korvilSeta,#korvilTitulo{display:none!important}';d.head.appendChild(st2);}catch(e){}});
+   var rot3=document.createElement('div');rot3.textContent='Recepção · ala';rot3.style.cssText='color:#8fd0ff;font-size:12px;font-weight:800;letter-spacing:1px;margin:14px 2px 8px';aside.appendChild(rot3);
+   var linhaA=document.createElement('div');linhaA.style.cssText='display:flex;gap:6px';
+   ['A','B','C','D'].forEach(function(l){var ba=document.createElement('button');ba.textContent=l;ba.style.cssText='flex:1;background:#070714;color:#fff;border:1px solid #123;border-radius:9px;padding:11px 0;cursor:pointer;font-weight:800';ba.onclick=function(){try{var alvo=fr.contentDocument.querySelector('[data-ala="'+l+'"]');if(alvo)alvo.click();}catch(e){}};linhaA.appendChild(ba);});
+   aside.appendChild(linhaA);
+   var rot4=document.createElement('div');rot4.textContent='Arquivo';rot4.style.cssText='color:#8fd0ff;font-size:12px;font-weight:800;letter-spacing:1px;margin:14px 2px 8px';aside.appendChild(rot4);
+   [['Copiar código',function(){fetch(fr.src).then(function(r){return r.text();}).then(function(t){return navigator.clipboard.writeText(t);}).catch(function(){});}],
+    ['Baixar arquivo',function(){var a=document.createElement('a');a.href=fr.src;a.download='ambiente.html';document.body.appendChild(a);a.click();a.remove();}]
+   ].forEach(function(par){var bf=document.createElement('button');bf.textContent=par[0];bf.style.cssText='display:block;width:100%;text-align:left;background:#070714;color:#fff;border:1px solid #123;border-radius:9px;padding:11px;margin:4px 0;cursor:pointer';bf.onclick=par[1];aside.appendChild(bf);});
    ov.querySelector('#intVoltar').onclick=function(){modo='externa';pintar();fechar();};
  }
- // Clique num andar: externa destaca (comportamento atual), interna abre por dentro na pasta dele
+ // Clique num andar: externa destaca fora da torre; interna o elevador vai
+ // (torre translucida so na transicao) e abre a animacao de dentro do lugar
  document.addEventListener('click',function(ev){
-   if(modo!=='interna')return;
+   if(modo!=='interna'||ov)return;
+   var rb=ev.target.closest('#estrPanel .roomBtn');
+   if(rb){
+     var nomeSala=(rb.textContent||'').trim();
+     for(var i=0;i<ESTRUTUARIOS.length;i++){var e=ESTRUTUARIOS[i];
+       for(var j=0;j<e.s.length;j++){if(e.s[j][0]===nomeSala){
+         (function(e2,j2){setTimeout(function(){if(modo==='interna'&&!ov)abrirInterno(e2.tag+' — '+e2.n,e2.p,e2.s,j2);},1500);})(e,j);
+         return;}}}
+     return;
+   }
    var b=ev.target.closest('#legend button,#elevPanel button');
-   if(!b||ov)return;
+   if(!b||b.classList.contains('estrExpand'))return;
    var txt=(b.textContent||'').trim();
-   var m=txt.match(/^(-1|0|T|1|2|3|4|K|H)\b/);
+   var m=txt.match(/^(-[1-7]|0|T|1|2|3|4|K|H)\b/);
    if(!m)return;
-   var a=ANDARES[m[1]];if(!a)return;
-   ev.preventDefault();ev.stopPropagation();
-   abrirInterno(m[1]+' — '+(txt.replace(/^-?\w+\s*[—-]?\s*/,'')||txt),a.p,a.s);
+   var tag=m[1];
+   var estr=null;
+   ESTRUTUARIOS.forEach(function(e){if(e.tag===tag)estr=e;});
+   if(estr){setTimeout(function(){if(modo==='interna'&&!ov)abrirInterno(estr.tag+' — '+estr.n,estr.p,estr.s);},1500);return;}
+   var a=ANDARES[tag];if(!a)return;
+   ultimoAndar=tag;
+   setTimeout(function(){if(modo==='interna'&&!ov)abrirInterno(tag+' — '+a.nome,a.p,a.s);},1500);
  },true);
  pintar();
 })();
