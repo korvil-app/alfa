@@ -1733,6 +1733,7 @@
     elevStop = stop;
     elevTargetY = stop.y;
     elevMoving = Math.abs(stop.y - elevY) > 0.05;
+    setTranslucent(elevMoving); /* translucido so enquanto o elevador vai */
     elevStatus.textContent = elevMoving
       ? (goingUp ? "Subindo" : "Descendo") + " para " + stop.tag + " — " + stop.name + "…"
       : "Elevador no andar: " + stop.tag + " — " + stop.name;
@@ -1928,7 +1929,6 @@
     estrGroup.visible = open;
     if (open) {
       setSpin(false);
-      setTranslucent(true);
       refreshElevPanel();
       toast("Elevador no centro do (+) — clique no andar");
     } else {
@@ -1953,6 +1953,7 @@
       if (Math.abs(elevTargetY - elevY) < 0.04) {
         elevY = elevTargetY;
         elevMoving = false;
+        setTranslucent(false); /* chegou: torre opaca, fora real */
         elevStatus.textContent = "Elevador no andar: " + elevStop.tag + " — " + elevStop.name;
         if (elevStop.id === "subsolo" && accessMode === "dono") {
           showEstrPanel();
