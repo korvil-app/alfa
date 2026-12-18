@@ -163,6 +163,6 @@ function ligar(menu){
  }
  aplicar();
 }
-function init(){['menu','sideMenu','envMenu'].forEach(function(id){ligar(el(id));});}
+function init(){['sideMenu','envMenu'].forEach(function(id){ligar(el(id));});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

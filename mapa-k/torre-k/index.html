@@ -2566,7 +2566,7 @@
  };
  var ESTRUTUARIOS=[
   {tag:'-2',n:'ESTRUTUÁRIO: ALFA',p:'elevador/privado/andares/estrutuario-alfa',s:[['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central'],['ESTRUTUÁRIO: ALFA','../../estrutuario/?env=alfa'],['Ambiente ALFA',''],['Salas','salas'],['Sub-IAs','salas/sub-ias']]},
-  {tag:'-3',n:'ESTRUTUÁRIO: S.O.K.',p:'elevador/privado/andares/estrutuario-sok',s:[['Ambiente S.O.K.',''],['Salas das 16 IAs','salas'],['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central'],['ESTRUTUÁRIO: ALFA','../../estrutuario/?env=alfa']]},
+  {tag:'-3',n:'ESTRUTUÁRIO: S.O.K.',p:'elevador/privado/andares/estrutuario-sok',s:[['Ambiente S.O.K.',''],['Salas das 16 IAs','salas'],['Sala Alfa','salas/alfa'],['› Sub-IAs de Alfa','salas/alfa/sub-ias'],['Sala Forja','salas/forja'],['› Sub-IAs de Forja','salas/forja/sub-ias'],['Sala K-AFORTUNADO','salas/k-afortunado'],['› Sub-IAs de K-AFORTUNADO','salas/k-afortunado/sub-ias'],['Sala K-ALMA','salas/k-alma'],['› Sub-IAs de K-ALMA','salas/k-alma/sub-ias'],['Sala K-B.D','salas/k-bd'],['› Sub-IAs de K-B.D','salas/k-bd/sub-ias'],['Sala K-EDITOR','salas/k-editor'],['› Sub-IAs de K-EDITOR','salas/k-editor/sub-ias'],['Sala K.L','salas/k-l'],['› Sub-IAs de K.L','salas/k-l/sub-ias'],['Sala K-LONE','salas/k-lone'],['› Sub-IAs de K-LONE','salas/k-lone/sub-ias'],['Sala K-OMFOME','salas/k-omfome'],['› Sub-IAs de K-OMFOME','salas/k-omfome/sub-ias'],['Sala K-ONVERSA','salas/k-onversa'],['› Sub-IAs de K-ONVERSA','salas/k-onversa/sub-ias'],['Sala K-O.R','salas/k-or'],['› Sub-IAs de K-O.R','salas/k-or/sub-ias'],['Sala K-TP','salas/k-tp'],['› Sub-IAs de K-TP','salas/k-tp/sub-ias'],['Sala Kai','salas/kai'],['› Sub-IAs de Kai','salas/kai/sub-ias'],['Sala Ômega','salas/omega'],['› Sub-IAs de Ômega','salas/omega/sub-ias'],['Sala SISTEMA K','salas/sistema-k'],['› Sub-IAs de SISTEMA K','salas/sistema-k/sub-ias'],['Sala S.O.K.','salas/sok'],['› Sub-IAs de S.O.K.','salas/sok/sub-ias'],['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central'],['ESTRUTUÁRIO: ALFA','../../estrutuario/?env=alfa']]},
   {tag:'-4',n:'ESTRUTUÁRIO: Kai',p:'elevador/privado/andares/estrutuario-kai',s:[['Ambiente Kai',''],['Salas','salas'],['Sub-IAs','salas/sub-ias'],['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central']]},
   {tag:'-5',n:'ESTRUTUÁRIO: K-B.D',p:'elevador/privado/andares/estrutuario-k-bd',s:[['Ambiente K-B.D',''],['Salas','salas'],['Sub-IAs','salas/sub-ias'],['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central']]},
   {tag:'-6',n:'ESTRUTUÁRIO: K-O.R',p:'elevador/privado/andares/estrutuario-kor',s:[['Sala K-EDITOR','salas/k-editor'],['Ambiente K-O.R',''],['Salas','salas'],['ESTRUTUÁRIO: CENTRAL','../../estrutuario/?env=central']]},
@@ -2625,6 +2625,7 @@
  // (torre translucida so na transicao) e abre a animacao de dentro do lugar
  document.addEventListener('click',function(ev){
    if(modo!=='interna'||ov)return;
+   if(Date.now()-navDestino<2500)return;
    var rb=ev.target.closest('#estrPanel .roomBtn');
    if(rb){
      var nomeSala=(rb.textContent||'').trim();
@@ -2647,6 +2648,58 @@
    ultimoAndar=tag;
    setTimeout(function(){if(modo==='interna'&&!ov)abrirInterno(tag+' — '+a.nome,a.p,a.s);},1500);
  },true);
+
+ /* PAINEL DO ELEVADOR: cada andar/lugar abre seus ambientes e salas com
+    titulos reais, clicaveis, mostrando a animacao de cada um */
+ var navDestino=0;
+ function dadosNav(tag){
+   var estr=null;ESTRUTUARIOS.forEach(function(e){if(e.tag===tag)estr=e;});
+   if(estr)return{titulo:estr.tag+' — '+estr.n,p:estr.p,s:estr.s};
+   var a=ANDARES[tag];if(a)return{titulo:tag+' — '+a.nome,p:a.p,s:a.s};
+   return null;
+ }
+ function montarNavElevador(){
+   document.querySelectorAll('#elevFloors .elevFloor, #estrFloors .elevFloor').forEach(function(b){
+     if(b.dataset.navPronta)return;
+     var tagEl=b.querySelector('.tag');if(!tagEl)return;
+     var tag=tagEl.textContent.trim();var dados=dadosNav(tag);if(!dados)return;
+     b.dataset.navPronta='1';
+     var linha=b.parentNode;
+     /* estrutuarios: tira da tela o expandir/salas antigos (arquivos mantidos) */
+     if(linha&&linha.classList.contains('estrRow')){
+       var antiga=linha.nextElementSibling;
+       if(antiga&&antiga.classList.contains('estrRooms'))antiga.remove();
+       linha.querySelectorAll('.estrExpand').forEach(function(x){x.remove();});
+     }else{
+       linha=document.createElement('div');linha.className='estrRow';
+       b.parentNode.insertBefore(linha,b);linha.appendChild(b);
+     }
+     var caixa=document.createElement('div');caixa.className='estrRooms navSalas';
+     dados.s.forEach(function(sala,j){
+       var rb=document.createElement('button');rb.type='button';rb.className='roomBtn navSala';
+       rb.textContent=sala[0];
+       rb.addEventListener('click',function(ev){
+         ev.stopPropagation();
+         modo='interna';pintar();navDestino=Date.now();
+         b.click(); /* elevador vai: translucido so na transicao */
+         setTimeout(function(){if(!ov)abrirInterno(dados.titulo,dados.p,dados.s,j);},1500);
+       });
+       caixa.appendChild(rb);
+     });
+     var exp=document.createElement('button');exp.type='button';exp.className='estrExpand';
+     exp.textContent='▸';exp.setAttribute('aria-expanded','false');
+     exp.setAttribute('aria-label','Mostrar ambientes e salas de '+dados.titulo);
+     exp.addEventListener('click',function(ev){
+       ev.stopPropagation();
+       var aberto=caixa.classList.toggle('open');
+       exp.textContent=aberto?'▾':'▸';
+       exp.setAttribute('aria-expanded',aberto?'true':'false');
+     });
+     linha.appendChild(exp);
+     linha.parentNode.insertBefore(caixa,linha.nextSibling);
+   });
+ }
+ montarNavElevador();
  pintar();
 })();
 </script>
