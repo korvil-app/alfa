@@ -9,7 +9,6 @@ function estilo(){
  var s=document.createElement('style');s.id='korvil-visao-limpa';
  s.textContent=[
   '#title,#hint,.envHint{display:none!important}',
-  '#topo{display:none!important}#corpo{height:100%!important}',
   '#sideMenu{top:max(14px,env(safe-area-inset-top))!important;max-height:calc(100dvh - 28px);overflow-y:auto;scrollbar-width:thin}',
   '#sideMenu #actions,#sideMenu #controls,#sideMenu #legend{position:static!important;transform:none!important;width:100%!important;max-width:none!important;margin-top:8px}',
   '#sideMenu #actions{display:flex;gap:6px}#sideMenu #actions button{flex:1}',
@@ -124,20 +123,40 @@ function ligar(menu){
  menu.style.transition=(menu.style.transition?menu.style.transition+',':'')+'transform .35s ease,margin-left .35s ease,opacity .35s ease';
  var seta=document.createElement('button');
  seta.type='button';seta.textContent='‹';seta.title='Mostrar/esconder menu';seta.setAttribute('aria-label','Mostrar ou esconder o menu lateral');
- seta.style.cssText='position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:999;width:22px;height:64px;padding:0;border:1px solid rgba(0,162,255,.7);border-left:none;border-radius:0 10px 10px 0;background:rgba(5,5,18,.72);color:#8fd0ff;font-size:20px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)';
+ seta.style.cssText='position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:99999;width:26px;height:72px;padding:0;border:1px solid rgba(0,162,255,.7);border-left:none;border-radius:0 10px 10px 0;background:rgba(5,5,18,.72);color:#8fd0ff;font-size:20px;line-height:1;cursor:pointer;backdrop-filter:blur(6px);pointer-events:auto;touch-action:manipulation';
  document.body.appendChild(seta);
  function aplicar(){
-   if(aberto){menu.style.transform=menu.dataset.transformOriginal||'';menu.style.marginLeft='';menu.style.opacity='';menu.style.pointerEvents='';seta.textContent='‹';}
-   else{
+   if(aberto){
+     /* forca visivel: so limpar o inline nao basta, o @media do Mapa K
+        mantem o aside em translateX(-105%) e o menu nunca voltava */
+     menu.style.transform=menu.dataset.transformOriginal||'translateX(0)';
+     menu.style.marginLeft='0px';menu.style.opacity='1';
+     menu.style.pointerEvents='auto';menu.style.visibility='visible';
+     menu.classList.add('aberto');seta.textContent='‹';
+   }else{
      var w=menu.offsetWidth||300;
-     if(getComputedStyle(menu).position==='fixed'||getComputedStyle(menu).position==='absolute'){menu.style.transform='translateX(calc(-100% - 24px))';}
+     if(getComputedStyle(menu).position==='fixed'||getComputedStyle(menu).position==='absolute'){menu.style.transform='translateX(calc(-100% - 24px))';menu.style.marginLeft='0px';}
      else{menu.style.marginLeft=(-w-14)+'px';menu.style.transform='translateX(-14px)';}
-     menu.style.opacity='0';menu.style.pointerEvents='none';seta.textContent='›';
+     menu.style.opacity='0';menu.style.pointerEvents='none';
+     menu.classList.remove('aberto');seta.textContent='›';
    }
    seta.setAttribute('aria-expanded',aberto?'true':'false');
  }
  menu.dataset.transformOriginal=menu.style.transform||'';
- seta.addEventListener('click',function(){aberto=!aberto;aplicar();});
+ function alternar(){aberto=!aberto;aplicar();}
+ seta.addEventListener('pointerdown',function(e){e.stopPropagation();});
+ seta.addEventListener('click',function(e){e.stopPropagation();alternar();});
+ /* Mapa K: o botao ☰ Menu da barra do topo alterna o mesmo menu, junto com a seta */
+ var btnMenu=el('btnMenu');
+ if(btnMenu&&menu.id==='menu'){
+   btnMenu.onclick=function(){alternar();};
+   /* tela estreita: escolher um item recolhe o menu, como era antes */
+   menu.querySelectorAll('.mi').forEach(function(b){
+     b.addEventListener('click',function(){
+       if(window.innerWidth<=760&&aberto){aberto=false;aplicar();}
+     });
+   });
+ }
  aplicar();
 }
 function init(){['menu','sideMenu','envMenu'].forEach(function(id){ligar(el(id));});}
