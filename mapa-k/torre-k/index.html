@@ -1151,6 +1151,10 @@
   btnSpin.addEventListener("click", function () { setSpin(!spinning); });
   controls.addEventListener("start", function () { tween = null; if (spinning) setSpin(false); });
   setSpin(spinning);
+  /* ponte p/ comandos CV/CG (central de vozes/KOR emite, a Torre executa):
+     expõe só câmera/controles/giro, sem mudar visual nem comportamento */
+  window.KORVIL_TORRE = { camera: camera, controls: controls, girar: setSpin,
+    girando: function () { return spinning; } };
 
   /* posição inicial: 3/4 de frente, torre inteira no quadro */
   (function initCam() {
@@ -2592,7 +2596,7 @@
    var st=document.createElement('style');st.textContent='@keyframes korvilEntra{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:scale(1)}}@media(max-width:640px){#intSalas{width:min(270px,74vw)!important;flex-basis:min(270px,74vw)!important}}#intSalas button{white-space:normal;word-break:break-word;line-height:1.3}';ov.appendChild(st);
    ov.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:#050512;border-bottom:1px solid #0057ff;flex-wrap:wrap"><button id="intVoltar" style="background:#0a0a1e;color:#fff;border:1px solid #00a2ff;border-radius:9px;padding:8px 12px;cursor:pointer">← Torre externa</button><b style="letter-spacing:1px">INTERNO · '+titulo+'</b><span style="color:#8fd0ff;font-size:13px">entrando pela recepção…</span></div>'
    +'<div style="display:flex;flex:1;min-height:0"><aside id="intSalas" style="width:min(310px,84vw);flex:0 0 min(310px,84vw);overflow-y:auto;background:#04040e;border-right:1px solid #003a8a;padding:10px"></aside>'
-   +'<main style="flex:1;position:relative;min-width:0"><iframe id="intFrame" title="Ambiente 3D" src="'+urlSala(base,salas[idxInicial][1])+'" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#020208"></iframe></main></div>';
+   +'<main style="flex:1;position:relative;min-width:0"><iframe id="intFrame" title="Ambiente 3D" allow="camera; microphone; autoplay; fullscreen" allowfullscreen src="'+urlSala(base,salas[idxInicial][1])+'" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#020208"></iframe></main></div>';
    document.body.appendChild(ov);
    var aside=ov.querySelector('#intSalas');
    var rot=document.createElement('div');rot.textContent='Ambientes 3D';rot.style.cssText='color:#8fd0ff;font-size:12px;font-weight:800;letter-spacing:1px;margin:2px 2px 8px';aside.appendChild(rot);
@@ -2702,6 +2706,316 @@
  }
  montarNavElevador();
  pintar();
+})();
+</script>
+<script id="korvil-torre-comandos-cv-cg">
+/* CV/CG na Torre K: o motor de voz/gestos é da central (vozes/KOR) e NÃO é
+   duplicado aqui. Esta parte só escuta os comandos que a central emite
+   ('korvil-cg', 'korvil-cv', 'korvil-ia-navegar' e postMessage
+   {tipo:'korvil-navegar',termo}) e executa na Torre: girar/parar, zoom,
+   menu, abas externa/interna, elevador e navegação clicando no botão
+   correspondente do painel do elevador. Sem mudar visual/menu/EDITAR/seta. */
+(function(){
+'use strict';
+if(window.__korvilTorreComandos)return;window.__korvilTorreComandos=true;
+function el(id){return document.getElementById(id);}
+function norm(s){
+  s=String(s==null?'':s).toLowerCase();
+  if(s.normalize)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return s.replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
+}
+var ALIAS_IA={ktp:'k tp',kalma:'k alma',kafortunado:'k afortunado',sistemak:'sistema k',
+  kloja:'sala k l',komfome:'sala k omfome',kai:'estrutuario kai',kbd:'estrutuario k b d',
+  sok:'estrutuario s o k',omega:'sala omega',konversa:'sala k onversa',keditor:'sala k editor',
+  klone:'sala k lone',alfa:'estrutuario alfa',forja:'estrutuario forja',kor:'estrutuario kor'};
+function aplicarAlias(f){
+  var pares=[[/\bca te pe\b/g,'k tp'],[/\bca be de\b/g,'k b d'],[/\bsistema ca\b/g,'sistema k'],
+    [/\bca ele\b/g,'k l'],[/\bkaede\b/g,'k l'],[/\bcom fome\b/g,'k omfome'],[/\bkonfome\b/g,'k omfome'],
+    [/\bkoponversa\b/g,'k onversa'],[/\bcaitor\b/g,'k editor'],
+    [/\bktp\b/g,'k tp'],[/\bkalma\b/g,'k alma'],[/\bcalma\b/g,'k alma'],
+    [/\bkafortunado\b/g,'k afortunado'],[/\bsistemak\b/g,'sistema k'],[/\bkbd\b/g,'k b d'],
+    [/\bsok\b/g,'s o k'],[/\bkloja\b/g,'k l'],[/\bkomfome\b/g,'k omfome'],
+    [/\bkonversa\b/g,'k onversa'],[/\bkeditor\b/g,'k editor'],[/\bklone\b/g,'k lone'],
+    [/\bk o r\b/g,'kor'],[/\bprimeiro\b/g,'1'],[/\bsegundo\b/g,'2'],[/\bterceiro\b/g,'3'],
+    [/\bquarto\b/g,'4'],[/\bquinto\b/g,'morada do dono']];
+  pares.forEach(function(p){f=f.replace(p[0],p[1]);});
+  return f.replace(/\s+/g,' ').trim();
+}
+function fraseDe(d){
+  if(!d)return'';
+  if(typeof d==='string')return d;
+  if(typeof d!=='object')return'';
+  var nome=norm(d.nome||'');
+  if(nome.indexOf('chamar ')===0){
+    var cod=nome.slice(7).trim();
+    return ALIAS_IA[d.ia]||ALIAS_IA[cod]||cod;
+  }
+  if(d.texto)return d.texto;
+  if(d.termo)return d.termo;
+  if(d.comando)return d.comando;
+  if(d.destino)return d.destino;
+  if(d.nome)return d.nome;
+  if(d.ia)return ALIAS_IA[d.ia]||d.ia;
+  return'';
+}
+/* ---------- ações na Torre (reusa os botões/controles que já existem) ---------- */
+function menuAberto(){
+  var seta=document.querySelector('.korvil-seta');
+  if(seta)return seta.getAttribute('aria-expanded')==='true';
+  var m=el('sideMenu');return!!(m&&m.classList.contains('aberto'));
+}
+function definirMenu(abrir){
+  if(menuAberto()===abrir)return;
+  var seta=document.querySelector('.korvil-seta');
+  if(seta){seta.click();return;}
+  var m=el('sideMenu');if(m)m.classList.toggle('aberto',abrir);
+}
+function definirElevador(abrir){
+  if(abrir)definirMenu(true);
+  var m=el('sideMenu'),b=el('btnElevator');
+  if(m&&b&&(m.classList.contains('open')!==abrir))b.click();
+}
+function definirEditar(abrir){
+  if(abrir)definirMenu(true);
+  var b=el('btnEdit');
+  if(b&&(b.getAttribute('aria-expanded')==='true')!==abrir)b.click();
+}
+function girando(){
+  if(window.KORVIL_TORRE&&window.KORVIL_TORRE.girando)return!!window.KORVIL_TORRE.girando();
+  var b=el('btnSpin');return!!(b&&b.getAttribute('aria-pressed')==='true');
+}
+function definirGiro(on){
+  if(girando()===on)return;
+  if(window.KORVIL_TORRE&&window.KORVIL_TORRE.girar){window.KORVIL_TORRE.girar(on);return;}
+  var b=el('btnSpin');if(b)b.click();
+}
+function repassarInterno(termo){
+  var fr=el('intFrame');
+  if(fr&&fr.contentWindow)try{
+    fr.contentWindow.postMessage({tipo:'korvil-navegar',termo:termo,__korvilEncaminhado:true},'*');
+  }catch(e){}
+}
+var escalaCanvas=1,rotCanvas=0;
+function aplicarCanvas(){
+  var c=el('scene');if(!c)return;
+  c.style.transformOrigin='center center';
+  c.style.transform='perspective(1200px) rotateY('+rotCanvas+'deg) scale('+escalaCanvas+')';
+}
+function zoom(fator){
+  var t=window.KORVIL_TORRE;
+  if(t&&t.camera&&t.controls&&t.camera.position&&t.controls.target){
+    var alvo=t.controls.target;
+    var v=t.camera.position.clone().sub(alvo);
+    var d=v.length();if(!d)return;
+    var nd=Math.max(t.controls.minDistance||10,Math.min(t.controls.maxDistance||300,d/fator));
+    v.setLength(nd);t.camera.position.copy(alvo).add(v);t.controls.update();
+  }else{
+    escalaCanvas=Math.max(.4,Math.min(3,escalaCanvas*fator));aplicarCanvas();
+  }
+  repassarInterno(fator>1?'aumentar':'diminuir');
+}
+function girarCamera(graus){
+  var t=window.KORVIL_TORRE;
+  if(t&&t.camera&&t.controls&&t.camera.position&&t.controls.target){
+    var alvo=t.controls.target,v=t.camera.position.clone().sub(alvo);
+    var a=graus*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a);
+    var x=v.x*cos+v.z*sin,z=-v.x*sin+v.z*cos;
+    t.camera.position.set(alvo.x+x,t.camera.position.y,alvo.z+z);t.controls.update();
+  }else{rotCanvas=(rotCanvas+graus)%360;aplicarCanvas();}
+  repassarInterno(graus>0?'deslizar mao direita':'deslizar mao esquerda');
+}
+function velocidadeGiro(delta){
+  definirGiro(true);
+  var t=window.KORVIL_TORRE;
+  if(t&&t.controls)t.controls.autoRotateSpeed=
+    Math.max(.4,Math.min(4,(t.controls.autoRotateSpeed||1.1)+delta));
+}
+/* ---------- navegação: casa o texto falado com o botão do painel ---------- */
+function rotuloBotao(b){
+  var nome=b.querySelector?b.querySelector('.name'):null;
+  var tag=b.querySelector?b.querySelector('.tag'):null;
+  return norm((tag?tag.textContent+' ':'')+(nome?nome.textContent:(b.textContent||'')));
+}
+function dentro(b,sel){return!!(b.closest&&b.closest(sel));}
+function buscarBotao(destino){
+  if(!destino||destino==='torre'||destino==='sala'||destino==='ambiente'||destino==='lugar')return null;
+  if(destino.length===1&&'01234kht'.indexOf(destino)<0)return null;
+  var tokens=destino.split(' '),melhor=null;
+  var botoes=document.querySelectorAll(
+    '#elevPanel .elevFloor, #elevPanel .roomBtn, #legend button, #intSalas button');
+  Array.prototype.forEach.call(botoes,function(b){
+    if(b.classList.contains('estrExpand')||b.id==='intVoltar')return;
+    var rot=rotuloBotao(b);
+    if(!rot||rot==='copiar codigo'||rot==='baixar arquivo')return;
+    var rotTokens=rot.split(' '),base=0;
+    if(rot===destino)base=100;
+    else if((' '+rot+' ').indexOf(' '+destino+' ')>=0)base=85;
+    else if(tokens.every(function(t){return rotTokens.indexOf(t)>=0;}))base=75;
+    else if(rotTokens.length>=2&&rotTokens.every(function(t){return tokens.indexOf(t)>=0;}))base=70;
+    if(base<70)return;
+    var total=base+(b.classList.contains('elevFloor')?18:
+      dentro(b,'#intSalas')?12:dentro(b,'#legend')?6:0);
+    if(rot.indexOf('sub ias')>=0&&destino.indexOf('sub')<0)total-=15;
+    /* "recepção" sozinha: padrão é a Central (a da Morada é só "Recepção" e
+       venceria no exato); com o interno aberto, vale a recepção do andar atual */
+    if(destino==='recepcao'&&rot.indexOf('central')>=0)total+=el('intVoltar')?3:20;
+    if(total<75)return;
+    if(!melhor||total>melhor.total||(total===melhor.total&&rot.length<melhor.rot.length))
+      melhor={b:b,total:total,rot:rot};
+  });
+  return melhor?melhor.b:null;
+}
+var PREENCHIMENTO={ir:1,vai:1,va:1,abrir:1,abre:1,mostrar:1,mostra:1,navegar:1,navega:1,
+  entrar:1,entra:1,quero:1,leva:1,levar:1,chamar:1,chama:1,para:1,pro:1,pra:1,ao:1,a:1,o:1,
+  no:1,na:1,em:1,por:1,favor:1,agora:1,ai:1,la:1,andar:1,estrutura:1,interna:1,interno:1,
+  externa:1,externo:1,aba:1,modo:1,elevador:1,menu:1,dentro:1,fora:1,editar:1,
+  da:1,do:1,das:1,dos:1,de:1,ala:1,lado:1,vista:1,fechar:1,esconder:1,recolher:1,ocultar:1};
+function limparDestino(f){
+  return f.split(' ').filter(function(t){return t&&!PREENCHIMENTO[t];}).join(' ');
+}
+function acao(assinatura,executar){return{assinatura:assinatura,executar:executar};}
+function clicarAla(letra){
+  try{
+    var botoes=document.querySelectorAll('#intSalas button');
+    for(var i=0;i<botoes.length;i++)
+      if((botoes[i].textContent||'').trim()===letra){botoes[i].click();return;}
+  }catch(e){}
+}
+/* com o interno aberto, clicar no andar atrás do overlay não troca a tela:
+   entra pela recepção (ou pela sala do próprio lugar) daquele andar */
+function salaDoAndar(botao,destino){
+  var linha=botao.parentNode,caixa=linha?linha.nextElementSibling:null;
+  if(!caixa||!caixa.classList||!caixa.classList.contains('navSalas'))return null;
+  var salas=caixa.querySelectorAll('.roomBtn');
+  if(!salas.length)return null;
+  var i,rot;
+  for(i=0;i<salas.length;i++)if(rotuloBotao(salas[i]).indexOf('recepcao')>=0)return salas[i];
+  for(i=0;i<salas.length;i++)if(rotuloBotao(salas[i])===destino)return salas[i];
+  for(i=0;i<salas.length;i++){rot=rotuloBotao(salas[i]);
+    if((' '+rot+' ').indexOf(' '+destino+' ')>=0)return salas[i];}
+  return salas[0];
+}
+function interpretar(fraseOriginal){
+  var f=aplicarAlias(norm(fraseOriginal));
+  if(!f)return null;
+  if(f==='abrir chat'||f==='ativar ia'||f==='fechar chat')return null; /* é da central */
+  var fechar=/\b(fechar|esconder|recolher|ocultar)\b/.test(f);
+  if(f.indexOf('acelerar')>=0&&f.indexOf('gir')>=0)
+    return acao('giro:acelerar',function(){velocidadeGiro(.7);});
+  if(f.indexOf('desacelerar')>=0&&f.indexOf('gir')>=0)
+    return acao('giro:desacelerar',function(){velocidadeGiro(-.7);});
+  if((/\b(parar|pare|pausar|congelar)\b/.test(f)&&(f.indexOf('gir')>=0||f.split(' ').length<=2))||
+     f==='para'||f.indexOf('nao gir')>=0||
+     (/\bpara\b/.test(f)&&f.indexOf('gir')>=0&&f.indexOf('para')<f.indexOf('gir')))
+    return acao('giro:parar',function(){definirGiro(false);repassarInterno('parar');});
+  if(/\b(girar|gira|rodar|roda|rotacionar)\b/.test(f))
+    return acao('giro:girar',function(){definirGiro(true);repassarInterno('girar');});
+  if(f.indexOf('maos aproximando')>=0||/\b(diminuir|reduzir|afastar|zoom menos|menos zoom)\b/.test(f))
+    return acao('zoom:diminuir',function(){zoom(.8);});
+  if(f.indexOf('maos afastando')>=0||/\b(aumentar|ampliar|aproximar|zoom mais|mais zoom)\b/.test(f))
+    return acao('zoom:aumentar',function(){zoom(1.25);});
+  if(/deslizar.*direita/.test(f)||f.indexOf('virar cabeca direita')>=0)
+    return acao('camera:direita',function(){girarCamera(20);});
+  if(/deslizar.*esquerda/.test(f)||f.indexOf('virar cabeca esquerda')>=0)
+    return acao('camera:esquerda',function(){girarCamera(-20);});
+  if(/deslizar.*cima/.test(f))return acao('zoom:aumentar',function(){zoom(1.25);});
+  if(/deslizar.*baixo/.test(f))return acao('zoom:diminuir',function(){zoom(.8);});
+  if(f.indexOf('comandos')>=0)
+    return acao('comandos:'+(fechar?'esconder':'mostrar'),function(){
+      definirMenu(true);
+      var botoes=document.querySelectorAll('#sideMenu .korvil-menu-extra button');
+      for(var i=0;i<botoes.length;i++){
+        var aberto=botoes[i].getAttribute('aria-expanded')==='true';
+        if(aberto===fechar)botoes[i].click();
+        break;
+      }
+    });
+  if(f.indexOf('copiar')>=0||f.indexOf('baixar')>=0){
+    var copiar=f.indexOf('copiar')>=0;
+    return acao(copiar?'copiar':'baixar',function(){
+      var alvo=null,botoes=document.querySelectorAll('#intSalas button');
+      for(var i=0;i<botoes.length;i++)
+        if(norm(botoes[i].textContent)===(copiar?'copiar codigo':'baixar arquivo'))alvo=botoes[i];
+      alvo=alvo||el(copiar?'btnCopy':'btnDown');
+      if(alvo)alvo.click();
+    });
+  }
+  if(f==='voltar'||f.indexOf('voltar para torre')>=0||f.indexOf('sair do interno')>=0){
+    if(el('intVoltar'))return acao('voltar',function(){el('intVoltar').click();});
+    return null; /* sem interno aberto, voltar é da central/página */
+  }
+  var destino=limparDestino(f);
+  if(destino==='torre')destino='';
+  if(/\bmenu\b/.test(f)&&!destino)
+    return acao('menu:'+(fechar?'fechar':'abrir'),function(){definirMenu(!fechar);});
+  if(f==='menu')return acao('menu:abrir',function(){definirMenu(true);});
+  if(f.indexOf('elevador')>=0&&!destino)
+    return acao('elevador:'+(fechar?'fechar':'abrir'),function(){definirElevador(!fechar);});
+  if(/\b(editar|edicao)\b/.test(f)&&!destino)
+    return acao('editar:'+(fechar?'fechar':'abrir'),function(){definirEditar(!fechar);});
+  var interna=/\b(interna|interno|dentro)\b/.test(f);
+  var externa=/\b(externa|externo|fora)\b/.test(f);
+  if((interna||externa)&&!destino)
+    return acao('aba:'+(interna?'interna':'externa'),function(){
+      var b=el(interna?'abaInt':'abaExt');if(b)b.click();
+    });
+  var mVista=f.match(/\b(?:ala|lado|vista)\s+([abcd])\b/);
+  if(mVista&&f.indexOf('recepcao')<0&&f.split(' ').length<=7)
+    return acao('vista:'+mVista[1],function(){
+      var b=document.querySelector('[data-view="'+mVista[1].toUpperCase()+'"]');
+      if(b)b.click();
+    });
+  if(f==='de cima'||f==='topo'||f.indexOf('vista de cima')>=0||f==='ver de cima')
+    return acao('vista:topo',function(){
+      var b=document.querySelector('[data-view="TOPO"]');if(b)b.click();
+    });
+  var mAla=f.match(/\bala\s+([abcd])\b/);
+  var posAla=(mAla&&f.indexOf('recepcao')>=0)?mAla[1].toUpperCase():null;
+  if(posAla)destino=destino.split(' ').filter(function(t){
+    return t!==posAla.toLowerCase();}).join(' ');
+  var botao=buscarBotao(destino);
+  if(!botao)return null;
+  var abrirPainel=f.indexOf('elevador')>=0;
+  var fecharInterno=!!el('intVoltar')&&!dentro(botao,'#intSalas');
+  var alvoFinal=botao;
+  if(fecharInterno&&botao.classList.contains('elevFloor')){
+    var sala=salaDoAndar(botao,destino);
+    if(sala)alvoFinal=sala;
+  }
+  return acao('nav:'+rotuloBotao(botao)+(posAla?':'+posAla:''),function(){
+    if(abrirPainel)definirElevador(true);
+    if(fecharInterno&&el('intVoltar'))el('intVoltar').click();
+    alvoFinal.click();
+    if(posAla)setTimeout(function(){clicarAla(posAla);},1900);
+  });
+}
+var ultima={assinatura:'',quando:0};
+function tratar(detalhe){
+  try{
+    var frase=fraseDe(detalhe);
+    if(!frase)return;
+    var a=interpretar(frase);
+    if(!a)return;
+    var agora=Date.now();
+    /* mesmo comando vindo da página-mãe e de dentro do iframe (ou CV + CG
+       juntos) executa uma vez só */
+    if(ultima.assinatura===a.assinatura&&agora-ultima.quando<800)return;
+    ultima={assinatura:a.assinatura,quando:agora};
+    a.executar();
+  }catch(e){if(window.console&&console.warn)console.warn('Comando CV/CG na Torre:',e);}
+}
+['korvil-cg','korvil-cv','korvil-ia-navegar'].forEach(function(nome){
+  window.addEventListener(nome,function(e){tratar(e.detail);});
+});
+window.addEventListener('korvil-cg-giro',function(e){
+  if(e.detail&&e.detail.velocidade>0)tratar('girar');
+});
+window.addEventListener('message',function(e){
+  var d=e.data;
+  if(!d||typeof d!=='object')return;
+  if(d.tipo==='korvil-navegar'||d.tipo==='korvil-cg'||d.tipo==='korvil-cv'||
+     d.tipo==='korvil-ia-navegar')tratar(d.detalhe||d);
+});
 })();
 </script>
 <script src="../menu-retratil.js" defer></script></body>
