@@ -8,4 +8,4 @@
 <div class="row"><a class="btn" href="../">← Voltar</a><a class="btn" href="../../../../../../">🗺 Mapa K</a>
 <button onclick="baixar()">⬇ Baixar</button><button onclick="copiar(event)">⧉ Copiar código</button></div>
 </main><script>function baixar(){var b=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='index.html';a.click();URL.revokeObjectURL(a.href)}
-async function copiar(e){try{await navigator.clipboard.writeText('<!DOCTYPE html>\n'+document.documentElement.outerHTML);e.target.textContent='✓ Copiado!'}catch(_){e.target.textContent='Não deu p/ copiar'}setTimeout(()=>e.target.textContent='⧉ Copiar código',1800)}</script></body></html>
+async function copiar(e){try{await navigator.clipboard.writeText('<!DOCTYPE html>\n'+document.documentElement.outerHTML);e.target.textContent='✓ Copiado!'}catch(_){e.target.textContent='Não deu p/ copiar'}setTimeout(()=>e.target.textContent='⧉ Copiar código',1800)}</script><script src="https://korvil-app.github.io/konversa/vozes/vozes.js" data-ia="alfa"></script></body></html>
