@@ -1,0 +1,21 @@
+{
+ "name": "Escrituário KORVIL",
+ "short_name": "Escrituário",
+ "description": "O dicionário de todo o mundo KORVIL, de A a Z",
+ "id": "./index.html",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#050510",
+ "theme_color": "#050510",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any maskable"
+  }
+ ]
+}

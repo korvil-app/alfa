@@ -4,7 +4,7 @@ export const IA = {
   "nome": "Alfa",
   "nicho": "fonte de tudo",
   "funcoes": [
-    "Estruturário — dicionário vivo",
+    "Escrituário — dicionário vivo",
     "Biblioteca universal do KORVIL",
     "Laboratório de ideias",
     "Backup e fonte de tudo",
