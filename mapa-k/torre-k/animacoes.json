@@ -1,0 +1,427 @@
+{
+ "gerado": "2026-12-18",
+ "total_ambientes": 84,
+ "motor": "mapa-k/torre-k/ambiente-fisico.js",
+ "ambientes": [
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/0-meio-subsolo-garagem-exclusiva/ambiente.html",
+   "nome": "0 — Garagem Exclusiva",
+   "tipo": "garagem"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/0-meio-subsolo-garagem-exclusiva/salas/garagem-exclusiva/ambiente.html",
+   "nome": "Garagem Exclusiva",
+   "tipo": "garagem"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/ambiente.html",
+   "nome": "1 — SISTEMA K",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/salas/recepcao/ambiente.html",
+   "nome": "Recepção",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/salas/servicos/ambiente.html",
+   "nome": "Serviços",
+   "tipo": "servicos"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/salas/sistema-k/ambiente.html",
+   "nome": "SISTEMA K",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/salas/tecnologia/ambiente.html",
+   "nome": "Tecnologia",
+   "tipo": "tecnologia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/2-k-tp/ambiente.html",
+   "nome": "2 — K-TP",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/2-k-tp/salas/avaliacao/ambiente.html",
+   "nome": "Avaliação",
+   "tipo": "avaliacao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/2-k-tp/salas/k-tp/ambiente.html",
+   "nome": "K-TP",
+   "tipo": "academia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/2-k-tp/salas/recepcao/ambiente.html",
+   "nome": "Recepção",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/2-k-tp/salas/treino/ambiente.html",
+   "nome": "Treino",
+   "tipo": "academia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/3-k-afortunado/ambiente.html",
+   "nome": "3 — K-AFORTUNADO",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/3-k-afortunado/salas/financas/ambiente.html",
+   "nome": "Finanças",
+   "tipo": "financas"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/3-k-afortunado/salas/k-afortunado/ambiente.html",
+   "nome": "K-AFORTUNADO",
+   "tipo": "financas"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/3-k-afortunado/salas/negocios/ambiente.html",
+   "nome": "Negócios",
+   "tipo": "negocios"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/3-k-afortunado/salas/recepcao/ambiente.html",
+   "nome": "Recepção",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/ambiente.html",
+   "nome": "4 — K-ALMA",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/beleza/ambiente.html",
+   "nome": "Beleza",
+   "tipo": "beleza"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/k-alma/ambiente.html",
+   "nome": "K-ALMA",
+   "tipo": "alma"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/recepcao/ambiente.html",
+   "nome": "Recepção",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/saude/ambiente.html",
+   "nome": "Saúde",
+   "tipo": "saude"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/h-heliponto/ambiente.html",
+   "nome": "H — Heliponto",
+   "tipo": "heliponto"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/h-heliponto/salas/heliponto/ambiente.html",
+   "nome": "Heliponto",
+   "tipo": "heliponto"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/k-morada-do-dono/ambiente.html",
+   "nome": "K — Morada do Dono",
+   "tipo": "morada"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/k-morada-do-dono/salas/descanso/ambiente.html",
+   "nome": "Descanso",
+   "tipo": "morada"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/k-morada-do-dono/salas/morada-do-dono/ambiente.html",
+   "nome": "Morada do Dono",
+   "tipo": "morada"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/k-morada-do-dono/salas/recepcao/ambiente.html",
+   "nome": "Recepção",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/k-morada-do-dono/salas/sala-do-dono/ambiente.html",
+   "nome": "Sala do dono",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/ambiente.html",
+   "nome": "T — Térreo Central",
+   "tipo": "terreo"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/atendimento/ambiente.html",
+   "nome": "Atendimento",
+   "tipo": "atendimento"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/central-korvil/ambiente.html",
+   "nome": "Central KORVIL",
+   "tipo": "central"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/espera/ambiente.html",
+   "nome": "Espera",
+   "tipo": "espera"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/recepcao-de-entrada/ambiente.html",
+   "nome": "Recepção de entrada",
+   "tipo": "terreo"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/-1-subsolo-laboratorio-privado/ambiente.html",
+   "nome": "-1 — Laboratório Privado",
+   "tipo": "laboratorio"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-alfa/ambiente.html",
+   "nome": "ESTRUTUÁRIO: ALFA",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-alfa/salas/ambiente.html",
+   "nome": "Salas — ESTRUTUÁRIO: ALFA",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-alfa/salas/sub-ias/ambiente.html",
+   "nome": "Sub-IAs",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-forja/ambiente.html",
+   "nome": "ESTRUTUÁRIO: Forja",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-forja/salas/ambiente.html",
+   "nome": "Salas — ESTRUTUÁRIO: Forja",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-forja/salas/omega/ambiente.html",
+   "nome": "Sala Ômega",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-k-bd/ambiente.html",
+   "nome": "ESTRUTUÁRIO: K-B.D",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-k-bd/salas/ambiente.html",
+   "nome": "Salas — ESTRUTUÁRIO: K-B.D",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-k-bd/salas/sub-ias/ambiente.html",
+   "nome": "Sub-IAs",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-kai/ambiente.html",
+   "nome": "ESTRUTUÁRIO: Kai",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-kai/salas/ambiente.html",
+   "nome": "Salas — ESTRUTUÁRIO: Kai",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-kai/salas/sub-ias/ambiente.html",
+   "nome": "Sub-IAs",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-kor/ambiente.html",
+   "nome": "ESTRUTUÁRIO: K-O.R",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-kor/salas/ambiente.html",
+   "nome": "Salas — ESTRUTUÁRIO: K-O.R",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-kor/salas/k-editor/ambiente.html",
+   "nome": "Sala K-EDITOR",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/ambiente.html",
+   "nome": "ESTRUTUÁRIO: S.O.K.",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/alfa/ambiente.html",
+   "nome": "Sala Alfa",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/alfa/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de Alfa",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/ambiente.html",
+   "nome": "Salas do S.O.K.",
+   "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/forja/ambiente.html",
+   "nome": "Sala Forja",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/forja/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de Forja",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-afortunado/ambiente.html",
+   "nome": "Sala K-AFORTUNADO",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-afortunado/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de K-AFORTUNADO",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-alma/ambiente.html",
+   "nome": "Sala K-ALMA",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-alma/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de K-ALMA",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-bd/ambiente.html",
+   "nome": "Sala K-B.D",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-bd/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de K-B.D",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-editor/ambiente.html",
+   "nome": "Sala K-EDITOR",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-editor/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de K-EDITOR",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-l/ambiente.html",
+   "nome": "Sala K.L",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-l/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de K.L",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-lone/ambiente.html",
+   "nome": "Sala K-LONE",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-lone/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de K-LONE",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-omfome/ambiente.html",
+   "nome": "Sala K-OMFOME",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-omfome/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de K-OMFOME",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-onversa/ambiente.html",
+   "nome": "Sala K-ONVERSA",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-onversa/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de K-ONVERSA",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-or/ambiente.html",
+   "nome": "Sala K-O.R",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-or/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de K-O.R",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-tp/ambiente.html",
+   "nome": "Sala K-TP",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/k-tp/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de K-TP",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/kai/ambiente.html",
+   "nome": "Sala Kai",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/kai/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de Kai",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/omega/ambiente.html",
+   "nome": "Sala Ômega",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/omega/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de Ômega",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/sistema-k/ambiente.html",
+   "nome": "Sala SISTEMA K",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/sistema-k/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de SISTEMA K",
+   "tipo": "subias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/sok/ambiente.html",
+   "nome": "Sala S.O.K.",
+   "tipo": "ia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/privado/andares/estrutuario-sok/salas/sok/sub-ias/ambiente.html",
+   "nome": "Sub-IAs de S.O.K.",
+   "tipo": "subias"
+  }
+ ]
+}
