@@ -1182,6 +1182,52 @@
       return html;
     });
   }
+  document.getElementById("btnDown").addEventListener("click", function () {
+    fullCode().then(function (code) {
+      var url = URL.createObjectURL(new Blob([code], { type: "text/html" }));
+      var a = document.createElement("a");
+      a.href = url; a.download = "Torre-KORVIL.html";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      toast("Arquivo completo baixado: Torre-KORVIL.html");
+    }).catch(function () { toast("Não consegui gerar o arquivo agora."); });
+  });
+  document.getElementById("btnCopy").addEventListener("click", function () {
+    fullCode().then(function (code) {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(code);
+      var ta = document.createElement("textarea");
+      ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+    }).then(function () { toast("Código completo copiado."); })
+      .catch(function () { toast("Não consegui copiar agora — use Baixar arquivo."); });
+  });
+
+  /* ===== ELEVADOR no centro do (+) + GARAGEM EXCLUSIVA meio-subsolo + SUBSOLO laboratório ===== */
+  var GARAGE_Y = -3.2;   /* piso da garagem exclusiva (meio-subsolo, dentro da torre) */
+  var LAB_Y = -7.6;      /* piso do subsolo: laboratório privado, abaixo da garagem */
+  /* estrutuários abaixo do -1, descendo: Alfa, S.O.K., Kai, K-B.D, KOR, Forja */
+  var ESTR = [
+    { id: "estr-alfa",  tag: "-2", name: "Estrutuário Alfa",   base: -12.0, hex: 0xeab308, css: "#eab308" },
+    { id: "estr-sok",   tag: "-3", name: "Estrutuário S.O.K.", base: -16.4, hex: 0x38bdf8, css: "#38bdf8" },
+    { id: "estr-kai",   tag: "-4", name: "Estrutuário Kai",    base: -20.8, hex: 0x22d3ee, css: "#22d3ee" },
+    { id: "estr-kbd",   tag: "-5", name: "Estrutuário K-B.D",  base: -25.2, hex: 0x60a5fa, css: "#60a5fa" },
+    { id: "estr-kor",   tag: "-6", name: "Estrutuário KOR",    base: -29.6, hex: 0xa855f7, css: "#a855f7" },
+    { id: "estr-forja", tag: "-7", name: "Estrutuário Forja",  base: -34.0, hex: 0xc084fc, css: "#c084fc" }
+  ];
+  var STOPS = ESTR.slice().reverse().map(function (e) {
+    return { id: e.id, tag: e.tag, name: e.name, y: e.base + 1.9, css: e.css, client: false };
+  }).concat([
+    { id: "subsolo", tag: "-1", name: "Subsolo · Laboratório Privado", y: LAB_Y + 1.9, css: "#a855f7", client: false },
+    { id: "garagem", tag: "0", name: "Meio subsolo · Garagem Exclusiva",   y: GARAGE_Y + 1.5, css: "#22d3ee", client: false },
+    { id: "terreo",  tag: "T",  name: "Térreo Central",             y: FH / 2, floor: 0, css: "#2563eb", client: true },
+    { id: "f1",      tag: "1",      name: "SISTEMA K",           y: FH + FH / 2, floor: 1, css: "#38bdf8", client: true },
+    { id: "f2",      tag: "2",      name: "K-TP",                y: 2 * FH + FH / 2, floor: 2, css: "#0ea5e9", client: true },
+    { id: "f3",      tag: "3",      name: "K-AFORTUNADO",        y: 3 * FH + FH / 2, floor: 3, css: "#60a5fa", client: true },
+    { id: "f4",      tag: "4",      name: "K-ALMA",              y: 4 * FH + FH / 2, floor: 4, css: "#7dd3fc", client: true },
+    { id: "f5",      tag: "K",      name: "Morada do Dono",      y: 5 * FH + FH / 2, floor: 5, css: "#bae6fd", client: false },
+    { id: "heli",    tag: "H",    name: "Heliponto",           y: TOP + 2.0, css: "#38bdf8", client: false }
+  ]);
   function stopById(id) {
     for (var i = 0; i < STOPS.length; i++) if (STOPS[i].id === id) return STOPS[i];
     return STOPS[0];

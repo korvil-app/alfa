@@ -26,6 +26,18 @@ if(menu.length){
   a.style.cssText='color:#fff;text-decoration:none;font-size:13px;font-weight:'+(ativo?'900':'600')+';background:'+(ativo?cor:'#050512cc')+';border:1px solid '+cor+';border-radius:10px;padding:9px 12px;white-space:nowrap';
   nav.appendChild(a);
  });
+ /* visao limpa: comandos/copiar/baixar dentro do menu, so ao clicar */
+ var btnCmd=document.createElement('button');btnCmd.type='button';btnCmd.textContent='\u2318 Ver comandos';
+ btnCmd.style.cssText='color:#fff;font-size:13px;font-weight:700;background:#050512cc;border:1px solid '+cor+';border-radius:10px;padding:9px 12px;text-align:left;cursor:pointer';
+ var painelCmd=document.createElement('div');
+ painelCmd.style.cssText='display:none;color:#bae6fd;font-size:12.5px;line-height:1.45;font-weight:600;background:rgba(2,8,20,.85);border:1px solid '+cor+';border-radius:10px;padding:9px 11px;max-width:230px';
+ painelCmd.innerHTML='Arrastar gira a cena. Pin\u00e7a / scroll aproxima e afasta.<br>Seta na borda esquerda mostra e esconde este menu.<br>\u00cdcone da IA no canto inferior direito abre o chat dela.<br>Voz e gestos (CV/CG) comandam a tela: \u201cgirar\u201d, \u201cparar\u201d, \u201caumentar\u201d, \u201cabrir chat\u201d.';
+ btnCmd.addEventListener('click',function(){var ab=painelCmd.style.display!=='block';painelCmd.style.display=ab?'block':'none';btnCmd.textContent=ab?'\u2318 Esconder comandos':'\u2318 Ver comandos';});
+ nav.appendChild(btnCmd);nav.appendChild(painelCmd);
+ function codigo(){return fetch(location.href).then(function(r){return r.text();});}
+ [['\u29c9 Copiar c\u00f3digo',function(b){codigo().then(function(t){return navigator.clipboard.writeText(t);}).then(function(){b.textContent='\u2713 Copiado';setTimeout(function(){b.textContent='\u29c9 Copiar c\u00f3digo';},2000);}).catch(function(){b.textContent='N\u00e3o copiou aqui';});}],
+  ['\u2b07 Baixar arquivo',function(b){codigo().then(function(t){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/html'}));a.download=(location.pathname.split('/').filter(Boolean).pop()||'ambiente')+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}).catch(function(){b.textContent='N\u00e3o baixou aqui';});}]]
+ .forEach(function(par){var b=document.createElement('button');b.type='button';b.textContent=par[0];b.style.cssText=btnCmd.style.cssText;b.addEventListener('click',function(){par[1](b);});nav.appendChild(b);});
  document.body.appendChild(nav);
  nav.style.transition='transform .35s ease,opacity .35s ease';
  var seta=document.createElement('button');seta.type='button';seta.textContent='\u2039';seta.title='Mostrar/esconder menu';seta.setAttribute('aria-label','Mostrar ou esconder o menu de ambientes');
