@@ -1,6 +1,6 @@
 {
  "gerado": "2026-12-18",
- "total_ambientes": 84,
+ "total_ambientes": 118,
  "motor": "mapa-k/torre-k/ambiente-fisico.js",
  "ambientes": [
   {
@@ -16,17 +16,32 @@
   {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/ambiente.html",
    "nome": "1 — SISTEMA K",
-   "tipo": "ia"
+   "tipo": "recepcao"
   },
   {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/salas/recepcao/ambiente.html",
    "nome": "Recepção",
-   "tipo": "ia"
+   "tipo": "recepcao"
   },
   {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/salas/servicos/ambiente.html",
-   "nome": "Serviços",
+   "nome": "Serviços Profissionais",
    "tipo": "servicos"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/salas/servicos/salas/eletricista/ambiente.html",
+   "nome": "Eletricista",
+   "tipo": "eletricista"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/salas/servicos/salas/faxineira/ambiente.html",
+   "nome": "Faxineira",
+   "tipo": "limpeza"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/salas/servicos/salas/piscineiro/ambiente.html",
+   "nome": "Piscineiro",
+   "tipo": "piscineiro"
   },
   {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/salas/sistema-k/ambiente.html",
@@ -35,7 +50,7 @@
   },
   {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/1-sistema-k/salas/tecnologia/ambiente.html",
-   "nome": "Tecnologia",
+   "nome": "Tecnologias",
    "tipo": "tecnologia"
   },
   {
@@ -54,9 +69,19 @@
    "tipo": "academia"
   },
   {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/2-k-tp/salas/projeto-transformacao/ambiente.html",
+   "nome": "Projeto Transformação",
+   "tipo": "academia"
+  },
+  {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/2-k-tp/salas/recepcao/ambiente.html",
    "nome": "Recepção",
    "tipo": "recepcao"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/2-k-tp/salas/treinamento-personalizado/ambiente.html",
+   "nome": "Treinamento Personalizado",
+   "tipo": "academia"
   },
   {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/2-k-tp/salas/treino/ambiente.html",
@@ -69,9 +94,24 @@
    "tipo": "recepcao"
   },
   {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/3-k-afortunado/salas/empreendedorismo/ambiente.html",
+   "nome": "Empreendedorismo",
+   "tipo": "consultoria"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/3-k-afortunado/salas/empreendedorismo/salas/consultoria/ambiente.html",
+   "nome": "Consultoria — Empreendedorismo",
+   "tipo": "consultoria"
+  },
+  {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/3-k-afortunado/salas/financas/ambiente.html",
    "nome": "Finanças",
    "tipo": "financas"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/3-k-afortunado/salas/financas/salas/consultoria/ambiente.html",
+   "nome": "Consultoria — Finanças",
+   "tipo": "consultoria"
   },
   {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/3-k-afortunado/salas/k-afortunado/ambiente.html",
@@ -99,6 +139,21 @@
    "tipo": "beleza"
   },
   {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/beleza/salas/cabeleireiro-unissex/ambiente.html",
+   "nome": "Cabeleireiro Unissex",
+   "tipo": "cabeleireiro"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/beleza/salas/esteticista/ambiente.html",
+   "nome": "Esteticista",
+   "tipo": "estetica"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/beleza/salas/manicure-e-pedicure/ambiente.html",
+   "nome": "Manicure e Pedicure",
+   "tipo": "manicure"
+  },
+  {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/k-alma/ambiente.html",
    "nome": "K-ALMA",
    "tipo": "alma"
@@ -112,6 +167,21 @@
    "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/saude/ambiente.html",
    "nome": "Saúde",
    "tipo": "saude"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/saude/salas/dentista/ambiente.html",
+   "nome": "Dentista",
+   "tipo": "dentista"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/saude/salas/fisioterapia/ambiente.html",
+   "nome": "Fisioterapia",
+   "tipo": "fisioterapia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/4-k-alma/salas/saude/salas/terapia-holistica/ambiente.html",
+   "nome": "Terapia Holística",
+   "tipo": "terapia"
   },
   {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/h-heliponto/ambiente.html",
@@ -164,9 +234,109 @@
    "tipo": "central"
   },
   {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/ambiente.html",
+   "nome": "Cursos / Áreas",
+   "tipo": "cursos"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/beleza/ambiente.html",
+   "nome": "Beleza",
+   "tipo": "beleza"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/beleza/salas/barbeiro/ambiente.html",
+   "nome": "Barbeiro",
+   "tipo": "barbearia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/beleza/salas/cabeleireiro/ambiente.html",
+   "nome": "Cabeleireiro",
+   "tipo": "cabeleireiro"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/beleza/salas/estetica/ambiente.html",
+   "nome": "Estética",
+   "tipo": "estetica"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/beleza/salas/manicure-e-pedicure/ambiente.html",
+   "nome": "Manicure e Pedicure",
+   "tipo": "manicure"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/educacao-fisica/ambiente.html",
+   "nome": "Educação Física",
+   "tipo": "academia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/educacao-fisica/salas/k-tp/ambiente.html",
+   "nome": "K-TP",
+   "tipo": "academia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/empreendedorismo/ambiente.html",
+   "nome": "Empreendedorismo",
+   "tipo": "consultoria"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/financas/ambiente.html",
+   "nome": "Finanças",
+   "tipo": "financas"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/saude/ambiente.html",
+   "nome": "Saúde",
+   "tipo": "saude"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/saude/salas/k-th/ambiente.html",
+   "nome": "K-TH",
+   "tipo": "terapia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/saude/salas/massoterapia/ambiente.html",
+   "nome": "Massoterapia",
+   "tipo": "massoterapia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/saude/salas/terapia-holistica/ambiente.html",
+   "nome": "Terapia Holística",
+   "tipo": "terapia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/tecnologias/ambiente.html",
+   "nome": "Tecnologias",
+   "tipo": "tecnologia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/cursos-areas/salas/tecnologias/salas/manutencao-de-celulares/ambiente.html",
+   "nome": "Manutenção de Celulares",
+   "tipo": "bancada"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/desenvolvimento-humano/ambiente.html",
+   "nome": "Desenvolvimento Humano",
+   "tipo": "agencia"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/desenvolvimento-humano/salas/agencia-de-talentos/ambiente.html",
+   "nome": "Agência de Talentos",
+   "tipo": "agencia"
+  },
+  {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/espera/ambiente.html",
    "nome": "Espera",
    "tipo": "espera"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/negocios/ambiente.html",
+   "nome": "Negócios",
+   "tipo": "parcerias"
+  },
+  {
+   "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/negocios/salas/parcerias/ambiente.html",
+   "nome": "Parcerias",
+   "tipo": "parcerias"
   },
   {
    "caminho": "mapa-k/torre-k/elevador/comum/andares/t-terreo-central/salas/recepcao-de-entrada/ambiente.html",
