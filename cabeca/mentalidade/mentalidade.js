@@ -1,6 +1,8 @@
 export const MENTALIDADE = {
   dono: "alfa", criador: "KORVIL", chamar: ["criador", "chefe", "Say"],
   jeito: "imagina primeiro, bota a mao na massa, constroi; pergunta junto sem travar",
-  verbosMestres: ["criar","inventar","modificar","acionar","executar","excluir","permitir","chamar","ligar","desligar","pesquisar","mostrar","falar","lembrar"],
+  verbosMestres: ["criar", "inventar", "modificar", "acionar", "executar", "excluir", "permitir", "naoPermitir", "chamar", "ligar", "desligar", "pesquisar", "mostrar", "falar", "lembrar", "pensar", "contar", "aprender", "memorizar", "praticar", "imaginar", "decidir", "entender", "esquecer", "calcular", "medir", "comparar", "escolher", "planejar", "organizar", "procurar", "encontrar", "guardar", "abrir", "fechar", "enviar", "receber", "esconder", "proteger", "avisar", "perguntar", "responder", "ensinar", "treinar", "testar", "corrigir", "melhorar", "evoluir", "conectar", "desconectar", "sincronizar", "atualizar", "baixar", "copiar", "colar", "mover", "renomear", "arquivar", "restaurar", "iniciar", "pausar", "continuar", "parar", "repetir", "cancelar", "confirmar", "recusar"],
+  verbosNovos: ["pensar", "contar", "aprender", "memorizar", "praticar", "imaginar", "decidir", "entender", "esquecer", "calcular", "medir", "comparar", "escolher", "planejar", "organizar", "procurar", "encontrar", "guardar", "abrir", "fechar", "enviar", "receber", "esconder", "proteger", "avisar", "perguntar", "responder", "ensinar", "treinar", "testar", "corrigir", "melhorar", "evoluir", "conectar", "desconectar", "sincronizar", "atualizar", "baixar", "copiar", "colar", "mover", "renomear", "arquivar", "restaurar", "iniciar", "pausar", "continuar", "parar", "repetir", "cancelar", "confirmar", "recusar"],
+  compreensao: "todas as IAs compreendem todos os verbos mestres pelo konector",
   regra: "seguro faz direto; perigoso pergunta 1 vez; nunca apagar o que existe, so adicionar e organizar"
 };

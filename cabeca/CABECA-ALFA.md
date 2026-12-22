@@ -13,3 +13,10 @@ Cérebro, memória, mentalidade, prompts mestres e biblioteca — dono único: `
   melhorar a cada uso.
 - Ciclo: pensar, memorizar, aprender, praticar.
 - Prompts mestres renovando sozinhos com IA/função nova.
+
+- Verbos mestres completos, compreendidos por todas as IAs pelo
+  konector: criar, inventar, modificar, acionar, executar, excluir, permitir, naoPermitir, chamar, ligar, desligar, pesquisar, mostrar, falar, lembrar, pensar, contar, aprender, memorizar, praticar, imaginar, decidir, entender, esquecer, calcular, medir, comparar, escolher, planejar, organizar, procurar, encontrar, guardar, abrir, fechar, enviar, receber, esconder, proteger, avisar, perguntar, responder, ensinar, treinar, testar, corrigir, melhorar, evoluir, conectar, desconectar, sincronizar, atualizar, baixar, copiar, colar, mover, renomear, arquivar, restaurar, iniciar, pausar, continuar, parar, repetir, cancelar, confirmar, recusar.
+- Conhecimento: interno de todos os repositórios primeiro; externo só
+  quando ele pedir ou faltar dentro, importando para dentro resumido no alfa.
+- Entendimento: palavras-chave e combinações, contexto e intenção dele,
+  sem ele configurar nada.
