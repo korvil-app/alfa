@@ -12,3 +12,7 @@ Pontes, sem duplicar:
 2. Logica e dados: `kbd/versoes/interna/logica`
 3. Treinamento e teste: `ktp/versoes/interna/treinamento`
 4. Ligacao de tudo: `kod/konector`
+
+Cerebro dentro da cabeca, cabeca dentro do corpo/software, partes divididas.
+Memoria, mentalidade e afins sao do ALFA, dentro do alfa.
+K-TP passa para o codigo binario, o proprio cerebro.
