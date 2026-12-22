@@ -31,6 +31,18 @@
     "estado-do-corpo.js",
     "presenca.js"
   ],
+  "dados": [
+    "corpo-universal.js",
+    "estado-e-pendencias.js",
+    "filosofia.js",
+    "konector-camadas.js",
+    "modelos-gratis.js",
+    "objetivos.js",
+    "preferencias.js",
+    "prioridades.js",
+    "quem-e-korvil.js",
+    "regras.js"
+  ],
   "decisao": [
     "decisao-julgamento.js",
     "escolha.js",
