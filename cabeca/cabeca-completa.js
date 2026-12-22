@@ -9,81 +9,103 @@
     "praticar-evoluir.js"
   ],
   "atencao": [
-    "prioridade.js",
+    "atencao-foco.js",
     "foco-continuo.js",
-    "atencao-foco.js"
+    "prioridade.js"
   ],
   "biblioteca": [
     "camadas.js",
     "dicionario.js"
   ],
   "cerebro": [
-    "raciocinio.js",
+    "ciclo.js",
     "inteligencia.js",
-    "ciclo.js"
+    "raciocinio.js"
   ],
   "conhecimento": [
-    "interno.js",
-    "externo.js"
+    "externo.js",
+    "interno.js"
   ],
   "consciencia": [
+    "consciencia-corpo.js",
     "estado-do-corpo.js",
-    "presenca.js",
-    "consciencia-corpo.js"
+    "presenca.js"
   ],
   "decisao": [
-    "risco.js",
+    "decisao-julgamento.js",
     "escolha.js",
-    "decisao-julgamento.js"
+    "risco.js"
   ],
   "emocao": [
-    "personalidade-por-ia.js",
+    "emocao-personalidade.js",
     "estado.js",
-    "emocao-personalidade.js"
+    "personalidade-por-ia.js"
   ],
   "entendimento": [
-    "palavras-chave.js",
-    "contexto-intencao.js"
+    "contexto-intencao.js",
+    "palavras-chave.js"
   ],
   "imaginacao": [
-    "imaginar-criar.js",
-    "combinar-ideias.js"
+    "combinar-ideias.js",
+    "imaginar-criar.js"
+  ],
+  "intencao": [
+    "objetivo.js",
+    "persistencia.js",
+    "vontade-iniciativa.js"
   ],
   "linguagem": [
-    "nomes-exatos.js",
-    "falar-entender.js"
+    "falar-entender.js",
+    "nomes-exatos.js"
   ],
   "memoria": [
-    "resumo-por-assunto.js",
     "arquivos-repositorios.js",
-    "lembrar-esquecer.js"
+    "lembrar-esquecer.js",
+    "resumo-por-assunto.js"
   ],
   "mentalidade": [
     "filosofia.js",
     "verbos-mestres.js"
   ],
   "neuronios": [
-    "sinapses.js",
     "ativacao.js",
-    "neuronios.js"
+    "neuronios.js",
+    "sinapses.js"
   ],
   "pensamento": [
-    "pensamento-rapido.js",
-    "pensamento-profundo.js",
     "pensamento-criativo.js",
-    "pensamento-logico.js",
-    "pensamento-visual.js",
-    "pensamento-verbal.js",
-    "pensamento-estrategico.js",
     "pensamento-critico.js",
+    "pensamento-estrategico.js",
     "pensamento-intuitivo.js",
-    "pensamento-sistemico.js",
+    "pensamento-logico.js",
     "pensamento-matematico.js",
-    "pensamento-pratico.js"
+    "pensamento-pratico.js",
+    "pensamento-profundo.js",
+    "pensamento-rapido.js",
+    "pensamento-sistemico.js",
+    "pensamento-verbal.js",
+    "pensamento-visual.js"
+  ],
+  "percepcao": [
+    "percepcao-auditiva.js",
+    "percepcao-contexto.js",
+    "percepcao-visual.js"
   ],
   "prompts-mestres": [
-    "renovacao.js",
-    "por-ia.js"
+    "por-ia.js",
+    "renovacao.js"
+  ],
+  "raciocinio": [
+    "raciocinio-abdutivo.js",
+    "raciocinio-analogia.js",
+    "raciocinio-causa-efeito.js",
+    "raciocinio-contrafactual.js",
+    "raciocinio-dedutivo.js",
+    "raciocinio-hipoteses.js",
+    "raciocinio-indutivo.js",
+    "raciocinio-passo-a-passo.js",
+    "raciocinio-probabilidade.js",
+    "raciocinio-sistemico.js"
   ]
 };
   function listar() { return pastas; }
