@@ -114,5 +114,10 @@
  "regra": "todas diferentes tom/sotaque/genero/personalidade para reconhecer; dono muda na hora editando e renderiza; modelos so para repassar",
  "personalidade_fica": "dentro do arquivo/repositorio de cada IA, so codigo ancora chamando arquivo real do konversa",
  "mostrar_idade_no_chat": false,
- "padrao_contagem": "tentar manter metade homens metade mulheres, ex 16 = 8 e 8, depende de cada vez, so para nocao"
+ "padrao_contagem": "tentar manter metade homens metade mulheres, ex 16 = 8 e 8, depende de cada vez, so para nocao",
+ "reconhecimento": {
+  "preciso": true,
+  "privacidade_ruido": true,
+  "reconhecer_padrao_voz_dono": true
+ }
 }
