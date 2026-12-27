@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>LABORATORIO KORVIL</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#010409;color:#e0f2fe;font-family:system-ui}
+#ias{position:fixed;left:0;top:0;bottom:0;width:74px;background:#020617ee;border-right:1px solid #164e63;overflow-y:auto;z-index:5;padding:8px 4px}
+#ias b{display:block;text-align:center;color:#67e8f9;font-size:11px;letter-spacing:1px}
+.ia{display:block;width:100%;margin:6px 0;padding:8px 2px;background:#0f172a;color:#a5f3fc;border:1px solid #164e63;border-radius:10px;font-size:10px}
+.ia.on{border-color:#facc15;color:#fde68a}
+#hud{position:fixed;top:10px;left:84px;right:10px;text-align:center;letter-spacing:3px;color:#67e8f9;text-shadow:0 0 14px #06b6d4;z-index:4;pointer-events:none}
+#tools{position:fixed;bottom:10px;left:84px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;z-index:5}
+#tools button{background:#082f49;color:#a5f3fc;border:1px solid #155e75;border-radius:999px;padding:8px 12px}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:3}
+#fecharCam{position:fixed;top:44px;right:12px;z-index:6;display:none;background:#7f1d1d;color:#fff;border:0;border-radius:999px;padding:9px 14px}
+</style></head><body>
+<div id="ias"><b>IAs</b></div><div id="hud">LABORATORIO</div>
+<video id="cam" autoplay playsinline muted></video><button id="fecharCam">Fechar camera</button>
+<div id="tools">
+<button onclick="usar('mesa')">Mesa holografica</button><button onclick="usar('livro')">Livrinho escrituario</button>
+<button onclick="usar('torre')">Torre</button><button onclick="usar('paineis')">Paineis</button>
+<button onclick="usar('render')">Renderizar</button></div>
+<script src="../estrutuario/three.min.js"></script>
+<script>
+const ias=['K-A.I','ALFA','GENESIS','ESTRUTUARIO','ESCRITUARIO','ARMAGEDON','FORJA','K-ONVERSA','S.O.K','OMEGA','K-ALMA','K-TP','K-O.D','K-ONECTOR','K-UANTUS','K-LONE','K-O.R','K-B.D','K-EDITOR','APOCALIPSE','K.L','K-ARA'];
+const boxIas=document.getElementById('ias');
+ias.forEach(n=>{const b=document.createElement('button');b.className='ia';b.textContent=n;b.onclick=()=>{document.querySelectorAll('.ia').forEach(x=>x.classList.remove('on'));b.classList.add('on');escrever(n)};boxIas.appendChild(b)});
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x010409,10,34);
+const cam=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,100);cam.position.set(.6,1.7,6.4);
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+const cyan=0x22d3ee,gold=0xfacc15;
+const mat=(c,o=.95)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o});
+function bx(w,h,d,x,y,z,c,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y,z);scene.add(m);const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:cyan}));e.position.copy(m.position);scene.add(e);m.userData.e=e;return m}
+bx(16,.1,16,0,0,-2,0x082f49);bx(16,7,.2,0,3.5,-8,0x0b1e33);bx(.2,7,16,-7,3.5,-2,0x0b1e33,.9);bx(.2,7,16,7,3.5,-2,0x0b1e33,.9);
+// QUADRO preto normal, proporcao da tela do celular (vertical), na parede da frente
+const quadro=bx(3.4,5.6,.16,0,3.1,-7.75,0x000000,1);
+quadro.userData.e.material.color.set(gold);
+// escrita no quadro
+const cv=document.createElement('canvas');cv.width=512;cv.height=844;const g=cv.getContext('2d');
+const tex=new THREE.CanvasTexture(cv);
+function desenhar(txt){g.fillStyle='#000';g.fillRect(0,0,512,844);g.strokeStyle='#164e63';g.strokeRect(14,14,484,816);
+ g.fillStyle='#67e8f9';g.font='bold 44px system-ui';g.textAlign='center';g.fillText('LABORATORIO',256,90);
+ g.fillStyle='#fde68a';g.font='28px system-ui';g.fillText('toque no quadro',256,150);g.fillText('para abrir a camera',256,190);
+ if(txt){g.fillStyle='#a5f3fc';g.font='bold 40px system-ui';g.fillText(txt,256,420)} tex.needsUpdate=true}
+desenhar('');
+const tela=new THREE.Mesh(new THREE.PlaneGeometry(3.25,5.4),new THREE.MeshBasicMaterial({map:tex}));tela.position.set(0,3.1,-7.65);scene.add(tela);
+function escrever(n){desenhar(n)}
+// coisas ja criadas: so aparecem quando ele quiser usar
+const extras={};
+function grupo(nome,criar){if(!extras[nome]){extras[nome]=criar();scene.add(extras[nome])}extras[nome].visible=!extras[nome].visible}
+function usar(tipo){
+ if(tipo==='mesa')grupo('mesa',()=>{const gr=new THREE.Group();const m=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.7,.25,40),mat(0x164e63));m.position.set(0,.85,-2);gr.add(m);const h=new THREE.Mesh(new THREE.TorusGeometry(1,.04,10,70),mat(cyan,.9));h.rotation.x=Math.PI/2.4;h.position.set(0,1.8,-2);gr.add(h);gr.userData.h=h;return gr});
+ if(tipo==='livro')grupo('livro',()=>{const gr=new THREE.Group();const l=new THREE.Mesh(new THREE.BoxGeometry(.55,.75,.12),mat(0x1d4ed8));l.position.set(-3.4,2.2,-4.5);gr.add(l);gr.userData.l=l;return gr});
+ if(tipo==='torre')grupo('torre',()=>{const gr=new THREE.Group();for(let i=0;i<6;i++){const a=new THREE.Mesh(new THREE.BoxGeometry(1.4-i*.12,.55,1.4-i*.12),mat(0x0e3a52,.85));a.position.set(4.2,.5+i*.58,-5);gr.add(a)}return gr});
+ if(tipo==='paineis')grupo('paineis',()=>{const gr=new THREE.Group();for(let i=0;i<6;i++){const p=new THREE.Mesh(new THREE.BoxGeometry(1.1,.8,.06),mat(0x0e3a52,.88));p.position.set(-4.5+(i%3)*1.35,2.4-Math.floor(i/3)*1.05,-6.8);gr.add(p)}return gr});
+ if(tipo==='render'){desenhar('RENDERIZAR');window.open('renderizador.html','_blank')}
+}
+// clicar no quadro abre a camera de verdade
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let stream=null;
+async function abrirCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+ const v=document.getElementById('cam');v.srcObject=stream;v.style.display='block';document.getElementById('fecharCam').style.display='block';desenhar('CAMERA ABERTA')}
+ catch(e){desenhar('CAMERA NAO ABRIU')}}
+document.getElementById('fecharCam').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());document.getElementById('cam').style.display='none';document.getElementById('fecharCam').style.display='none'};
+// girar ambiente arrastando + toque curto no quadro
+let yaw=0,pitch=-.02,drag=false,px=0,py=0,moved=0;
+addEventListener('pointerdown',e=>{drag=true;moved=0;px=e.clientX;py=e.clientY});
+addEventListener('pointerup',e=>{drag=false;if(moved<8&&e.clientX>80){mouse.x=(e.clientX/innerWidth)*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(mouse,cam);
+ if(ray.intersectObject(tela).length)abrirCamera()}});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;moved+=Math.abs(dx)+Math.abs(dy);yaw-=dx*.004;pitch=Math.max(-.6,Math.min(.6,pitch-dy*.003));px=e.clientX;py=e.clientY});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)});
+const clock=new THREE.Clock();
+(function anim(){requestAnimationFrame(anim);const t=clock.getElapsedTime();
+ if(extras.mesa&&extras.mesa.visible)extras.mesa.userData.h.rotation.z=t*.7;
+ if(extras.livro&&extras.livro.visible){extras.livro.userData.l.position.y=2.2+Math.sin(t*1.6)*.12;extras.livro.userData.l.rotation.y=Math.sin(t*.8)*.35}
+ cam.rotation.order='YXZ';cam.rotation.y=yaw;cam.rotation.x=pitch;r.render(scene,cam)})();
+</script></body></html>
