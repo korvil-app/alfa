@@ -1,0 +1,118 @@
+{
+ "modelos": [
+  {
+   "id": "feminina-18",
+   "genero": "feminina",
+   "idade": 18,
+   "tom": 0.65,
+   "velocidade": 1.0,
+   "editavel": true,
+   "personalidade": "leve",
+   "sotaque": "neutro",
+   "nome_modelo": "feminina-18",
+   "voz_real_dela": true
+  },
+  {
+   "id": "feminina-30",
+   "genero": "feminina",
+   "idade": 30,
+   "tom": 0.76,
+   "velocidade": 1.0,
+   "editavel": true,
+   "personalidade": "calma",
+   "sotaque": "paulista",
+   "nome_modelo": "feminina-30",
+   "voz_real_dela": true
+  },
+  {
+   "id": "masculina-18",
+   "genero": "masculina",
+   "idade": 18,
+   "tom": 0.87,
+   "velocidade": 1.0,
+   "editavel": true,
+   "personalidade": "animada",
+   "sotaque": "carioca",
+   "nome_modelo": "masculina-18",
+   "voz_real_dela": true
+  },
+  {
+   "id": "masculina-30",
+   "genero": "masculina",
+   "idade": 30,
+   "tom": 0.98,
+   "velocidade": 1.0,
+   "editavel": true,
+   "personalidade": "seria",
+   "sotaque": "mineiro",
+   "nome_modelo": "masculina-30",
+   "voz_real_dela": true
+  },
+  {
+   "id": "masculina-50",
+   "genero": "masculina",
+   "idade": 50,
+   "tom": 1.09,
+   "velocidade": 0.95,
+   "editavel": true,
+   "personalidade": "carinhosa",
+   "sotaque": "nordestino",
+   "nome_modelo": "masculina-50",
+   "voz_real_dela": true
+  },
+  {
+   "id": "feminina-50",
+   "genero": "feminina",
+   "idade": 50,
+   "tom": 1.2,
+   "velocidade": 0.95,
+   "editavel": true,
+   "personalidade": "direta",
+   "sotaque": "sulista",
+   "nome_modelo": "feminina-50",
+   "voz_real_dela": true
+  }
+ ],
+ "por_ia": {
+  "K-ALMA": {
+   "modelo": "feminina-30",
+   "genero": "feminina",
+   "tom": "mulher",
+   "personalidade": "mulher, doutora, empreendedorismo e consultoria financeira"
+  },
+  "Sistema K": {
+   "genero": "masculina",
+   "tom": "homem"
+  },
+  "Omega": {
+   "genero": "masculina",
+   "tom": "homem voz mais grossa"
+  },
+  "Alpha": {
+   "genero": "feminina",
+   "tom": "mulher voz mais grossa"
+  },
+  "Kai": {
+   "genero": "masculina",
+   "voz": "voz do dono",
+   "tom": "configuracoes com som de corvo"
+  },
+  "Forja": {
+   "genero": "feminina"
+  },
+  "KOR/core": {
+   "genero": "feminina"
+  },
+  "GENESIS": {
+   "genero": "masculina",
+   "por_enquanto": true
+  },
+  "konversa": {
+   "genero": "feminina"
+  }
+ },
+ "regra": "todas diferentes tom/sotaque/genero/personalidade para reconhecer; dono muda na hora editando e renderiza; modelos so para repassar",
+ "personalidade_fica": "dentro do arquivo/repositorio de cada IA, so codigo ancora chamando arquivo real do konversa",
+ "mostrar_idade_no_chat": false,
+ "padrao_contagem": "tentar manter metade homens metade mulheres, ex 16 = 8 e 8, depende de cada vez, so para nocao"
+}
