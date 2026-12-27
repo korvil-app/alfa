@@ -1,0 +1,14 @@
+# Laboratorio Korvil — lista completa do dono (2026-12-27)
+- Casca levissima que puxa codigos, configuracoes e logicas pelo fluxo real, sem mostrar tudo de uma vez
+- Ambiente 3D amplo, primeira pessoa, gira arrastando; quadro preto normal na parede da frente, proporcao do celular
+- Clicar no quadro abre a camera de verdade; quem cuida da camera e o core
+- IAs no cantinho lateral esquerdo, fixas como nativo; todas executam e evoluem ao mesmo tempo; pode falar com uma so
+- Voz em tempo real: konversa grava a voz, padroes (pronuncia, timbre, frequencia) em codigo binario, vocabulario maior e idiomas; dicionario nas bibliotecas depois
+- Configuracoes de voz: escolher a voz de cada IA
+- GENESIS transforma a fala em prompt, manda para o prompt message, cai em cascata pelo fluxo
+- Renderizador e executor: renderiza/executa na hora, ate antes de acabar de falar, internamente, sem postar; "ja criei, quer que eu te mostre?"
+- Instantaneo, arquivos prontos; o que nao der vai para a fila de 3 minutos do fluxo do calendario
+- Scanner em tempo real e cortar layouts/conversoes: editor
+- TV Box e o escrituario: offline no celular/computador, posta depois para refinar e retorna evitando erros
+- Clientes: nao atualiza tudo de uma vez; nosso: atualiza tudo para ver renderizado
+- Estrutuario = ambiente de trabalho; livrinho = escrituario; nomes com -ario, sem acento
