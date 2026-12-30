@@ -1,19 +1,44 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Renderizador do Laboratorio</title><style>body{margin:0;background:#020617;color:#e0f2fe;font-family:system-ui}
 textarea{width:100%;height:38vh;background:#0f172a;color:#a5f3fc;border:0;padding:12px;box-sizing:border-box}
-iframe{width:100%;height:52vh;border:0;background:#000}button{background:#164e63;color:#fff;border:0;padding:12px 18px;border-radius:999px;margin:8px}</style></head><body>
+iframe{width:100%;height:52vh;border:0;background:#000}button{background:#164e63;color:#fff;border:0;padding:12px 18px;border-radius:999px;margin:8px}
+input{width:calc(100% - 16px);box-sizing:border-box;background:#0f172a;color:#a5f3fc;border:1px solid #164e63;border-radius:999px;padding:12px 16px;margin:0 8px;font-family:system-ui}
+#statusLink{margin:0 8px 8px;color:#a5f3fc;font-size:14px;min-height:18px}</style></head><body>
 <button onclick="baixarArquivo(this)">Baixar arquivo dele</button><button onclick="copiarArquivo(this)">Copiar arquivo dele</button>
+<input id="linkArquivo" type="url" inputmode="url" placeholder="Cole o link do arquivo aqui">
+<button onclick="baixarPorLink(this)">Baixar por link</button>
+<div id="statusLink"></div>
 <textarea id="codigo"><h1 style="color:#22d3ee;font-family:system-ui;text-align:center">Renderizado na hora</h1></textarea>
 <button onclick="renderizar()">Renderizar agora</button>
 <iframe id="previa"></iframe>
 <button onclick="baixarRenderizado(this)">Baixar código renderizado</button><button onclick="copiarRenderizado(this)">Copiar código renderizado</button>
-<script>function renderizar(){document.getElementById('previa').srcdoc=document.getElementById('codigo').value}renderizar()
+<script>function renderizar(){var p=document.getElementById('previa');p.removeAttribute('src');p.srcdoc=document.getElementById('codigo').value}renderizar()
 function aviso(botao,texto){var antes=botao.textContent;botao.textContent=texto;setTimeout(function(){botao.textContent=antes},1500)}
-function baixar(nome,texto){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:'text/html;charset=utf-8'}));a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
+function baixarBlob(nome,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
+function baixar(nome,texto){baixarBlob(nome,new Blob([texto],{type:'text/html;charset=utf-8'}))}
 async function copiar(texto){try{await navigator.clipboard.writeText(texto);return true}catch(e){var t=document.createElement('textarea');t.value=texto;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}t.remove();return ok}}
 async function arquivoDele(){try{var r=await fetch(location.href);if(r.ok)return await r.text()}catch(e){}return '<!doctype html>\n'+document.documentElement.outerHTML}
 async function baixarArquivo(botao){baixar('renderizador.html',await arquivoDele());aviso(botao,'Baixando arquivo dele')}
 async function copiarArquivo(botao){aviso(botao,await copiar(await arquivoDele())?'Arquivo dele copiado':'Não consegui copiar')}
 function baixarRenderizado(botao){renderizar();baixar('codigo-renderizado.html',document.getElementById('codigo').value);aviso(botao,'Baixando código renderizado')}
-async function copiarRenderizado(botao){renderizar();aviso(botao,await copiar(document.getElementById('codigo').value)?'Código renderizado copiado':'Não consegui copiar')}</script>
+async function copiarRenderizado(botao){renderizar();aviso(botao,await copiar(document.getElementById('codigo').value)?'Código renderizado copiado':'Não consegui copiar')}
+var linkCarregado={url:'',blob:null,nome:'arquivo.html'};
+function statusLink(texto){document.getElementById('statusLink').textContent=texto}
+function normalizarLink(){var v=document.getElementById('linkArquivo').value.trim();if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;return v}
+function nomeDoLink(url){try{var partes=new URL(url).pathname.split('/').filter(Boolean);var nome=decodeURIComponent(partes[partes.length-1]||'index.html');if(!/\.[a-z0-9]{1,10}$/i.test(nome))nome+='.html';return nome}catch(e){return 'arquivo.html'}}
+function mostrarPeloLink(url){var p=document.getElementById('previa');p.removeAttribute('srcdoc');p.src=url}
+async function carregarLink(){var url=normalizarLink();if(!url)return false;statusLink('Carregando e renderizando o link...');mostrarPeloLink(url);
+try{var r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);var blob=await r.blob();linkCarregado={url:url,blob:blob,nome:nomeDoLink(url)};
+var tipo=(blob.type||r.headers.get('content-type')||'').toLowerCase();
+if(/text|html|json|javascript|xml|css|svg/.test(tipo)||/\.(html?|txt|css|js|json|md|svg|xml)$/i.test(linkCarregado.nome)){document.getElementById('codigo').value=await blob.text();renderizar();statusLink('Renderizado real do link. Pronto para baixar o original.')}
+else{mostrarPeloLink(url);statusLink('Arquivo carregado do link. Pronto para baixar o original.')}
+return true}catch(e){linkCarregado={url:url,blob:null,nome:nomeDoLink(url)};mostrarPeloLink(url);statusLink('Mostrando renderizado pelo link. Se esse site bloquear baixar direto, o botão abre o original.');return false}}
+async function baixarPorLink(botao){var url=normalizarLink();if(!url){statusLink('Cole um link primeiro.');return}
+if(linkCarregado.url!==url||!linkCarregado.blob)await carregarLink();
+if(linkCarregado.blob){baixarBlob(linkCarregado.nome,linkCarregado.blob);aviso(botao,'Baixando original do link');statusLink('Baixando o arquivo original do link: '+linkCarregado.nome)}
+else{var a=document.createElement('a');a.href=url;a.download=linkCarregado.nome;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();aviso(botao,'Abrindo original do link');statusLink('Esse site bloqueou baixar direto aqui, então abri o original pelo link.')}}
+var tempoLink=null;
+document.getElementById('linkArquivo').addEventListener('paste',function(){setTimeout(carregarLink,50)});
+document.getElementById('linkArquivo').addEventListener('input',function(){clearTimeout(tempoLink);tempoLink=setTimeout(carregarLink,700)});
+document.getElementById('linkArquivo').addEventListener('keydown',function(e){if(e.key==='Enter')carregarLink()});</script>
 </body></html>
