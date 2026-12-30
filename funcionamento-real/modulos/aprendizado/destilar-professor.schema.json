@@ -1,0 +1,12 @@
+{
+  "funcao": "destilar-professor",
+  "categoria": "aprendizado",
+  "dona": "ALFA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

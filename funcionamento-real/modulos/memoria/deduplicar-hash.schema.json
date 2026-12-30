@@ -1,0 +1,12 @@
+{
+  "funcao": "deduplicar-hash",
+  "categoria": "memoria",
+  "dona": "ALFA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

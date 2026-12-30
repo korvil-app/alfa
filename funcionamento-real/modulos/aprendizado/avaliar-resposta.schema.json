@@ -1,0 +1,12 @@
+{
+  "funcao": "avaliar-resposta",
+  "categoria": "aprendizado",
+  "dona": "ALFA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

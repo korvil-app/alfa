@@ -1,0 +1,12 @@
+{
+  "funcao": "verificar-hash-pesos",
+  "categoria": "cerebro",
+  "dona": "ALFA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

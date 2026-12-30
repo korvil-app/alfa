@@ -1,0 +1,101 @@
+{
+  "ia": "ALFA",
+  "repo": "korvil-app/alfa",
+  "funcao": "cerebro, memoria, fonte e backup",
+  "versao": "2026-12-30.1",
+  "ativacao": "automatica ao abrir",
+  "pecas": [
+    {
+      "nome": "Qwen3-0.6B",
+      "url": "https://huggingface.co/Qwen/Qwen3-0.6B",
+      "licenca": "Apache-2.0",
+      "uso": "cerebro leve pt-BR celular Q4; PC Qwen3-4B; pesos fora do repo com hash"
+    },
+    {
+      "nome": "llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "licenca": "MIT",
+      "uso": "motor GGUF Android/PC"
+    },
+    {
+      "nome": "WebLLM",
+      "url": "https://github.com/mlc-ai/web-llm",
+      "licenca": "Apache-2.0",
+      "uso": "navegador WebGPU"
+    },
+    {
+      "nome": "Transformers.js",
+      "url": "https://github.com/huggingface/transformers.js",
+      "licenca": "Apache-2.0",
+      "uso": "WebGPU/WASM embeddings/visao/audio"
+    },
+    {
+      "nome": "multilingual-e5-small",
+      "url": "https://huggingface.co/Xenova/multilingual-e5-small",
+      "licenca": "MIT",
+      "uso": "embeddings 384d"
+    },
+    {
+      "nome": "Orama",
+      "url": "https://github.com/oramasearch/orama",
+      "licenca": "Apache-2.0",
+      "uso": "busca hibrida"
+    },
+    {
+      "nome": "sqlite-vec",
+      "url": "https://github.com/asg017/sqlite-vec",
+      "licenca": "MIT/Apache-2.0",
+      "uso": "vetor SQLite/WASM"
+    },
+    {
+      "nome": "LanceDB",
+      "url": "https://github.com/lancedb/lancedb",
+      "licenca": "Apache-2.0",
+      "uso": "memoria PC"
+    },
+    {
+      "nome": "Automerge",
+      "url": "https://github.com/automerge/automerge",
+      "licenca": "MIT",
+      "uso": "sync CRDT"
+    }
+  ],
+  "categorias": {
+    "cerebro": [
+      "manifesto-modelo",
+      "ativacao-automatica",
+      "escolher-modelo-aparelho",
+      "verificar-hash-pesos",
+      "troca-versao-atomica"
+    ],
+    "memoria": [
+      "guardar-fonte",
+      "buscar-memoria",
+      "indexar-arquivos",
+      "deduplicar-hash",
+      "exportar-backup"
+    ],
+    "aprendizado": [
+      "registrar-exemplo",
+      "registrar-correcao",
+      "fila-treino",
+      "avaliar-resposta",
+      "destilar-professor"
+    ],
+    "fonte": [
+      "manifesto-licencas",
+      "registro-versoes",
+      "origem-arquivo",
+      "integridade",
+      "restaurar"
+    ]
+  },
+  "regras": [
+    "um dono por funcao",
+    "sem apagar antigo",
+    "sem segredos",
+    "licenca respeitada",
+    "compactacao sem perda com hash",
+    "buscador confere licenca antes"
+  ]
+}

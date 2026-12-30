@@ -1,0 +1,12 @@
+{
+  "funcao": "guardar-fonte",
+  "categoria": "memoria",
+  "dona": "ALFA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

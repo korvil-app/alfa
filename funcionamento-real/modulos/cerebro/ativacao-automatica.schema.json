@@ -1,0 +1,12 @@
+{
+  "funcao": "ativacao-automatica",
+  "categoria": "cerebro",
+  "dona": "ALFA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "funcao": "escolher-modelo-aparelho",
+  "categoria": "cerebro",
+  "dona": "ALFA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "funcao": "indexar-arquivos",
+  "categoria": "memoria",
+  "dona": "ALFA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}
