@@ -12,7 +12,14 @@ input{width:calc(100% - 16px);box-sizing:border-box;background:#0f172a;color:#a5
 <button onclick="renderizar()">Renderizar agora</button>
 <iframe id="previa"></iframe>
 <button onclick="baixarRenderizado(this)">Baixar código renderizado</button><button onclick="copiarRenderizado(this)">Copiar código renderizado</button>
-<script>function renderizar(){var p=document.getElementById('previa');p.removeAttribute('src');p.srcdoc=document.getElementById('codigo').value}renderizar()
+<script src="https://korvil-app.github.io/korvil-app/k-osmos/funcionamento/conector.js"></script>
+<script>var linkCarregado={url:'',blob:null,nome:'arquivo.html'};
+function htmlComBase(texto,url){if(window.KOSMOS&&window.KOSMOS.htmlRenderizavel)return window.KOSMOS.htmlRenderizavel(texto,url);
+if(!url||/<base\s/i.test(texto))return texto;var base='<base href="'+url.replace(/"/g,'&quot;')+'">';
+if(/<head[^>]*>/i.test(texto))return texto.replace(/<head[^>]*>/i,function(m){return m+base});
+if(/<html[^>]*>/i.test(texto))return texto.replace(/<html[^>]*>/i,function(m){return m+'<head>'+base+'</head>'});
+return base+texto}
+function renderizar(){var p=document.getElementById('previa');p.removeAttribute('src');p.srcdoc=htmlComBase(document.getElementById('codigo').value,linkCarregado.url)}renderizar()
 function aviso(botao,texto){var antes=botao.textContent;botao.textContent=texto;setTimeout(function(){botao.textContent=antes},1500)}
 function baixarBlob(nome,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
 function baixar(nome,texto){baixarBlob(nome,new Blob([texto],{type:'text/html;charset=utf-8'}))}
@@ -22,23 +29,27 @@ async function baixarArquivo(botao){baixar('renderizador.html',await arquivoDele
 async function copiarArquivo(botao){aviso(botao,await copiar(await arquivoDele())?'Arquivo dele copiado':'Não consegui copiar')}
 function baixarRenderizado(botao){renderizar();baixar('codigo-renderizado.html',document.getElementById('codigo').value);aviso(botao,'Baixando código renderizado')}
 async function copiarRenderizado(botao){renderizar();aviso(botao,await copiar(document.getElementById('codigo').value)?'Código renderizado copiado':'Não consegui copiar')}
-var linkCarregado={url:'',blob:null,nome:'arquivo.html'};
 function statusLink(texto){document.getElementById('statusLink').textContent=texto}
 function normalizarLink(){var v=document.getElementById('linkArquivo').value.trim();if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;return v}
 function nomeDoLink(url){try{var partes=new URL(url).pathname.split('/').filter(Boolean);var nome=decodeURIComponent(partes[partes.length-1]||'index.html');if(!/\.[a-z0-9]{1,10}$/i.test(nome))nome+='.html';return nome}catch(e){return 'arquivo.html'}}
 function mostrarPeloLink(url){var p=document.getElementById('previa');p.removeAttribute('srcdoc');p.src=url}
-async function carregarLink(){var url=normalizarLink();if(!url)return false;statusLink('Carregando e renderizando o link...');mostrarPeloLink(url);
-try{var r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);var blob=await r.blob();linkCarregado={url:url,blob:blob,nome:nomeDoLink(url)};
-var tipo=(blob.type||r.headers.get('content-type')||'').toLowerCase();
-if(/text|html|json|javascript|xml|css|svg/.test(tipo)||/\.(html?|txt|css|js|json|md|svg|xml)$/i.test(linkCarregado.nome)){document.getElementById('codigo').value=await blob.text();renderizar();statusLink('Renderizado real do link. Pronto para baixar o original.')}
-else{mostrarPeloLink(url);statusLink('Arquivo carregado do link. Pronto para baixar o original.')}
-return true}catch(e){linkCarregado={url:url,blob:null,nome:nomeDoLink(url)};mostrarPeloLink(url);statusLink('Mostrando renderizado pelo link. Se esse site bloquear baixar direto, o botão abre o original.');return false}}
+async function carregarLink(){var url=normalizarLink();if(!url)return false;statusLink('Carregando e renderizando o original do link...');mostrarPeloLink(url);
+try{var motor=await window.KOSMOS_PRONTO;var arq=await motor.renderizar(url,document.getElementById('previa'),document.getElementById('codigo'));
+linkCarregado={url:arq.url,blob:arq.blob,nome:arq.nome};
+statusLink('Renderização real do original funcionando, com imagens, CSS e scripts do link. Clicar num link da página baixa o arquivo dele.');
+return true}catch(e){linkCarregado={url:url,blob:null,nome:nomeDoLink(url)};mostrarPeloLink(url);statusLink('Esse site bloqueou ler o arquivo. Mostrando pelo link; se ficar em branco, abra o original.');return false}}
 async function baixarPorLink(botao){var url=normalizarLink();if(!url){statusLink('Cole um link primeiro.');return}
-if(linkCarregado.url!==url||!linkCarregado.blob)await carregarLink();
-if(linkCarregado.blob){baixarBlob(linkCarregado.nome,linkCarregado.blob);aviso(botao,'Baixando original do link');statusLink('Baixando o arquivo original do link: '+linkCarregado.nome)}
-else{var a=document.createElement('a');a.href=url;a.download=linkCarregado.nome;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();aviso(botao,'Abrindo original do link');statusLink('Esse site bloqueou baixar direto aqui, então abri o original pelo link.')}}
+try{var motor=await window.KOSMOS_PRONTO;var arq=await motor.baixar(url);linkCarregado={url:arq.url,blob:arq.blob,nome:arq.nome};
+aviso(botao,'Baixando original do link');statusLink('Baixando o arquivo original do link: '+arq.nome)}
+catch(e){aviso(botao,'Abrindo original do link');statusLink('Esse site bloqueou baixar direto aqui, então abri o original pelo link.')}}
 var tempoLink=null;
 document.getElementById('linkArquivo').addEventListener('paste',function(){setTimeout(carregarLink,50)});
 document.getElementById('linkArquivo').addEventListener('input',function(){clearTimeout(tempoLink);tempoLink=setTimeout(carregarLink,700)});
-document.getElementById('linkArquivo').addEventListener('keydown',function(e){if(e.key==='Enter')carregarLink()});</script>
+document.getElementById('linkArquivo').addEventListener('keydown',function(e){if(e.key==='Enter')carregarLink()});
+window.addEventListener('message',async function(ev){var msg=ev.data||{};
+if(msg.origem!=='k-osmos'||msg.tipo!=='link-clicado'||!msg.url)return;
+document.getElementById('linkArquivo').value=msg.url;
+statusLink('Baixando o arquivo do link clicado...');
+try{var motor=await window.KOSMOS_PRONTO;var arq=await motor.baixar(msg.url);statusLink('Baixando o arquivo original: '+arq.nome)}
+catch(e){statusLink('Esse link bloqueou baixar direto, abri o original.')}});</script>
 </body></html>
