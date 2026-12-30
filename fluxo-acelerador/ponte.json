@@ -1,0 +1,8 @@
+{
+ "ponte": "fluxo-acelerador",
+ "dona_do_fluxo": "korvil-app/apocalipse/fluxo-acelerador/",
+ "conector": "K-ONECTOR/KOD Conector",
+ "funcao_desta_ia": "Escrituário/Estrutuário: fila, refinamento e postagem automatica pelo Fluxo Acelerador.",
+ "sem_duplicar": true,
+ "sem_segredo_no_repo": true
+}
