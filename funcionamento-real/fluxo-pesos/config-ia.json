@@ -1,0 +1,22 @@
+{
+  "ia": "ALFA",
+  "fala": "Alfa",
+  "repo": "korvil-app/alfa",
+  "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+  "faz": "guardar, lembrar, aprender, backup",
+  "pagina": "https://korvil-app.github.io/alfa/funcionamento-real/fluxo-pesos/",
+  "papelNoFluxo": "guarda memoria, pesos e aprendizado de todas",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "todasAoMesmoTempo": true,
+  "combinacoesPossiveisPorIdeia": 65536
+}

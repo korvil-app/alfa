@@ -1,0 +1,1525 @@
+{
+  "versao": "2026-12-30.1",
+  "geradoEm": "2026-12-30T18:17:03.813665+00:00",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "mentalidade": [
+    "um dono por funcao, sem duplicar funcao, todas funcionando ao mesmo tempo combinadas",
+    "nunca apagar nem substituir versoes antigas; versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo, download ou copia",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real o que foi testado; teste no aparelho dele e a prova",
+    "aprender com cada uso, ideia nova e correcao, atualizando indice, treino e pesos",
+    "nomes falados sem ponto nem traco: Kai, KBD, KOR, Sok, Kod"
+  ],
+  "repos": {
+    "alfa": {
+      "ia": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+      "arquivos": 103,
+      "bytes": 98994,
+      "pastas": {
+        "funcionamento-real": 103
+      },
+      "criacoes": [
+        "laboratorio/renderizador.html",
+        "prompt-master/",
+        "cerebro/",
+        "funcionamento-real/"
+      ]
+    },
+    "kai": {
+      "ia": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "prompt-master/index.html",
+        "funcionamento-real/"
+      ]
+    },
+    "kbd": {
+      "ia": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/logica/",
+        "funcionamento-real/"
+      ]
+    },
+    "kor": {
+      "ia": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "konversa": {
+      "ia": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "index.html (dicionario de pronuncia)",
+        "funcionamento-real/"
+      ]
+    },
+    "keditor": {
+      "ia": "K-EDITOR",
+      "funcao": "imagem e video",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sok": {
+      "ia": "S.O.K",
+      "funcao": "sistema operacional, controla tudo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "forja": {
+      "ia": "FORJA",
+      "funcao": "gera, cria, constroi e instala",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "k-onvertor/",
+        "funcionamento-real/"
+      ]
+    },
+    "omega": {
+      "ia": "OMEGA",
+      "funcao": "executa e conclui",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sistemak": {
+      "ia": "SISTEMA K",
+      "funcao": "documentos e servicos",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "ktp": {
+      "ia": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/treinamento/",
+        "funcionamento-real/"
+      ]
+    },
+    "kafortunado": {
+      "ia": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kalma": {
+      "ia": "K-ALMA",
+      "funcao": "saude e beleza",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kloja": {
+      "ia": "K.L",
+      "funcao": "so vende, a loja",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "komfome": {
+      "ia": "K-OMFOME",
+      "funcao": "so comida",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "klone": {
+      "ia": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kod": {
+      "ia": "K-O.D",
+      "funcao": "linguagem propria KORVIL",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "linguagem/",
+        "funcionamento-real/"
+      ]
+    }
+  },
+  "arquivos": [
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/README.md",
+      "tamanho": 298,
+      "sha": "fa406360b45495ed3c4ee132071f28f6eb3a4a32",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/buscador-importador.js",
+      "tamanho": 259,
+      "sha": "6aebaa86bc769bdc0fba57b8c93568fc0e301799",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/buscador-importador.py",
+      "tamanho": 800,
+      "sha": "d76b90d72a9fc130d9b172c976bd23941ddbb4d0",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/compactacao.js",
+      "tamanho": 237,
+      "sha": "26e9c058fb61a097287f6cc7376ad23758b883bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/corretor-identificador.js",
+      "tamanho": 309,
+      "sha": "3455f69b1eda437fc5993fc07e3b5ea066878988",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/index.html",
+      "tamanho": 4439,
+      "sha": "1763703eb298924987a60fe04a4cc50ad116d9ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/konector.js",
+      "tamanho": 200,
+      "sha": "ba9938f9d11f30d54d99fb388e39089bb0357fdd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/manifesto.json",
+      "tamanho": 2489,
+      "sha": "2fccc392000ad9fb90208dca81d295152d65b812",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/nucleo.js",
+      "tamanho": 2493,
+      "sha": "062922e2975e8f71d764b2da73f7327e1cab81f6",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/ativacao-automatica.js",
+      "tamanho": 661,
+      "sha": "f0a58b1c93b56c29de5eeb72f92ac7b08f48284f",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/ativacao-automatica.py",
+      "tamanho": 410,
+      "sha": "ba1e86efdb942f2885348130a38c03adfb9db767",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/ativacao-automatica.schema.json",
+      "tamanho": 187,
+      "sha": "4e7a247de3d140f431a1043f671b6008086605f7",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/escolher-modelo-aparelho.js",
+      "tamanho": 686,
+      "sha": "a08a257106ee8a1af4216a1c7331915fc9e5dc8e",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/escolher-modelo-aparelho.py",
+      "tamanho": 425,
+      "sha": "a1233a8ce2cdae5b97a868d06fa970dc3c44411c",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/escolher-modelo-aparelho.schema.json",
+      "tamanho": 192,
+      "sha": "39108257bab2566a6768770c63113f8b94e2cf76",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/manifesto-modelo.js",
+      "tamanho": 646,
+      "sha": "4c275907f077073a822927a2d8cfbeb372090255",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/manifesto-modelo.py",
+      "tamanho": 401,
+      "sha": "25f051b70d02f40e8cb571d5f35cc6ca4de01976",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/manifesto-modelo.schema.json",
+      "tamanho": 184,
+      "sha": "376537359a3838d5f3d0a57603778ec9abc6d48a",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/troca-versao-atomica.js",
+      "tamanho": 666,
+      "sha": "4151dd5241501c0914910f5b80a8edee39caa137",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/troca-versao-atomica.py",
+      "tamanho": 413,
+      "sha": "b8ef1e41c9b0375a0c8033739b10ab05cdf58131",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/troca-versao-atomica.schema.json",
+      "tamanho": 188,
+      "sha": "b3e133b8fa0ba75f96708f2405bb5332e15237f9",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/verificar-hash-pesos.js",
+      "tamanho": 666,
+      "sha": "3aaa3d277ae8bb32e384c39a3f91a01dd217a9a6",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/verificar-hash-pesos.py",
+      "tamanho": 413,
+      "sha": "51a9112f0f6a7ea63c8f5dcdec34199b050abd9b",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/cerebro/verificar-hash-pesos.schema.json",
+      "tamanho": 188,
+      "sha": "3db60c5c1bd0595a56be52cc797cf9f835525130",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/buscar-memoria.js",
+      "tamanho": 636,
+      "sha": "f75014c5d1a7b1b0a2ee1a0a531c893d17b3c7a3",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/buscar-memoria.py",
+      "tamanho": 395,
+      "sha": "04bc590a041ff540659f092951bf25e77ed593a8",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/buscar-memoria.schema.json",
+      "tamanho": 182,
+      "sha": "073f5942b8bf5cc60323a7d0d14c36709691d9aa",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/deduplicar-hash.js",
+      "tamanho": 641,
+      "sha": "a9edd7e49e9b5903bc226b03355f2a66b44fe660",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/deduplicar-hash.py",
+      "tamanho": 398,
+      "sha": "423bd3ef7efb9def52e167f5324976c6179d6b80",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/deduplicar-hash.schema.json",
+      "tamanho": 183,
+      "sha": "24c3453af4c33c44f12d3bd39c1039d3824c0ddc",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/exportar-backup.js",
+      "tamanho": 641,
+      "sha": "2fd9aec960d1952a6ac28b504abbd0c075d1fe54",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/exportar-backup.py",
+      "tamanho": 398,
+      "sha": "d9fcbb31efafed9283d5d884ad7ad47300b468d1",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/exportar-backup.schema.json",
+      "tamanho": 183,
+      "sha": "f0cef19da616d31a40c9cf967823e5c280032fee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/guardar-fonte.js",
+      "tamanho": 631,
+      "sha": "72d9e6043b0b925c266f65bc953caa8c98af7ec7",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/guardar-fonte.py",
+      "tamanho": 392,
+      "sha": "0180251a7811d67cdc1c1918a0799c36a591c346",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/guardar-fonte.schema.json",
+      "tamanho": 181,
+      "sha": "677d388dfc930790290fe9ea667c45033e07bb58",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/indexar-arquivos.js",
+      "tamanho": 646,
+      "sha": "0fb749b60a2e2ddeca9893b19158b82cea601b87",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/indexar-arquivos.py",
+      "tamanho": 401,
+      "sha": "5075cb43f3a356a7d4bbcaf75f63fc6ef322d02f",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/memoria/indexar-arquivos.schema.json",
+      "tamanho": 184,
+      "sha": "01439ac20041d700db8e30d6dc832be4004f812c",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/avaliar-resposta.js",
+      "tamanho": 662,
+      "sha": "94879b8dd5669b960710dd615c5585a2293b612c",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/avaliar-resposta.py",
+      "tamanho": 409,
+      "sha": "7c1311288487a189119c5cc917311e822361b067",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/avaliar-resposta.schema.json",
+      "tamanho": 188,
+      "sha": "cdbd6568c9c84c8902338df8fe8a975f6cd1bd1a",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/destilar-professor.js",
+      "tamanho": 672,
+      "sha": "73ef983f68165bf54c722b03e4f0082ea83731ca",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/destilar-professor.py",
+      "tamanho": 415,
+      "sha": "0a227e102029d861a95b16c37b263daff8ef288a",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/destilar-professor.schema.json",
+      "tamanho": 190,
+      "sha": "3f4c1b8f6b88d264beb393ab12232ab40e1bb830",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/fila-treino.js",
+      "tamanho": 637,
+      "sha": "ec75f7496f97988876c9653623b1987c889f0868",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/fila-treino.py",
+      "tamanho": 394,
+      "sha": "fb242406160ba30c21312140e943fe661be8e408",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/fila-treino.schema.json",
+      "tamanho": 183,
+      "sha": "d4fbf86a537d0057d79c3fac6dcd05faa18fd245",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/registrar-correcao.js",
+      "tamanho": 672,
+      "sha": "82aad1f2fec8523487f423d24fdb7c87e65acf4a",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/registrar-correcao.py",
+      "tamanho": 415,
+      "sha": "baa156fb8b5004be3d290bb6440764d2f590ad74",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/registrar-correcao.schema.json",
+      "tamanho": 190,
+      "sha": "8ed3400d6203532f84a9a9a2956d75765b4de275",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/registrar-exemplo.js",
+      "tamanho": 667,
+      "sha": "6966c1cb57f0e4c387b55202a7b50c5da5b4cdd1",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/registrar-exemplo.py",
+      "tamanho": 412,
+      "sha": "ad513b3bd2246b25cd011f637bc0993f660de2bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/aprendizado/registrar-exemplo.schema.json",
+      "tamanho": 189,
+      "sha": "56e92c856d3b994267e90d81ea4bcac0ebaf3f12",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/integridade.js",
+      "tamanho": 613,
+      "sha": "dd2b5785cd8a241df077202bd30e40c17a361122",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/integridade.py",
+      "tamanho": 382,
+      "sha": "ce813ddd296f93b1715f8e7a21a93439c8faff34",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/integridade.schema.json",
+      "tamanho": 177,
+      "sha": "a18811b577ef86cb8ce60a14d68be5158b295e3b",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/manifesto-licencas.js",
+      "tamanho": 648,
+      "sha": "ba4ff94eb565c1507796808081148972e1dde5eb",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/manifesto-licencas.py",
+      "tamanho": 403,
+      "sha": "11a27087b34e9cf2d506c135781466cebd2a6422",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/manifesto-licencas.schema.json",
+      "tamanho": 184,
+      "sha": "dffd14f512ffeec203a790a291e634a62ab90e71",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/origem-arquivo.js",
+      "tamanho": 628,
+      "sha": "adf4e4180d5a9ed6eca8d9c0e87256e27cd6dfc1",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/origem-arquivo.py",
+      "tamanho": 391,
+      "sha": "4bed6c15be8c29023c6af1ee459f0c158487b438",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/origem-arquivo.schema.json",
+      "tamanho": 180,
+      "sha": "7b90881a1f39f9d9123437d3eabcb8f909923900",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/registro-versoes.js",
+      "tamanho": 638,
+      "sha": "83c466eda936b399dad4908fba5ad9e7498be095",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/registro-versoes.py",
+      "tamanho": 397,
+      "sha": "03571c0dd6a6515c07c8dd41351773954897c75f",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/registro-versoes.schema.json",
+      "tamanho": 182,
+      "sha": "5e68ab272ffc6dd1b0a5c8a4eb35f77c0d648d91",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/restaurar.js",
+      "tamanho": 603,
+      "sha": "6763e02b1ce4fa0001f3658332e21555a2675a7b",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/restaurar.py",
+      "tamanho": 376,
+      "sha": "6100174b17cab9e4d7a2e1a3a23d86c31f5448ec",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/modulos/fonte/restaurar.schema.json",
+      "tamanho": 175,
+      "sha": "5348d41a539459f52b52224efb08744858e9198e",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/aprendizado-avaliar-resposta.md",
+      "tamanho": 167,
+      "sha": "20481d494dfc7f339fdbc6498fe54309dec41a11",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/aprendizado-destilar-professor.md",
+      "tamanho": 171,
+      "sha": "9f94df2e5ee6b7962b3d9c66f7fc12fcef74639d",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/aprendizado-fila-treino.md",
+      "tamanho": 157,
+      "sha": "a786863be16c06340a9780561cd9a8a48b0d37f7",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/aprendizado-registrar-correcao.md",
+      "tamanho": 171,
+      "sha": "8a790ea315d646a005ca08d16557a75769087815",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/aprendizado-registrar-exemplo.md",
+      "tamanho": 169,
+      "sha": "0f60f32b2262068ef37c9fbc0d3d942cb409eb1a",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/cerebro-ativacao-automatica.md",
+      "tamanho": 173,
+      "sha": "92d3302b4bb6e53d511ffffde49a156a73f01fcb",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/cerebro-escolher-modelo-aparelho.md",
+      "tamanho": 183,
+      "sha": "457e6c6b9ce6563850621eb4e27eda257a8ba41f",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/cerebro-manifesto-modelo.md",
+      "tamanho": 167,
+      "sha": "5bcaa285acea4e8bd8d7d4220ec61befdf3624c2",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/cerebro-troca-versao-atomica.md",
+      "tamanho": 175,
+      "sha": "750dee4263f53fd64c4016ac69b11b9705a65fee",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/cerebro-verificar-hash-pesos.md",
+      "tamanho": 175,
+      "sha": "08a4915e2d36245b79b81001aa672c61f6f41988",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/fonte-integridade.md",
+      "tamanho": 157,
+      "sha": "5b2c5164d5d03fadef9b7766a1b2df8903d4251c",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/fonte-manifesto-licencas.md",
+      "tamanho": 171,
+      "sha": "6b2817f52eae89039c61a999d3b7c5b701eb772e",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/fonte-origem-arquivo.md",
+      "tamanho": 163,
+      "sha": "78b78ac50bd78644a03e7f239bca0ae2ee7c7ae9",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/fonte-registro-versoes.md",
+      "tamanho": 167,
+      "sha": "b54eb720d6b41c7cc2a36f11da1175d77c366c4b",
+      "dona": "alfa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/fonte-restaurar.md",
+      "tamanho": 153,
+      "sha": "e1400dcdb3400320f6aa4633575f73a90666cf72",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/memoria-buscar-memoria.md",
+      "tamanho": 163,
+      "sha": "5ea9c44cd4968b89ca4a25ab9424fdadf9455b23",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/memoria-deduplicar-hash.md",
+      "tamanho": 165,
+      "sha": "6271a3e8d4f00f57234722231ccb28691ca83362",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/memoria-exportar-backup.md",
+      "tamanho": 165,
+      "sha": "ad909b907606818bfb71830caf10313329e7ee4c",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/memoria-guardar-fonte.md",
+      "tamanho": 161,
+      "sha": "eb8491c099b59de0c1d90a0ca35148dc9c1a7618",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/testes/memoria-indexar-arquivos.md",
+      "tamanho": 167,
+      "sha": "f9b3b5192da46c7c949e0e46b391a508ef3e3c77",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/README.md",
+      "tamanho": 832,
+      "sha": "dfa8c1eba6036215d1c03ddf0758be58f94d2395",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.js",
+      "tamanho": 1503,
+      "sha": "d8872329be8f417d48420ac08ae3e45d090de627",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.py",
+      "tamanho": 934,
+      "sha": "f4020ad7a6a91c4adf7f46bde01719dbae5350ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.js",
+      "tamanho": 1212,
+      "sha": "51bb1e1e50281fc4ef37bde36dc9f1ce2ebd0386",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.py",
+      "tamanho": 1078,
+      "sha": "eab2cae7d43f0273fc9a8974208535e4c3b7a6d5",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/index.html",
+      "tamanho": 12917,
+      "sha": "0915780793e34c5e884bfcb7d8afa45138102535",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/indice-criacoes.json",
+      "tamanho": 3618,
+      "sha": "a74e6c3bc06791ff8a68b6487985b00339db4db0",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/kod-konector-tempo-real.js",
+      "tamanho": 1843,
+      "sha": "8f178bf4f87b2cb549715c3bbb5a67d0396cf1ec",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-aprendizado.json",
+      "tamanho": 4811,
+      "sha": "8742c344933805dec25702c3dc298acf775d5215",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-reconhecimento.json",
+      "tamanho": 2418,
+      "sha": "d456ebeb4358451bbe249990683600d13b71c76c",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.js",
+      "tamanho": 12643,
+      "sha": "21d20cbd964a99af6e24f1ae18aeab6184a9e744",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.json",
+      "tamanho": 12623,
+      "sha": "b7b9ce9c62f142d2da95eb08bfc973549c6591a4",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/teste-reconhecimento.mjs",
+      "tamanho": 570,
+      "sha": "2d146d226b6619bd897ab5c36cddc15fe2fc9cc8",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "mjs",
+      "conteudoLido": false
+    },
+    {
+      "repo": "alfa",
+      "caminho": "funcionamento-real/reconhecimento-geral/treinamento-da-ia.json",
+      "tamanho": 2438,
+      "sha": "cf1719b25985d71771a76fd0e7f909ee996202c6",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    }
+  ],
+  "funcoes": [],
+  "criacoes": [
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "laboratorio/renderizador.html"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "prompt-master/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "cerebro/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "prompt-master/index.html"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "versoes/interna/logica/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kor",
+      "dona": "kor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "index.html (dicionario de pronuncia)"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "keditor",
+      "dona": "keditor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sok",
+      "dona": "sok",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "k-onvertor/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "omega",
+      "dona": "omega",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sistemak",
+      "dona": "sistemak",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "versoes/interna/treinamento/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kafortunado",
+      "dona": "kafortunado",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kalma",
+      "dona": "kalma",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kloja",
+      "dona": "kloja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "komfome",
+      "dona": "komfome",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "klone",
+      "dona": "klone",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "linguagem/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "funcionamento-real/"
+    }
+  ],
+  "resumo": {
+    "repositorios": 17,
+    "arquivos": 103,
+    "funcoes": 0,
+    "criacoes": 26,
+    "conteudosLidos": 0
+  },
+  "nota": "Indice inicial gerado do que ja e conhecido deste repositorio e das criacoes das 17 IAs. Ao abrir a pagina, o indexador le a arvore real dos 17 repositorios e atualiza este entendimento automaticamente."
+}
