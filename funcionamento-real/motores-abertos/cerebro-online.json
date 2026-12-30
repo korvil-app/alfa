@@ -1,0 +1,10 @@
+{
+ "ia": "ALFA",
+ "regra_dele": "ele nao quer baixar nada: cerebro forte ligado online/API/nuvem, sem baixar peso no aparelho dele",
+ "cerebro_forte_online": {"modelo": "Qwen4-35B-A3B GGUF", "licenca": "Apache-2.0", "peso": "~21-35GB (NUNCA no repo, NUNCA no aparelho dele)", "caminho": "API/nuvem ou PC dele servindo via llama.cpp (MIT) / endpoint compativel OpenAI; o app so chama a API"},
+ "alternativas_leves_manifesto": [{"modelo": "Phi-4-mini", "licenca": "MIT"}, {"modelo": "Qwen3-0.6B", "licenca": "Apache-2.0"}],
+ "treino": "treinar com os arquivos dele (memoria v4: conteudo de todos os repos + 260 conceitos) via PEFT/TRL LoRA no PC/nuvem (K-TP treina), adapter pequeno volta pelo loop; nada pesado no aparelho",
+ "offline_leve": "peso de memoria v4 (1,4MB em camadas) ja funciona offline sem download de modelo",
+ "chaves": "chave de API so no cofre do aparelho, nunca em repo/chat",
+ "quem_posta": "ESCRITUARIO"
+}
