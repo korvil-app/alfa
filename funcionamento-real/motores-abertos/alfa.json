@@ -1,0 +1,11 @@
+{
+ "ia": "ALFA",
+ "key": "alfa",
+ "motor": "Qwen3-0.6B + all-MiniLM-L6-v2 + llama.cpp + sqlite-vec",
+ "licenca": "Apache-2.0 / Apache-2.0 / MIT / MIT-Apache",
+ "fonte": "Qwen/Qwen3-0.6B + sentence-transformers + ggml-org/llama.cpp + asg017/sqlite-vec",
+ "uso": "cerebro pronto + memoria semantica + motor local",
+ "repo_dona": "alfa",
+ "regra": "arquivo do motor SO na dona; outras IAs so comando/link K-ONECTOR, sem duplicar arquivo inteiro",
+ "pesos": "pesos grandes baixam uma vez no aparelho dele, nao pesam no repo"
+}
