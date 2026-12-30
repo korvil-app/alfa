@@ -1,13 +1,99 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Renderizador do Laboratorio</title><style>body{margin:0;background:#020617;color:#e0f2fe;font-family:system-ui}
+<title>Renderizador do Laboratorio — com Cofre</title><style>body{margin:0;background:#020617;color:#e0f2fe;font-family:system-ui}
 textarea{width:100%;height:38vh;background:#0f172a;color:#a5f3fc;border:0;padding:12px;box-sizing:border-box}
 iframe{width:100%;height:52vh;border:0;background:#000}button{background:#164e63;color:#fff;border:0;padding:12px 18px;border-radius:999px;margin:8px}
 input{width:calc(100% - 16px);box-sizing:border-box;background:#0f172a;color:#a5f3fc;border:1px solid #164e63;border-radius:999px;padding:12px 16px;margin:0 8px;font-family:system-ui}
-#statusLink{margin:0 8px 8px;color:#a5f3fc;font-size:14px;min-height:18px}</style></head><body>
+#statusLink{margin:0 8px 8px;color:#a5f3fc;font-size:14px;min-height:18px}
+.cofre{margin:8px;padding:12px;border:1px solid #164e63;border-radius:16px;background:#0b1226}
+.cofre h2{margin:0 0 8px;font-size:18px;color:#67e8f9}
+.cofre p{margin:6px 0;font-size:14px;color:#bae6fd}
+#caixaChaves,#ordemIA{width:100%;box-sizing:border-box;background:#020617;color:#a5f3fc;border:1px solid #164e63;border-radius:12px;padding:12px;font-family:system-ui}
+#caixaChaves{height:110px}#ordemIA{height:70px}
+#listaCofre{font-size:14px;color:#e0f2fe;white-space:pre-wrap;margin:8px 0}
+#saidaIA{white-space:pre-wrap;color:#e0f2fe;background:#020617;border-radius:12px;padding:10px;margin:8px 0;font-size:14px;max-height:40vh;overflow:auto}
+
+.chat-topo{margin:8px;padding:12px;border:1px solid #164e63;border-radius:16px;background:#0b1226}
+.chat-topo h2{margin:0 0 8px;font-size:18px;color:#67e8f9}
+#conversaTopo{max-height:38vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.bolha{max-width:88%;padding:10px 12px;border-radius:14px;font-size:15px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.bolha.eu{align-self:flex-end;background:#164e63;color:#fff}
+.bolha.ias{align-self:flex-start;background:#020617;color:#e0f2fe;border:1px solid #164e63}
+#textoChatTopo{width:100%;box-sizing:border-box;height:64px;background:#020617;color:#e0f2fe;border:1px solid #164e63;border-radius:12px;padding:12px;font-family:system-ui;font-size:16px}
+
+#botaoMicrofoneChat.ouvindo{background:#dc2626;animation:pulsarMic 1s infinite}
+@keyframes pulsarMic{0%{box-shadow:0 0 0 0 rgba(220,38,38,.7)}100%{box-shadow:0 0 0 14px rgba(220,38,38,0)}}
+#statusMicrofoneChat{font-size:14px;color:#67e8f9;margin:4px 8px;min-height:18px}
+
+#previaCameraChat{width:100%;max-height:42vh;object-fit:contain;background:#000;border-radius:12px;display:none;margin:8px 0}
+#statusCameraChat{font-size:14px;color:#67e8f9;margin:4px 8px;min-height:18px}
+
+.duas-cameras{display:none;gap:8px;margin:8px 0}
+.duas-cameras figure{flex:1;margin:0;min-width:0}
+.duas-cameras video{width:100%;height:30vh;object-fit:cover;background:#000;border-radius:12px}
+.duas-cameras figcaption{font-size:13px;color:#67e8f9;text-align:center;margin-top:4px}
+
+#medidorMicrofone{display:none;height:12px;background:#020617;border:1px solid #164e63;border-radius:999px;overflow:hidden;margin:6px 8px}
+#nivelMicrofone{height:100%;width:0%;background:linear-gradient(90deg,#22d3ee,#22c55e,#eab308,#dc2626);transition:width .08s}
+</style></head><body>
+<section class="chat-topo" id="chatTopo">
+<h2>💬 Chat — escreve normal aqui</h2>
+<div id="conversaTopo"></div>
+<textarea id="textoChatTopo" placeholder="Escreve qualquer coisa normal... pergunta, pede pra criar, editar, mudar. Todas as APIs entendem e executam juntas."></textarea>
+<button onclick="enviarChatTopo(this)">Enviar</button>
+<button id="botaoMicrofoneChat" onclick="alternarMicrofoneChat(this)">🎤 Falar ao vivo</button>
+<div id="statusMicrofoneChat"></div>
+<button id="botaoVozChat" onclick="alternarVozChat(this)">🔊 Voz respondendo ao vivo: desligada</button>
+<button onclick="pararVozChat(this)">🔇 Parar voz</button>
+<button onclick="ouvirUltimaResposta(this)">🔁 Ouvir última resposta</button>
+<div id="statusVozChat" style="font-size:14px;color:#67e8f9;margin:4px 8px;min-height:18px"></div>
+
+<div id="medidorMicrofone"><div id="nivelMicrofone"></div></div>
+<button onclick="corrigirTextoChatComApis(this)">✨ Corrigir transcrição com as APIs</button>
+
+<video id="previaCameraChat" autoplay playsinline muted></video>
+<button onclick="ligarCameraChat(this)">📷 Câmera ao vivo</button>
+<button onclick="virarCameraChat(this)">🔄 Virar câmera</button>
+<button onclick="ligarTelaChat(this)">🖥️ Ver minha tela</button>
+<button onclick="apisOlhemAgora(this)">👁️ APIs, olhem agora</button>
+<button onclick="pararCameraTelaChat(this)">⏹️ Parar câmera/tela</button>
+
+<div class="duas-cameras" id="duasCameras">
+<figure><video id="previaFrente" autoplay playsinline muted></video><figcaption>📷 FRENTE — você</figcaption></figure>
+<figure><video id="previaTras" autoplay playsinline muted></video><figcaption>📷 TRÁS — fora/físico</figcaption></figure>
+</div>
+<button onclick="ligarDuasCameras(this)">🎥 Frente + Traseira juntas</button>
+<button id="botaoGravarDuas" onclick="alternarGravarDuas(this)">⏺️ Gravar as duas juntas</button>
+<div id="statusCameraChat"></div>
+
+
+<button onclick="limparChatTopo(this)">Limpar conversa</button>
+</section>
+
 <button onclick="baixarArquivo(this)">Baixar arquivo dele</button><button onclick="copiarArquivo(this)">Copiar arquivo dele</button>
 <input id="linkArquivo" type="url" inputmode="url" placeholder="Cole o link do arquivo aqui">
 <button onclick="baixarPorLink(this)">Baixar por link</button>
 <div id="statusLink"></div>
+<section class="cofre" id="cofre">
+<h2>🔐 Cofre de chaves e tokens</h2>
+<p>Cole <b>todas de uma vez</b>, uma por linha com o nome. Ex.: <code>OpenAI=sk-...</code> · <code>Groq=gsk_...</code> · <code>Gemini=AIza...</code> · <code>GitHub=ghp_...</code><br>
+Outra API qualquer: <code>Nome | https://endereco-da-api/v1 | chave | modelo</code></p>
+<textarea id="caixaChaves" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole aqui todas as chaves e tokens, tudo de uma vez"></textarea>
+<button onclick="ligarTodasCofre(this)">Ligar todas juntas</button>
+<button onclick="apagarCofre(this)">Apagar cofre deste aparelho</button>
+<button onclick="baixarBackupCofre(this)">Baixar backup do cofre (criptografado)</button>
+<button onclick="document.getElementById('arquivoBackupCofre').click()">Restaurar backup do cofre</button>
+<input id="arquivoBackupCofre" type="file" accept=".json,application/json" style="display:none" onchange="restaurarBackupCofre(this)">
+<div id="statusSalvarCofre" style="font-size:14px;color:#67e8f9;margin:8px 0"></div>
+
+<div id="listaCofre">Cofre vazio neste aparelho.</div>
+<p>Chaves ficam <b>só neste aparelho</b>, criptografadas. Nunca entram no código, no baixar nem no copiar.</p>
+<h2>⚡ Fala ou escreve a ordem</h2>
+<textarea id="ordemIA" placeholder="Ex.: cria um arquivo de calculadora neon / muda o fundo pra roxo / adiciona um botão de baixar"></textarea>
+<button onclick="executarOrdemIA(this)">Executar agora com todas juntas</button>
+<button onclick="falarOrdem(this)">🎤 Falar a ordem</button>
+<div id="saidaIA"></div>
+</section>
+
 <textarea id="codigo"><h1 style="color:#22d3ee;font-family:system-ui;text-align:center">Renderizado na hora</h1></textarea>
 <button onclick="renderizar()">Renderizar agora</button>
 <iframe id="previa"></iframe>
@@ -52,4 +138,1053 @@ document.getElementById('linkArquivo').value=msg.url;
 statusLink('Baixando o arquivo do link clicado...');
 try{var motor=await window.KOSMOS_PRONTO;var arq=await motor.baixar(msg.url);statusLink('Baixando o arquivo original: '+arq.nome)}
 catch(e){statusLink('Esse link bloqueou baixar direto, abri o original.')}});</script>
+
+<script>
+/* ===== Cofre + todas as APIs juntas (chaves só neste aparelho, criptografadas) ===== */
+var cofreEntradas=[];
+var PROVEDORES={
+ openai:{url:'https://api.openai.com/v1/chat/completions',modelo:'gpt-4o-mini'},
+ groq:{url:'https://api.groq.com/openai/v1/chat/completions',modelo:'llama-3.3-70b-versatile'},
+ xai:{url:'https://api.x.ai/v1/chat/completions',modelo:'grok-4'},
+ deepseek:{url:'https://api.deepseek.com/chat/completions',modelo:'deepseek-chat'},
+ openrouter:{url:'https://openrouter.ai/api/v1/chat/completions',modelo:'openai/gpt-4o-mini'},
+ mistral:{url:'https://api.mistral.ai/v1/chat/completions',modelo:'mistral-large-latest'},
+ together:{url:'https://api.together.xyz/v1/chat/completions',modelo:'meta-llama/Llama-3.3-70B-Instruct-Turbo'},
+ perplexity:{url:'https://api.perplexity.ai/chat/completions',modelo:'sonar'},
+ gemini:{modelo:'gemini-2.0-flash'},
+ anthropic:{modelo:'claude-sonnet-4-5'},
+ cohere:{modelo:'command-a-03-2025'}
+};
+function tipoDaChave(nome,valor){
+ var n=(nome||'').toLowerCase(),v=valor||'';
+ if(/anthropic|claude/.test(n)||v.indexOf('sk-ant-')===0)return'anthropic';
+ if(/gemini|google/.test(n)||v.indexOf('AIza')===0)return'gemini';
+ if(/groq/.test(n)||v.indexOf('gsk_')===0)return'groq';
+ if(/github/.test(n)||/^(ghp_|gho_|github_pat_)/.test(v))return'github';
+ if(/cloudflare/.test(n))return'cloudflare';
+ if(/openrouter/.test(n)||v.indexOf('sk-or-')===0)return'openrouter';
+ if(/xai|grok/.test(n)||v.indexOf('xai-')===0)return'xai';
+ if(/deepseek/.test(n))return'deepseek';
+ if(/mistral/.test(n))return'mistral';
+ if(/together/.test(n))return'together';
+ if(/perplexity/.test(n)||v.indexOf('pplx-')===0)return'perplexity';
+ if(/cohere/.test(n))return'cohere';
+ if(/hugging/.test(n)||v.indexOf('hf_')===0)return'huggingface';
+ if(/openai|chatgpt|gpt/.test(n)||v.indexOf('sk-')===0)return'openai';
+ return'outra';
+}
+function nomeBonito(tipo,nome){return nome&&nome.trim()?nome.trim():tipo.toUpperCase()}
+function analisarChaves(texto){
+ var saida=[],t=(texto||'').trim();if(!t)return saida;
+ if(t[0]==='['||t[0]==='{'){try{var j=JSON.parse(t);var arr=Array.isArray(j)?j:Object.keys(j).map(function(k){return{nome:k,valor:j[k]}});
+  arr.forEach(function(o){if(typeof o==='string')return;var nome=o.nome||o.name||o.provedor||'';var valor=o.chave||o.token||o.key||o.valor||o.value||'';
+   if(valor)saida.push({nome:nomeBonito(tipoDaChave(nome,valor),nome),valor:String(valor).trim(),url:o.url||o.endpoint||'',modelo:o.modelo||o.model||'',tipo:tipoDaChave(nome,valor),status:'guardada'})});
+  if(saida.length)return saida}catch(e){}}
+ t.split(/\r?\n/).forEach(function(linha){
+  linha=linha.trim();if(!linha)return;
+  if(linha.indexOf('|')>-1){var p=linha.split('|').map(function(x){return x.trim()});
+   if(p.length>=3){var nome=p[0],url=p[1],valor=p[2],modelo=p[3]||'';
+    saida.push({nome:nome,valor:valor,url:url,modelo:modelo,tipo:url?'compativel':tipoDaChave(nome,valor),status:'guardada'});return}}
+  var pares=linha.match(/([A-Za-zÀ-ÿ0-9_.\- ]{1,40})\s*[:=]\s*([^\s,;]+)/g);
+  if(pares&&pares.length>1){pares.forEach(function(par){var m=par.match(/^(.+?)\s*[:=]\s*(\S+)$/);
+    if(m)saida.push({nome:m[1].trim(),valor:m[2].trim(),url:'',modelo:'',tipo:tipoDaChave(m[1],m[2]),status:'guardada'})});return}
+  var m2=linha.match(/^([^:=]{1,60})\s*[:=]\s*(\S+)$/);
+  if(m2){saida.push({nome:m2[1].trim(),valor:m2[2].trim(),url:'',modelo:'',tipo:tipoDaChave(m2[1],m2[2]),status:'guardada'});return}
+  if(!/\s/.test(linha)){var tp=tipoDaChave('',linha);saida.push({nome:nomeBonito(tp,''),valor:linha,url:'',modelo:'',tipo:tp,status:'guardada'})}
+ });
+ return saida;
+}
+/* IndexedDB: chave de criptografia não exportável + dados criptografados, só neste aparelho */
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('renderizador-cofre-v1',1);
+ r.onupgradeneeded=function(){r.result.createObjectStore('cofre')};
+ r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function idbGet(chave){return idb().then(function(db){return new Promise(function(res,rej){
+ var q=db.transaction('cofre').objectStore('cofre').get(chave);q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})})}
+function idbSet(chave,valor){return idb().then(function(db){return new Promise(function(res,rej){
+ var q=db.transaction('cofre','readwrite').objectStore('cofre').put(valor,chave);q.onsuccess=function(){res()};q.onerror=function(){rej(q.error)}})})}
+function idbDel(chave){return idb().then(function(db){return new Promise(function(res,rej){
+ var q=db.transaction('cofre','readwrite').objectStore('cofre').delete(chave);q.onsuccess=function(){res()};q.onerror=function(){rej(q.error)}})})}
+async function chaveCriptografia(){
+ var k=await idbGet('chave-mestra');if(k)return k;
+ k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ await idbSet('chave-mestra',k);return k;
+}
+async function salvarCofre(){
+ var k=await chaveCriptografia();var iv=crypto.getRandomValues(new Uint8Array(12));
+ var dados=new TextEncoder().encode(JSON.stringify(cofreEntradas));
+ var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,dados);
+ await idbSet('entradas',{iv:Array.from(iv),ct:Array.from(new Uint8Array(ct))});
+}
+async function carregarCofre(){
+ try{var salvo=await idbGet('entradas');if(!salvo)return;
+  var k=await chaveCriptografia();
+  var puro=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(salvo.iv)},k,new Uint8Array(salvo.ct));
+  cofreEntradas=JSON.parse(new TextDecoder().decode(puro))||[];
+ }catch(e){cofreEntradas=[]}
+ mostrarCofre();
+}
+function mostrarCofre(){
+ var el=document.getElementById('listaCofre');if(!el)return;
+ if(!cofreEntradas.length){el.textContent='Cofre vazio neste aparelho.';return}
+ el.textContent=cofreEntradas.map(function(e){return (e.status==='ativa'?'🟢 ':e.status==='erro'?'🔴 ':'🟡 ')+e.nome+' — '+e.status}).join('\n')
+  +'\nTotal: '+cofreEntradas.length+' guardada(s) só neste aparelho.';
+}
+function limparSegredos(texto){
+ var t=String(texto==null?'':texto);
+ cofreEntradas.forEach(function(e){if(e.valor&&e.valor.length>5)t=t.split(e.valor).join('[CHAVE REMOVIDA]')});
+ return t;
+}
+async function buscarJson(url,opcoes,segundos){
+ var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort()},(segundos||60)*1000);
+ try{var r=await fetch(url,Object.assign({},opcoes,{signal:ctrl.signal}));
+  var txt=await r.text();var j=null;try{j=JSON.parse(txt)}catch(e){}
+  if(!r.ok)throw new Error('HTTP '+r.status+' '+limparSegredos(txt).slice(0,180));
+  return j;
+ }finally{clearTimeout(timer)}
+}
+async function chamarIA(e,prompt,teste){
+ var seg=teste?25:90;
+ if(e.tipo==='gemini'){
+  var modelo=e.modelo||PROVEDORES.gemini.modelo;
+  var j=await buscarJson('https://generativelanguage.googleapis.com/v1beta/models/'+modelo+':generateContent?key='+encodeURIComponent(e.valor),
+   {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})},seg);
+  return j.candidates[0].content.parts.map(function(p){return p.text||''}).join('');
+ }
+ if(e.tipo==='anthropic'){
+  var j2=await buscarJson('https://api.anthropic.com/v1/messages',
+   {method:'POST',headers:{'Content-Type':'application/json','x-api-key':e.valor,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:e.modelo||PROVEDORES.anthropic.modelo,max_tokens:teste?16:8000,messages:[{role:'user',content:prompt}]})},seg);
+  return j2.content.map(function(c){return c.text||''}).join('');
+ }
+ if(e.tipo==='cohere'){
+  var j3=await buscarJson('https://api.cohere.com/v2/chat',
+   {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+e.valor},
+    body:JSON.stringify({model:e.modelo||PROVEDORES.cohere.modelo,messages:[{role:'user',content:prompt}]})},seg);
+  return j3.message.content.map(function(c){return c.text||''}).join('');
+ }
+ var prov=PROVEDORES[e.tipo]||{};
+ var url=e.url||prov.url;
+ if(!url)throw new Error('sem endereço de API conhecido');
+ if(!/\/chat\/completions$/.test(url))url=url.replace(/\/$/,'')+'/chat/completions';
+ var j4=await buscarJson(url,
+  {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+e.valor},
+   body:JSON.stringify({model:e.modelo||prov.modelo||'gpt-4o-mini',messages:[{role:'user',content:prompt}],max_tokens:teste?16:8000})},seg);
+ return j4.choices[0].message.content;
+}
+function ehChat(e){return !!(PROVEDORES[e.tipo]||e.url)}
+async function testarEntrada(e){
+ try{
+  if(e.tipo==='github'){await buscarJson('https://api.github.com/user',{headers:{'Authorization':'Bearer '+e.valor,'Accept':'application/vnd.github+json'}},25);e.status='ativa';return}
+  if(e.tipo==='cloudflare'){await buscarJson('https://api.cloudflare.com/client/v4/user/tokens/verify',{headers:{'Authorization':'Bearer '+e.valor}},25);e.status='ativa';return}
+  if(ehChat(e)){await chamarIA(e,'Responda só: OK',true);e.status='ativa';return}
+  e.status='guardada';
+ }catch(err){e.status='erro';e.erro=limparSegredos(err.message||err).slice(0,180)}
+}
+async function ligarTodasCofre(botao){
+ var caixa=document.getElementById('caixaChaves');
+ var novas=analisarChaves(caixa.value);
+ if(novas.length){
+  novas.forEach(function(n){var i=cofreEntradas.findIndex(function(e){return e.nome.toLowerCase()===n.nome.toLowerCase()});
+   if(i>-1)cofreEntradas[i]=n;else cofreEntradas.push(n)});
+  caixa.value='';
+ }
+ if(!cofreEntradas.length){document.getElementById('listaCofre').textContent='Cole as chaves primeiro.';return}
+ aviso(botao,'Ligando todas juntas...');
+ cofreEntradas.forEach(function(e){e.status='ligando'});mostrarCofre();
+ await Promise.allSettled(cofreEntradas.map(testarEntrada));
+ await salvarCofre();mostrarCofre();
+ var ativas=cofreEntradas.filter(function(e){return e.status==='ativa'}).length;
+ document.getElementById('saidaIA').textContent=ativas+' de '+cofreEntradas.length+' ativa(s) juntas. As com 🔴 podem estar erradas, sem crédito ou o site da API bloqueou pelo navegador — ficam guardadas mesmo assim.';
+}
+async function apagarCofre(botao){
+ if(!confirm('Apagar todas as chaves do cofre deste aparelho?'))return;
+ cofreEntradas=[];await idbDel('entradas');await idbDel('chave-mestra');mostrarCofre();aviso(botao,'Cofre apagado');
+}
+function extrairCodigo(texto){
+ var m=String(texto||'').match(/```(?:html)?\s*([\s\S]*?)```/i);
+ if(m&&/<[a-z!]/i.test(m[1]))return m[1].trim();
+ var i=String(texto||'').search(/<!doctype html|<html[\s>]/i);
+ if(i>-1)return String(texto).slice(i).trim();
+ return '';
+}
+function ordemLocal(ordem){
+ var codigo=document.getElementById('codigo');var o=ordem.toLowerCase();
+ var troca=ordem.match(/troca(?:r)?\s+["“](.+?)["”]\s+por\s+["“](.+?)["”]/i);
+ if(troca){codigo.value=codigo.value.split(troca[1]).join(troca[2]);renderizar();return 'Troquei no arquivo e renderizei.'}
+ if(/limpar|apagar tudo/.test(o)){codigo.value='';renderizar();return 'Limpei o código.'}
+ var texto=ordem.replace(/^(cria|criar|faz|fazer|adiciona|adicionar|coloca|colocar)\s+(um\s+|uma\s+)?(arquivo|p[aá]gina|texto|t[ií]tulo)?\s*/i,'').trim();
+ if(texto){codigo.value='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+texto.slice(0,60)+'</title><style>body{margin:0;background:#020617;color:#e0f2fe;font-family:system-ui;display:grid;place-items:center;min-height:100vh;text-align:center}h1{color:#22d3ee}</style></head><body><h1>'+texto.replace(/</g,'&lt;')+'</h1></body></html>';
+  renderizar();return 'Criei e renderizei aqui. Pra ordens maiores, ligue as chaves no cofre.'}
+ return 'Escreve a ordem primeiro.';
+}
+async function executarOrdemIA(botao){
+ var ordem=document.getElementById('ordemIA').value.trim();
+ var saida=document.getElementById('saidaIA');
+ if(!ordem){saida.textContent='Escreve ou fala a ordem primeiro.';return}
+ var ias=cofreEntradas.filter(ehChat);
+ if(!ias.length){saida.textContent=ordemLocal(ordem);salvarCodigo();return}
+ aviso(botao,'Todas trabalhando juntas...');
+ saida.textContent='Mandando a ordem pra '+ias.length+' API(s) ao mesmo tempo...';
+ var codigoAtual=document.getElementById('codigo').value;
+ var prompt='Você é o motor do Renderizador do ALFA do KORVIL. Execute a ordem na hora.\n'
+  +'Se a ordem for criar, editar ou mudar arquivo/página, responda SOMENTE com o arquivo HTML completo e pronto (um único arquivo, CSS e JS dentro), sem explicação.\n'
+  +'Se for só uma pergunta, responda curto em português.\n'
+  +'Nunca peça, mostre ou invente chaves/tokens.\n\nORDEM: '+ordem+'\n\nCÓDIGO ATUAL NA TELA:\n'+codigoAtual.slice(0,30000);
+ var resultados=await Promise.allSettled(ias.map(function(e){return chamarIA(e,prompt,false)}));
+ var respostas=[];
+ resultados.forEach(function(r,i){if(r.status==='fulfilled'&&r.value){respostas.push({nome:ias[i].nome,texto:r.value});ias[i].status='ativa'}
+  else{ias[i].status='erro'}});
+ await salvarCofre();mostrarCofre();
+ if(!respostas.length){saida.textContent='Nenhuma API respondeu agora. Fiz o que deu aqui mesmo: '+ordemLocal(ordem);salvarCodigo();return}
+ var final=respostas[0].texto;
+ if(respostas.length>1){
+  saida.textContent=respostas.length+' responderam. Juntando o melhor de todas numa versão só...';
+  var junta='Junte as respostas abaixo na melhor versão única, corrigindo erros e aproveitando o melhor de cada uma. '
+   +'Se forem arquivo/página, responda SOMENTE com o HTML completo final, sem explicação. Ordem original: '+ordem+'\n\n'
+   +respostas.map(function(r,i){return '--- RESPOSTA '+(i+1)+' ('+r.nome+') ---\n'+r.texto.slice(0,15000)}).join('\n\n');
+  try{final=await chamarIA(ias[resultados.findIndex(function(r){return r.status==='fulfilled'})],junta,false)}catch(e){}
+ }
+ final=limparSegredos(final);
+ var codigo=extrairCodigo(final);
+ if(codigo){
+  document.getElementById('codigo').value=codigo;renderizar();salvarCodigo();
+  saida.textContent='Pronto: '+respostas.map(function(r){return r.nome}).join(' + ')+' executaram juntas e já renderizei na tela.';
+  if(/cria|criar|baixa|baixar|arquivo novo/i.test(ordem)){
+   var nomeArq=(ordem.match(/([\w\-]+\.html)/i)||[])[1]||'arquivo-criado.html';
+   baixar(nomeArq,codigo);saida.textContent+=' Baixei '+nomeArq+'.';
+  }
+ }else{
+  saida.textContent=final;
+ }
+}
+function falarOrdem(botao){
+ var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Rec){document.getElementById('saidaIA').textContent='Este navegador não tem reconhecimento de voz. Escreve a ordem.';return}
+ var rec=new Rec();rec.lang='pt-BR';rec.interimResults=false;
+ aviso(botao,'Ouvindo... fala agora');
+ rec.onresult=function(ev){document.getElementById('ordemIA').value=ev.results[0][0].transcript;executarOrdemIA(botao)};
+ rec.onerror=function(){document.getElementById('saidaIA').textContent='Não consegui ouvir. Tenta de novo ou escreve.'};
+ rec.start();
+}
+/* Baixar/copiar sempre limpos: sem chaves, sem cofre preenchido */
+function arquivoLimpo(){
+ var clone=document.documentElement.cloneNode(true);
+ clone.querySelectorAll('input,textarea').forEach(function(el){el.value='';el.removeAttribute('value');if(el.id!=='codigo')el.textContent=''});
+ var lista=clone.querySelector('#listaCofre');if(lista)lista.textContent='Cofre vazio neste aparelho.';
+ var saida=clone.querySelector('#saidaIA');if(saida)saida.textContent='';var conv=clone.querySelector('#conversaTopo');if(conv)conv.innerHTML='';var st=clone.querySelector('#statusSalvarCofre');if(st)st.textContent='';var sm=clone.querySelector('#statusMicrofoneChat');if(sm)sm.textContent='';var sc=clone.querySelector('#statusCameraChat');if(sc)sc.textContent='';var pv=clone.querySelector('#previaCameraChat');if(pv){pv.removeAttribute('src');pv.style.display='none'}var dc=clone.querySelector('#duasCameras');if(dc)dc.style.display='none';clone.querySelectorAll('#previaFrente,#previaTras').forEach(function(v){v.removeAttribute('src')});
+ var status=clone.querySelector('#statusLink');if(status)status.textContent='';
+ var previa=clone.querySelector('#previa');if(previa){previa.removeAttribute('src');previa.removeAttribute('srcdoc')}
+ return limparSegredos('<!doctype html>\n'+clone.outerHTML);
+}
+window.baixarArquivo=function(botao){baixar('renderizador.html',arquivoLimpo());aviso(botao,'Baixando arquivo dele (sem chaves)')};
+window.copiarArquivo=async function(botao){aviso(botao,await copiar(arquivoLimpo())?'Arquivo dele copiado (sem chaves)':'Não consegui copiar')};
+window.baixarRenderizado=function(botao){renderizar();baixar('codigo-renderizado.html',limparSegredos(document.getElementById('codigo').value));aviso(botao,'Baixando código renderizado')};
+window.copiarRenderizado=async function(botao){renderizar();aviso(botao,await copiar(limparSegredos(document.getElementById('codigo').value))?'Código renderizado copiado':'Não consegui copiar')};
+/* Auto-salvar só o código renderizado (nunca chaves) */
+function salvarCodigo(){try{localStorage.setItem('renderizador-codigo',limparSegredos(document.getElementById('codigo').value))}catch(e){}}
+document.getElementById('codigo').addEventListener('input',salvarCodigo);
+try{var salvoCodigo=localStorage.getItem('renderizador-codigo');
+ if(salvoCodigo){document.getElementById('codigo').value=salvoCodigo;renderizar()}}catch(e){}
+carregarCofre();
+</script>
+
+<script>
+/* ===== Chat no topo: texto normal, todas as APIs entendem e executam juntas ===== */
+var historicoChat=[];
+try{historicoChat=JSON.parse(localStorage.getItem('renderizador-chat')||'[]')||[]}catch(e){historicoChat=[]}
+function mostrarChatTopo(){
+ var caixa=document.getElementById('conversaTopo');caixa.innerHTML='';
+ historicoChat.forEach(function(m){
+  var d=document.createElement('div');d.className='bolha '+(m.quem==='eu'?'eu':'ias');
+  d.textContent=m.texto;caixa.appendChild(d);
+ });
+ caixa.scrollTop=caixa.scrollHeight;
+}
+function guardarChatTopo(){
+ try{localStorage.setItem('renderizador-chat',limparSegredos(JSON.stringify(historicoChat.slice(-60))))}catch(e){}
+ mostrarChatTopo();
+}
+function falarNoChat(texto){historicoChat.push({quem:'ias',texto:limparSegredos(texto)});guardarChatTopo()}
+function pareceChaves(texto){
+ return /(sk-ant-|sk-or-|sk-|gsk_|AIza|ghp_|gho_|github_pat_|xai-|hf_|pplx-)[A-Za-z0-9_\-]{8,}/.test(texto)
+  || /^[A-Za-zÀ-ÿ0-9_.\- ]{1,40}\s*[:=]\s*\S{16,}$/m.test(texto);
+}
+async function enviarChatTopo(botao){
+ var campo=document.getElementById('textoChatTopo');
+ var texto=campo.value.trim();if(!texto)return;
+ campo.value='';
+ if(pareceChaves(texto)){
+  historicoChat.push({quem:'eu',texto:'[chaves coladas — foram pro cofre]'});guardarChatTopo();
+  document.getElementById('caixaChaves').value=texto;
+  await ligarTodasCofre(botao);
+  var ativas=cofreEntradas.filter(function(e){return e.status==='ativa'}).length;
+  falarNoChat('Guardei no cofre só neste aparelho e liguei todas juntas: '+ativas+' de '+cofreEntradas.length+' ativa(s). Agora escreve normal aqui que eu executo.');
+  return;
+ }
+ historicoChat.push({quem:'eu',texto:texto});guardarChatTopo();
+ var ias=cofreEntradas.filter(ehChat);
+ if(!ias.length){
+  falarNoChat(ordemLocal(texto)+' (Pra eu entender qualquer texto e executar maior, cola as chaves no cofre aqui embaixo e toca Ligar todas juntas.)');
+  salvarCodigo();return;
+ }
+ aviso(botao,'Todas entendendo juntas...');
+ var conversa=historicoChat.slice(-12).map(function(m){return (m.quem==='eu'?'KORVIL: ':'APIs: ')+m.texto}).join('\n');
+ var prompt='Você é o motor do Renderizador do ALFA do KORVIL, conversando em português simples e direto.\n'
+  +'Entenda o que ele quer pelo texto normal dele e execute.\n'
+  +'Se ele pedir criar, editar ou mudar arquivo/página, responda SOMENTE com o arquivo HTML completo e pronto (um único arquivo, CSS e JS dentro), sem explicação.\n'
+  +'Se for conversa ou pergunta, responda normal e curto.\n'
+  +'Nunca peça, mostre ou invente chaves/tokens.\n\nCONVERSA:\n'+conversa
+  +'\n\nCÓDIGO ATUAL NA TELA:\n'+document.getElementById('codigo').value.slice(0,30000);
+ var resultados=await Promise.allSettled(ias.map(function(e){return chamarIA(e,prompt,false)}));
+ var respostas=[];
+ resultados.forEach(function(r,i){if(r.status==='fulfilled'&&r.value){respostas.push({nome:ias[i].nome,texto:r.value});ias[i].status='ativa'}
+  else{ias[i].status='erro'}});
+ await salvarCofre();mostrarCofre();
+ if(!respostas.length){falarNoChat('Nenhuma API respondeu agora. Fiz o que deu aqui mesmo: '+ordemLocal(texto));salvarCodigo();return}
+ var final=respostas[0].texto;
+ if(respostas.length>1){
+  var junta='Junte as respostas abaixo numa resposta única, a melhor, corrigindo erros e aproveitando o melhor de cada uma. '
+   +'Se forem arquivo/página, responda SOMENTE com o HTML completo final, sem explicação. '
+   +'Se for conversa, responda normal e curto em português. O KORVIL escreveu: '+texto+'\n\n'
+   +respostas.map(function(r,i){return '--- RESPOSTA '+(i+1)+' ('+r.nome+') ---\n'+r.texto.slice(0,15000)}).join('\n\n');
+  try{final=await chamarIA(ias[resultados.findIndex(function(r){return r.status==='fulfilled'})],junta,false)}catch(e){}
+ }
+ final=limparSegredos(final);
+ var codigo=extrairCodigo(final);
+ if(codigo){
+  document.getElementById('codigo').value=codigo;renderizar();salvarCodigo();
+  var msg='Pronto, executei com '+respostas.map(function(r){return r.nome}).join(' + ')+' juntas e já renderizei na tela aqui embaixo.';
+  if(/cria|criar|baixa|baixar|arquivo novo/i.test(texto)){
+   var nomeArq=(texto.match(/([\w\-]+\.html)/i)||[])[1]||'arquivo-criado.html';
+   baixar(nomeArq,codigo);msg+=' Baixei '+nomeArq+'.';
+  }
+  falarNoChat(msg);
+ }else{
+  falarNoChat(final);
+ }
+}
+function limparChatTopo(botao){historicoChat=[];guardarChatTopo();aviso(botao,'Conversa limpa')}
+document.getElementById('textoChatTopo').addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();enviarChatTopo(e.target)}
+});
+mostrarChatTopo();
+</script>
+
+<script>
+/* ===== Colar uma vez, ativar, salvo para sempre sem perder ===== */
+var apagandoCofre=false, ultimoCofreCriptografado=null;
+function statusSalvar(texto){var el=document.getElementById('statusSalvarCofre');if(el)el.textContent=texto}
+async function pedirSalvarParaSempre(){
+ try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
+}
+async function lerCofreGuardado(){
+ var fontes=[];
+ try{var a=await idbGet('entradas');if(a)fontes.push(a)}catch(e){}
+ try{var b=JSON.parse(localStorage.getItem('renderizador-cofre-backup')||'null');if(b)fontes.push(b)}catch(e){}
+ for(var i=0;i<fontes.length;i++){
+  try{
+   var k=await chaveCriptografia();
+   var puro=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(fontes[i].iv)},k,new Uint8Array(fontes[i].ct));
+   var entradas=JSON.parse(new TextDecoder().decode(puro));
+   if(Array.isArray(entradas)&&entradas.length)return entradas;
+  }catch(e){}
+ }
+ return null;
+}
+async function salvarCofreParaSempre(){
+ if(!cofreEntradas.length&&!apagandoCofre){
+  var guardado=await lerCofreGuardado();
+  if(guardado&&guardado.length){cofreEntradas=guardado;mostrarCofre();return}
+ }
+ if(apagandoCofre)return;
+ await pedirSalvarParaSempre();
+ var k=await chaveCriptografia();
+ var iv=crypto.getRandomValues(new Uint8Array(12));
+ var dados=new TextEncoder().encode(JSON.stringify(cofreEntradas));
+ var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,dados);
+ var pacote={iv:Array.from(iv),ct:Array.from(new Uint8Array(ct))};
+ ultimoCofreCriptografado=pacote;
+ await idbSet('entradas',pacote);
+ try{localStorage.setItem('renderizador-cofre-backup',JSON.stringify(pacote))}catch(e){}
+ var conferido=await lerCofreGuardado();
+ if(conferido&&conferido.length===cofreEntradas.length){
+  statusSalvar('✅ Salvo para sempre neste aparelho: '+cofreEntradas.length+' chave(s)/token(s), conferido agora. Não precisa colar de novo.');
+ }else{
+  statusSalvar('⚠️ Salvei, mas não consegui conferir. Baixa o backup do cofre pra garantir.');
+ }
+}
+window.salvarCofre=salvarCofreParaSempre;
+window.apagarCofre=async function(botao){
+ if(!confirm('Apagar todas as chaves do cofre deste aparelho? Isso é a única forma de apagar.'))return;
+ apagandoCofre=true;cofreEntradas=[];
+ await idbDel('entradas');await idbDel('chave-mestra');
+ try{localStorage.removeItem('renderizador-cofre-backup')}catch(e){}
+ ultimoCofreCriptografado=null;mostrarCofre();statusSalvar('Cofre apagado deste aparelho.');
+ aviso(botao,'Cofre apagado');apagandoCofre=false;
+};
+async function abrirCofreSalvoSempre(){
+ var guardado=await lerCofreGuardado();
+ if(guardado&&guardado.length){
+  cofreEntradas=guardado;mostrarCofre();
+  statusSalvar('✅ Cofre carregado do aparelho: '+cofreEntradas.length+' chave(s)/token(s). Ligando todas juntas sozinho...');
+  await Promise.allSettled(cofreEntradas.map(testarEntrada));
+  await salvarCofreParaSempre();mostrarCofre();
+  var ativas=cofreEntradas.filter(function(e){return e.status==='ativa'}).length;
+  statusSalvar('✅ Salvo para sempre neste aparelho e ligado sozinho: '+ativas+' de '+cofreEntradas.length+' ativa(s). Não precisa colar de novo.');
+ }else{
+  statusSalvar('Cola as chaves uma vez e toca Ligar todas juntas. Depois fica salvo para sempre neste aparelho.');
+ }
+}
+function paraBase64(bytes){var s='';bytes.forEach(function(b){s+=String.fromCharCode(b)});return btoa(s)}
+function deBase64(txt){return Uint8Array.from(atob(txt),function(c){return c.charCodeAt(0)})}
+async function chaveDoBackup(senha,salt){
+ var material=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function baixarBackupCofre(botao){
+ if(!cofreEntradas.length){statusSalvar('Cofre vazio: cola as chaves primeiro.');return}
+ var senha=prompt('Cria uma senha só pra esse backup do cofre (guarda ela, é ela que abre o backup):');
+ if(!senha)return;
+ var salt=crypto.getRandomValues(new Uint8Array(16));
+ var iv=crypto.getRandomValues(new Uint8Array(12));
+ var k=await chaveDoBackup(senha,salt);
+ var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(cofreEntradas)));
+ baixarBlob('cofre-korvil-backup.json',new Blob([JSON.stringify({tipo:'cofre-korvil',salt:paraBase64(salt),iv:paraBase64(iv),ct:paraBase64(new Uint8Array(ct))})],{type:'application/json'}));
+ aviso(botao,'Backup baixado');statusSalvar('✅ Backup criptografado baixado. Com ele e a senha, você restaura sem perder nunca.');
+}
+async function restaurarBackupCofre(campo){
+ var arquivo=campo.files&&campo.files[0];campo.value='';if(!arquivo)return;
+ var senha=prompt('Senha do backup do cofre:');if(!senha)return;
+ try{
+  var pacote=JSON.parse(await arquivo.text());
+  var k=await chaveDoBackup(senha,deBase64(pacote.salt));
+  var puro=await crypto.subtle.decrypt({name:'AES-GCM',iv:deBase64(pacote.iv)},k,deBase64(pacote.ct));
+  var entradas=JSON.parse(new TextDecoder().decode(puro));
+  entradas.forEach(function(n){var i=cofreEntradas.findIndex(function(e){return e.nome.toLowerCase()===n.nome.toLowerCase()});
+   if(i>-1)cofreEntradas[i]=n;else cofreEntradas.push(n)});
+  await Promise.allSettled(cofreEntradas.map(testarEntrada));
+  await salvarCofreParaSempre();mostrarCofre();
+  statusSalvar('✅ Backup restaurado, salvo para sempre neste aparelho e todas ligadas juntas.');
+ }catch(e){statusSalvar('🔴 Não consegui abrir esse backup. Confere o arquivo e a senha.')}
+}
+document.addEventListener('visibilitychange',function(){
+ if(document.visibilityState==='hidden'&&ultimoCofreCriptografado){
+  try{localStorage.setItem('renderizador-cofre-backup',JSON.stringify(ultimoCofreCriptografado))}catch(e){}
+ }
+});
+window.addEventListener('beforeunload',function(){
+ if(ultimoCofreCriptografado){
+  try{localStorage.setItem('renderizador-cofre-backup',JSON.stringify(ultimoCofreCriptografado))}catch(e){}
+ }
+});
+abrirCofreSalvoSempre();
+</script>
+
+<script>
+/* ===== Microfone ao vivo no chat do topo: fala, transcreve enquanto fala ===== */
+var micChat={ativo:false,rec:null,textoBase:'',final:'',gravador:null,pedacosAudio:[],fluxo:null};
+function statusMic(texto){var el=document.getElementById('statusMicrofoneChat');if(el)el.textContent=texto}
+function mostrarTranscricaoAoVivo(provisorio){
+ var campo=document.getElementById('textoChatTopo');
+ campo.value=(micChat.textoBase+' '+micChat.final+' '+(provisorio||'')).replace(/\s+/g,' ').trim();
+ campo.scrollTop=campo.scrollHeight;
+}
+async function transcreverComPrecisao(blob){
+ var entrada=cofreEntradas.find(function(e){return e.tipo==='groq'})||cofreEntradas.find(function(e){return e.tipo==='openai'});
+ if(!entrada||!blob||blob.size<1000)return '';
+ var url=entrada.tipo==='groq'?'https://api.groq.com/openai/v1/audio/transcriptions':'https://api.openai.com/v1/audio/transcriptions';
+ var modelo=entrada.tipo==='groq'?'whisper-large-v3-turbo':'whisper-1';
+ var form=new FormData();
+ form.append('file',blob,'fala.webm');form.append('model',modelo);form.append('language','pt');
+ form.append('prompt','KORVIL, K-A.I Kai, K-B.D, K-O.R, K-ONVERSA, S.O.K, ALFA, Ômega, Forja, renderizador, cofre, APIs.');
+ var r=await fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+entrada.valor},body:form});
+ if(!r.ok)throw new Error('transcrição HTTP '+r.status);
+ var j=await r.json();return (j.text||'').trim();
+}
+async function pararMicrofoneChat(enviarDepois){
+ micChat.ativo=false;
+ var botao=document.getElementById('botaoMicrofoneChat');
+ botao.classList.remove('ouvindo');botao.textContent='🎤 Falar ao vivo';
+ if(micChat.rec){try{micChat.rec.onend=null;micChat.rec.stop()}catch(e){}micChat.rec=null}
+ var blob=null;
+ if(micChat.gravador&&micChat.gravador.state!=='inactive'){
+  blob=await new Promise(function(res){
+   micChat.gravador.onstop=function(){res(new Blob(micChat.pedacosAudio,{type:micChat.gravador.mimeType||'audio/webm'}))};
+   try{micChat.gravador.stop()}catch(e){res(null)}
+  });
+ }
+ if(micChat.fluxo){micChat.fluxo.getTracks().forEach(function(t){t.stop()});micChat.fluxo=null}
+ micChat.gravador=null;
+ if(blob){
+  statusMic('Conferindo a transcrição com alta precisão nas suas APIs...');
+  try{
+   var preciso=await transcreverComPrecisao(blob);
+   if(preciso){micChat.final=preciso;mostrarTranscricaoAoVivo('')}
+  }catch(e){}
+ }
+ statusMic(document.getElementById('textoChatTopo').value.trim()
+  ?'Pronto, transcrito. Confere e toca Enviar — as APIs entendem e executam.'
+  :'Não ouvi nada. Aperta o microfone e fala de novo.');
+ if(enviarDepois&&document.getElementById('textoChatTopo').value.trim()){
+  enviarChatTopo(document.getElementById('botaoMicrofoneChat'));
+ }
+}
+async function alternarMicrofoneChat(botao){
+ if(micChat.ativo){await pararMicrofoneChat(false);return}
+ var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Rec){statusMic('Este navegador não tem transcrição ao vivo. Usa o Chrome e permite o microfone.');return}
+ micChat.textoBase=document.getElementById('textoChatTopo').value.trim();
+ micChat.final='';micChat.pedacosAudio=[];
+ /* grava junto pra conferir com Whisper nas APIs dele, se tiver chave */
+ try{
+  micChat.fluxo=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(window.MediaRecorder){
+   micChat.gravador=new MediaRecorder(micChat.fluxo);
+   micChat.gravador.ondataavailable=function(ev){if(ev.data&&ev.data.size)micChat.pedacosAudio.push(ev.data)};
+   micChat.gravador.start(250);
+  }
+ }catch(e){micChat.fluxo=null;micChat.gravador=null}
+ var rec=new Rec();
+ rec.lang='pt-BR';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=3;
+ micChat.rec=rec;micChat.ativo=true;
+ botao.classList.add('ouvindo');botao.textContent='🔴 Ouvindo... aperta pra parar';
+ statusMic('Ouvindo ao vivo... fala normal, vai transcrevendo enquanto você fala.');
+ rec.onresult=function(ev){
+  var provisorio='';
+  for(var i=ev.resultIndex;i<ev.results.length;i++){
+   var melhor=ev.results[i][0];
+   for(var a=1;a<ev.results[i].length;a++){
+    if((ev.results[i][a].confidence||0)>(melhor.confidence||0))melhor=ev.results[i][a];
+   }
+   if(ev.results[i].isFinal)micChat.final=(micChat.final+' '+melhor.transcript).trim();
+   else provisorio+=melhor.transcript;
+  }
+  mostrarTranscricaoAoVivo(provisorio);
+  if(/enviar agora\s*$/i.test(micChat.final)){
+   micChat.final=micChat.final.replace(/enviar agora\s*$/i,'').trim();
+   mostrarTranscricaoAoVivo('');
+   pararMicrofoneChat(true);
+  }
+ };
+ rec.onerror=function(ev){
+  if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){
+   statusMic('Microfone bloqueado. Permite o microfone pra este site no navegador e tenta de novo.');
+   pararMicrofoneChat(false);
+  }
+ };
+ rec.onend=function(){
+  if(micChat.ativo){try{rec.start()}catch(e){}}
+ };
+ try{rec.start()}catch(e){statusMic('Não consegui ligar o microfone. Tenta de novo.');micChat.ativo=false;
+  botao.classList.remove('ouvindo');botao.textContent='🎤 Falar ao vivo'}
+}
+</script>
+
+<script>
+/* ===== Câmera e tela ao vivo no chat, junto com o microfone =====
+   Só com a permissão dele no aparelho. As APIs veem a foto do momento ao enviar. */
+var visaoChat={fluxo:null,tipo:'',lado:'user'};
+function statusVisao(texto){var el=document.getElementById('statusCameraChat');if(el)el.textContent=texto}
+function mostrarFluxoVisao(fluxo,tipo){
+ pararFluxoVisao();
+ visaoChat.fluxo=fluxo;visaoChat.tipo=tipo;
+ var video=document.getElementById('previaCameraChat');
+ video.srcObject=fluxo;video.style.display='block';
+ video.play().catch(function(){});
+ fluxo.getVideoTracks().forEach(function(t){
+  t.addEventListener('ended',function(){pararCameraTelaChat(null);statusVisao('Câmera/tela desligada.')});
+ });
+}
+function pararFluxoVisao(){
+ if(visaoChat.fluxo){visaoChat.fluxo.getTracks().forEach(function(t){t.stop()});visaoChat.fluxo=null}
+ visaoChat.tipo='';
+ var video=document.getElementById('previaCameraChat');
+ if(video){video.srcObject=null;video.style.display='none'}
+}
+function pararCameraTelaChat(botao){pararFluxoVisao();statusVisao('Câmera/tela parada.');if(botao)aviso(botao,'Parado')}
+async function ligarCameraChat(botao){
+ try{
+  var fluxo=await navigator.mediaDevices.getUserMedia({video:{facingMode:visaoChat.lado},audio:false});
+  mostrarFluxoVisao(fluxo,'camera');
+  statusVisao('📷 Câmera ao vivo ligada. Fala no microfone ou escreve e envia: as APIs veem junto e executam.');
+ }catch(e){statusVisao('Câmera bloqueada ou indisponível. Permite a câmera pra este site no aparelho e tenta de novo.')}
+}
+async function virarCameraChat(botao){
+ visaoChat.lado=visaoChat.lado==='user'?'environment':'user';
+ if(visaoChat.tipo==='camera')await ligarCameraChat(botao);
+ else statusVisao('Próxima câmera: '+(visaoChat.lado==='user'?'frontal':'traseira')+'. Toca Câmera ao vivo.');
+}
+async function ligarTelaChat(botao){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){
+  statusVisao('Este navegador/aparelho não deixa ver a tela por aqui. No PC funciona; no celular, depende do navegador e da sua permissão.');
+  return;
+ }
+ try{
+  var fluxo=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+  mostrarFluxoVisao(fluxo,'tela');
+  statusVisao('🖥️ Tela ao vivo ligada. Fala no microfone ou escreve e envia: as APIs veem sua tela junto e executam.');
+ }catch(e){statusVisao('Tela não liberada. Só funciona com a sua permissão no aparelho.')}
+}
+function fotoDoMomento(){
+ var video=document.getElementById('previaCameraChat');
+ if(!visaoChat.fluxo||!video.videoWidth)return '';
+ var escala=Math.min(1,1280/video.videoWidth);
+ var tela=document.createElement('canvas');
+ tela.width=Math.round(video.videoWidth*escala);
+ tela.height=Math.round(video.videoHeight*escala);
+ tela.getContext('2d').drawImage(video,0,0,tela.width,tela.height);
+ return tela.toDataURL('image/jpeg',0.85);
+}
+async function chamarIAComImagem(e,prompt,dataUrl){
+ var base64=dataUrl.split(',')[1];
+ if(e.tipo==='gemini'){
+  var j=await buscarJson('https://generativelanguage.googleapis.com/v1beta/models/'+(e.modelo||PROVEDORES.gemini.modelo)+':generateContent?key='+encodeURIComponent(e.valor),
+   {method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/jpeg',data:base64}}]}]})},90);
+  return j.candidates[0].content.parts.map(function(p){return p.text||''}).join('');
+ }
+ if(e.tipo==='anthropic'){
+  var j2=await buscarJson('https://api.anthropic.com/v1/messages',
+   {method:'POST',headers:{'Content-Type':'application/json','x-api-key':e.valor,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:e.modelo||PROVEDORES.anthropic.modelo,max_tokens:8000,
+     messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:base64}},{type:'text',text:prompt}]}]})},90);
+  return j2.content.map(function(c){return c.text||''}).join('');
+ }
+ var prov=PROVEDORES[e.tipo]||{};
+ var url=e.url||prov.url;
+ if(!url)throw new Error('sem visão conhecida');
+ if(!/\/chat\/completions$/.test(url))url=url.replace(/\/$/,'')+'/chat/completions';
+ var modelo=e.modelo||prov.modelo;
+ if(e.tipo==='groq'&&!e.modelo)modelo='meta-llama/llama-4-scout-17b-16e-instruct';
+ var j3=await buscarJson(url,
+  {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+e.valor},
+   body:JSON.stringify({model:modelo,max_tokens:8000,messages:[{role:'user',content:[
+    {type:'text',text:prompt},{type:'image_url',image_url:{url:dataUrl}}]}]})},90);
+ return j3.choices[0].message.content;
+}
+function temVisao(e){return ['openai','gemini','anthropic','groq','openrouter','xai','together'].indexOf(e.tipo)>-1||!!e.url}
+async function enviarComVisao(texto){
+ var foto=fotoDoMomento();
+ if(!foto)return false;
+ var ias=cofreEntradas.filter(function(e){return ehChat(e)&&temVisao(e)});
+ historicoChat.push({quem:'eu',texto:texto+' [com foto da '+(visaoChat.tipo==='tela'?'tela':'câmera')+' ao vivo]'});
+ guardarChatTopo();
+ if(!ias.length){
+  falarNoChat('Estou vendo a '+(visaoChat.tipo==='tela'?'tela':'câmera')+' ao vivo aqui, mas nenhuma API com visão está no cofre ainda. Cola as chaves e liga todas juntas.');
+  return true;
+ }
+ statusVisao('Mandando a foto do momento pras APIs verem juntas...');
+ var prompt='Você é o motor do Renderizador do ALFA do KORVIL, em português simples e direto. '
+  +'Você está vendo a foto do momento da '+(visaoChat.tipo==='tela'?'tela do aparelho dele':'câmera dele')+' agora. '
+  +'Entenda o que ele quer, use o que você vê e execute. '
+  +'Se ele pedir criar, editar ou mudar arquivo/página, responda SOMENTE com o HTML completo final, sem explicação. '
+  +'Senão, responda normal e curto dizendo o que viu e o que fez. Nunca peça, mostre ou invente chaves/tokens.\n\n'
+  +'ELE FALOU/ESCREVEU: '+texto+'\n\nCÓDIGO ATUAL NA TELA:\n'+document.getElementById('codigo').value.slice(0,20000);
+ var resultados=await Promise.allSettled(ias.map(function(e){return chamarIAComImagem(e,prompt,foto)}));
+ var respostas=[];
+ resultados.forEach(function(r,i){if(r.status==='fulfilled'&&r.value){respostas.push({nome:ias[i].nome,texto:r.value});ias[i].status='ativa'}
+  else{ias[i].status='erro'}});
+ await salvarCofre();mostrarCofre();
+ if(!respostas.length){falarNoChat('As APIs não conseguiram ver a foto agora. Confere as chaves com visão no cofre e tenta de novo.');return true}
+ var final=respostas[0].texto;
+ if(respostas.length>1){
+  var junta='Junte as respostas abaixo numa única, a melhor, corrigindo erros. Se forem arquivo/página, responda SOMENTE com o HTML completo final. '
+   +'Senão responda normal e curto em português. Ele falou/escreveu: '+texto+'\n\n'
+   +respostas.map(function(r,i){return '--- RESPOSTA '+(i+1)+' ('+r.nome+') ---\n'+r.texto.slice(0,15000)}).join('\n\n');
+  try{final=await chamarIA(ias[resultados.findIndex(function(r){return r.status==='fulfilled'})],junta,false)}catch(e){}
+ }
+ final=limparSegredos(final);
+ var codigo=extrairCodigo(final);
+ if(codigo){
+  document.getElementById('codigo').value=codigo;renderizar();salvarCodigo();
+  var msg='Vi, executei com '+respostas.map(function(r){return r.nome}).join(' + ')+' juntas e já renderizei na tela aqui embaixo.';
+  if(/cria|criar|baixa|baixar|arquivo novo/i.test(texto)){
+   var nomeArq=(texto.match(/([\w\-]+\.html)/i)||[])[1]||'arquivo-criado.html';
+   baixar(nomeArq,codigo);msg+=' Baixei '+nomeArq+'.';
+  }
+  falarNoChat(msg);
+ }else{
+  falarNoChat(final);
+ }
+ statusVisao('👁️ As APIs viram e responderam. Câmera/tela continua ao vivo.');
+ return true;
+}
+async function apisOlhemAgora(botao){
+ if(!visaoChat.fluxo){statusVisao('Liga a câmera ou a tela primeiro.');return}
+ var campo=document.getElementById('textoChatTopo');
+ var texto=campo.value.trim()||'Olha o que está aparecendo agora e me diz o que você vê e o que dá pra fazer.';
+ campo.value='';
+ await enviarComVisao(texto);
+}
+/* Enviar do chat: com câmera/tela ligada, a foto do momento vai junto pras APIs */
+var enviarChatTopoOriginal=window.enviarChatTopo;
+window.enviarChatTopo=async function(botao){
+ var texto=document.getElementById('textoChatTopo').value.trim();
+ if(visaoChat.fluxo&&texto&&!pareceChaves(texto)){
+  document.getElementById('textoChatTopo').value='';
+  await enviarComVisao(texto);
+  return;
+ }
+ return enviarChatTopoOriginal(botao);
+};
+</script>
+
+<script>
+/* ===== Frente (ele) + traseira (fora/físico) juntas, combinadas pra precisão =====
+   Junto com tela e microfone. Só com a permissão dele no aparelho.
+   Nem todo celular deixa as duas câmeras ao mesmo tempo: se não deixar, avisa e fica uma. */
+var duasCameras={frente:null,tras:null,gravando:false,gravador:null,pedacos:[],animacao:null};
+function pararDuasCameras(){
+ ['frente','tras'].forEach(function(lado){
+  if(duasCameras[lado]){duasCameras[lado].getTracks().forEach(function(t){t.stop()});duasCameras[lado]=null}
+ });
+ var caixa=document.getElementById('duasCameras');if(caixa)caixa.style.display='none';
+ ['previaFrente','previaTras'].forEach(function(id){
+  var v=document.getElementById(id);if(v)v.srcObject=null;
+ });
+}
+async function ligarDuasCameras(botao){
+ pararDuasCameras();pararFluxoVisao();
+ statusVisao('Ligando frente e traseira juntas...');
+ var frente=null,tras=null;
+ try{frente=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false})}catch(e){}
+ try{tras=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'environment'}},audio:false})}
+ catch(e){
+  try{tras=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false})}catch(e2){}
+ }
+ if(!frente&&!tras){statusVisao('Câmeras bloqueadas ou indisponíveis. Permite a câmera pra este site no aparelho.');return}
+ duasCameras.frente=frente;duasCameras.tras=tras;
+ var vf=document.getElementById('previaFrente'),vt=document.getElementById('previaTras');
+ if(frente){vf.srcObject=frente;vf.play().catch(function(){})}
+ if(tras){vt.srcObject=tras;vt.play().catch(function(){})}
+ document.getElementById('duasCameras').style.display='flex';
+ visaoChat.fluxo=frente||tras;
+ visaoChat.tipo=(frente&&tras)?'câmera frente (ele) + traseira (fora/físico) juntas':(frente?'câmera frontal (ele)':'câmera traseira (fora/físico)');
+ if(frente&&tras){
+  statusVisao('🎥 Frente + traseira ao vivo juntas. Fala no microfone ou escreve e envia: as APIs veem as duas combinadas, com mais precisão.');
+ }else{
+  statusVisao('⚠️ Este aparelho não deixou as duas câmeras ao mesmo tempo agora. Ficou '+(frente?'a frontal (você)':'a traseira (fora)')+' ligada; usa Virar câmera pra trocar.');
+ }
+ [frente,tras].forEach(function(fluxo){
+  if(fluxo)fluxo.getVideoTracks().forEach(function(t){
+   t.addEventListener('ended',function(){statusVisao('Uma câmera desligou.')});
+  });
+ });
+}
+/* Foto do momento combinada: frente + trás (+ tela, se estiver ligada) numa imagem só pras APIs */
+var fotoDoMomentoOriginal=window.fotoDoMomento;
+window.fotoDoMomento=function(){
+ var vf=document.getElementById('previaFrente'),vt=document.getElementById('previaTras');
+ var temFrente=duasCameras.frente&&vf.videoWidth,temTras=duasCameras.tras&&vt.videoWidth;
+ if(!temFrente&&!temTras)return fotoDoMomentoOriginal();
+ var partes=[];
+ if(temFrente)partes.push({video:vf,rotulo:'FRENTE — ele'});
+ if(temTras)partes.push({video:vt,rotulo:'TRÁS — fora/físico'});
+ var larguraParte=800,alturaParte=600;
+ var tela=document.createElement('canvas');
+ tela.width=larguraParte*partes.length;tela.height=alturaParte+44;
+ var ctx=tela.getContext('2d');
+ ctx.fillStyle='#000';ctx.fillRect(0,0,tela.width,tela.height);
+ partes.forEach(function(p,i){
+  ctx.drawImage(p.video,i*larguraParte,44,larguraParte,alturaParte);
+  ctx.fillStyle='#164e63';ctx.fillRect(i*larguraParte,0,larguraParte,44);
+  ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';
+  ctx.fillText(p.rotulo,i*larguraParte+larguraParte/2,32);
+ });
+ return tela.toDataURL('image/jpeg',0.88);
+};
+/* Gravar as duas juntas num vídeo só e baixar */
+function desenharDuasNaTela(tela,ctx){
+ var vf=document.getElementById('previaFrente'),vt=document.getElementById('previaTras');
+ ctx.fillStyle='#000';ctx.fillRect(0,0,tela.width,tela.height);
+ if(vf.videoWidth)ctx.drawImage(vf,0,44,640,480);
+ if(vt.videoWidth)ctx.drawImage(vt,640,44,640,480);
+ ctx.fillStyle='#164e63';ctx.fillRect(0,0,tela.width,44);
+ ctx.fillStyle='#fff';ctx.font='bold 26px system-ui';ctx.textAlign='center';
+ ctx.fillText('FRENTE — ele',320,32);ctx.fillText('TRÁS — fora/físico',960,32);
+ if(duasCameras.gravando)duasCameras.animacao=requestAnimationFrame(function(){desenharDuasNaTela(tela,ctx)});
+}
+async function alternarGravarDuas(botao){
+ if(duasCameras.gravando){
+  duasCameras.gravando=false;
+  if(duasCameras.animacao)cancelAnimationFrame(duasCameras.animacao);
+  if(duasCameras.gravador&&duasCameras.gravador.state!=='inactive')duasCameras.gravador.stop();
+  botao.textContent='⏺️ Gravar as duas juntas';
+  return;
+ }
+ if(!duasCameras.frente&&!duasCameras.tras){statusVisao('Liga Frente + Traseira juntas primeiro.');return}
+ var tela=document.createElement('canvas');tela.width=1280;tela.height=524;
+ var ctx=tela.getContext('2d');
+ var fluxo=tela.captureStream(30);
+ /* microfone junto na gravação, se ele permitir */
+ try{
+  var audio=await navigator.mediaDevices.getUserMedia({audio:true});
+  audio.getAudioTracks().forEach(function(t){fluxo.addTrack(t)});
+ }catch(e){}
+ duasCameras.pedacos=[];
+ duasCameras.gravador=new MediaRecorder(fluxo);
+ duasCameras.gravador.ondataavailable=function(ev){if(ev.data&&ev.data.size)duasCameras.pedacos.push(ev.data)};
+ duasCameras.gravador.onstop=function(){
+  fluxo.getTracks().forEach(function(t){t.stop()});
+  baixarBlob('duas-cameras-juntas.webm',new Blob(duasCameras.pedacos,{type:'video/webm'}));
+  statusVisao('🎬 Vídeo das duas câmeras juntas baixado.');
+ };
+ duasCameras.gravando=true;
+ desenharDuasNaTela(tela,ctx);
+ duasCameras.gravador.start(250);
+ botao.textContent='⏹️ Parar gravação e baixar vídeo';
+ statusVisao('⏺️ Gravando frente + traseira juntas, com microfone se permitido.');
+}
+/* Parar câmera/tela também para as duas juntas */
+var pararCameraTelaOriginal=window.pararCameraTelaChat;
+window.pararCameraTelaChat=function(botao){
+ if(duasCameras.gravando)alternarGravarDuas(document.getElementById('botaoGravarDuas'));
+ pararDuasCameras();
+ pararCameraTelaOriginal(botao);
+};
+</script>
+
+<script>
+/* ===== PRIORIDADE: microfone ouvir, reconhecer e interpretar certinho =====
+   1) áudio limpo (sem eco/ruído, ganho automático)  2) transcrição ao vivo pt-BR
+   3) gravação conferida no Whisper  4) todas as APIs corrigem só erro de transcrição
+   5) medidor ao vivo pra ele ver que está ouvindo */
+var micPrecisao={contextoAudio:null,analisador:null,animacao:null,alternativas:[]};
+function pararMedidorMic(){
+ if(micPrecisao.animacao)cancelAnimationFrame(micPrecisao.animacao);
+ micPrecisao.animacao=null;micPrecisao.analisador=null;
+ if(micPrecisao.contextoAudio){micPrecisao.contextoAudio.close().catch(function(){});micPrecisao.contextoAudio=null}
+ var m=document.getElementById('medidorMicrofone');if(m)m.style.display='none';
+ var n=document.getElementById('nivelMicrofone');if(n)n.style.width='0%';
+}
+function ligarMedidorMic(fluxo){
+ try{
+  pararMedidorMic();
+  var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+  micPrecisao.contextoAudio=new Ctx();
+  var fonte=micPrecisao.contextoAudio.createMediaStreamSource(fluxo);
+  micPrecisao.analisador=micPrecisao.contextoAudio.createAnalyser();
+  micPrecisao.analisador.fftSize=512;
+  fonte.connect(micPrecisao.analisador);
+  document.getElementById('medidorMicrofone').style.display='block';
+  var dados=new Uint8Array(micPrecisao.analisador.fftSize);
+  var desenhar=function(){
+   if(!micChat.ativo){pararMedidorMic();return}
+   micPrecisao.analisador.getByteTimeDomainData(dados);
+   var soma=0;for(var i=0;i<dados.length;i++){var v=(dados[i]-128)/128;soma+=v*v}
+   var nivel=Math.min(100,Math.round(Math.sqrt(soma/dados.length)*320));
+   document.getElementById('nivelMicrofone').style.width=nivel+'%';
+   micPrecisao.animacao=requestAnimationFrame(desenhar);
+  };
+  desenhar();
+ }catch(e){}
+}
+async function corrigirTranscricaoComApis(texto){
+ var ias=cofreEntradas.filter(ehChat);
+ if(!ias.length||!texto.trim()||pareceChaves(texto))return texto;
+ var alternativas=micPrecisao.alternativas.length
+  ?'\nOutras leituras que o microfone ouviu: '+micPrecisao.alternativas.slice(-6).join(' | '):'';
+ var prompt='Corrija SOMENTE erros de transcrição de voz em português do Brasil. '
+  +'Mantenha as palavras, o sentido e o jeito de falar do KORVIL. Não responda, não execute, não acrescente nada. '
+  +'Nomes certos: KORVIL, K-A.I (Kai), K-B.D, K-O.R, K-ONVERSA, K-TP, K.L, S.O.K, ALFA, Ômega, Forja, Estruturário, renderizador, cofre, API, APIs. '
+  +'Responda SOMENTE com o texto corrigido, com pontuação.\n\nTEXTO TRANSCRITO: '+texto+alternativas;
+ var resultados=await Promise.allSettled(ias.map(function(e){return chamarIA(e,prompt,true)}));
+ var correcoes=[];
+ resultados.forEach(function(r){if(r.status==='fulfilled'&&r.value&&r.value.trim())correcoes.push(r.value.trim())});
+ if(!correcoes.length)return texto;
+ if(correcoes.length===1)return limparSegredos(correcoes[0]);
+ /* votação: a correção que mais se repete; empate fica a primeira */
+ var contagem={},melhor=correcoes[0],maior=0;
+ correcoes.forEach(function(c){var chave=c.toLowerCase();contagem[chave]=(contagem[chave]||0)+1;
+  if(contagem[chave]>maior){maior=contagem[chave];melhor=c}});
+ return limparSegredos(melhor);
+}
+async function corrigirTextoChatComApis(botao){
+ var campo=document.getElementById('textoChatTopo');
+ var texto=campo.value.trim();
+ if(!texto){statusMic('Fala ou escreve alguma coisa primeiro.');return}
+ aviso(botao,'Corrigindo com as APIs...');
+ var corrigido=await corrigirTranscricaoComApis(texto);
+ campo.value=corrigido;
+ statusMic(corrigido!==texto?'✨ Transcrição corrigida pelas APIs. Confere e toca Enviar.':'Transcrição já estava certinha.');
+}
+/* Parar: Whisper confere (já existia) e depois as APIs corrigem a interpretação */
+var pararMicrofoneOriginal=window.pararMicrofoneChat;
+window.pararMicrofoneChat=async function(enviarDepois){
+ await pararMicrofoneOriginal(false);
+ pararMedidorMic();
+ var campo=document.getElementById('textoChatTopo');
+ var texto=campo.value.trim();
+ if(texto&&!pareceChaves(texto)){
+  statusMic('Interpretando certinho com todas as APIs juntas...');
+  var corrigido=await corrigirTranscricaoComApis(texto);
+  if(corrigido&&corrigido!==texto)campo.value=corrigido;
+  statusMic('✅ Ouvi e interpretei: confere o texto e toca Enviar — as APIs executam.');
+ }
+ if(enviarDepois&&campo.value.trim())enviarChatTopo(document.getElementById('botaoMicrofoneChat'));
+};
+/* Ligar: áudio limpo + medidor + alternativas guardadas pra correção */
+window.alternarMicrofoneChat=async function(botao){
+ if(micChat.ativo){await pararMicrofoneChat(false);return}
+ var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Rec){statusMic('Este navegador não tem transcrição ao vivo. Usa o Chrome e permite o microfone.');return}
+ micChat.textoBase=document.getElementById('textoChatTopo').value.trim();
+ micChat.final='';micChat.pedacosAudio=[];micPrecisao.alternativas=[];
+ try{
+  micChat.fluxo=await navigator.mediaDevices.getUserMedia({audio:{
+   echoCancellation:true,noiseSuppression:true,autoGainControl:true,
+   channelCount:1,sampleRate:48000}});
+  ligarMedidorMic(micChat.fluxo);
+  if(window.MediaRecorder){
+   micChat.gravador=new MediaRecorder(micChat.fluxo);
+   micChat.gravador.ondataavailable=function(ev){if(ev.data&&ev.data.size)micChat.pedacosAudio.push(ev.data)};
+   micChat.gravador.start(250);
+  }
+ }catch(e){micChat.fluxo=null;micChat.gravador=null}
+ var rec=new Rec();
+ rec.lang='pt-BR';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=5;
+ micChat.rec=rec;micChat.ativo=true;
+ botao.classList.add('ouvindo');botao.textContent='🔴 Ouvindo... aperta pra parar';
+ statusMic('🎤 Ouvindo ao vivo — a barrinha mexe com sua voz. Fala normal, vai transcrevendo enquanto você fala.');
+ rec.onresult=function(ev){
+  var provisorio='';
+  for(var i=ev.resultIndex;i<ev.results.length;i++){
+   var melhor=ev.results[i][0];
+   for(var a=0;a<ev.results[i].length;a++){
+    if(ev.results[i][a].transcript)micPrecisao.alternativas.push(ev.results[i][a].transcript.trim());
+    if((ev.results[i][a].confidence||0)>(melhor.confidence||0))melhor=ev.results[i][a];
+   }
+   if(ev.results[i].isFinal)micChat.final=(micChat.final+' '+melhor.transcript).trim();
+   else provisorio+=melhor.transcript;
+  }
+  mostrarTranscricaoAoVivo(provisorio);
+  if(/enviar agora\s*$/i.test(micChat.final)){
+   micChat.final=micChat.final.replace(/enviar agora\s*$/i,'').trim();
+   mostrarTranscricaoAoVivo('');
+   pararMicrofoneChat(true);
+  }
+ };
+ rec.onerror=function(ev){
+  if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){
+   statusMic('Microfone bloqueado. Permite o microfone pra este site no navegador e tenta de novo.');
+   pararMicrofoneChat(false);
+  }else if(ev.error==='no-speech'){
+   statusMic('Não ouvi voz ainda. Fala mais perto do microfone, continua ouvindo...');
+  }
+ };
+ rec.onend=function(){if(micChat.ativo){try{rec.start()}catch(e){}}};
+ try{rec.start()}catch(e){
+  statusMic('Não consegui ligar o microfone. Tenta de novo.');micChat.ativo=false;pararMedidorMic();
+  botao.classList.remove('ouvindo');botao.textContent='🎤 Falar ao vivo';
+ }
+};
+</script>
+
+<script>
+/* ===== Falante: voz respondendo e conversando em tempo real =====
+   Fala a resposta do chat e o que está fazendo na hora.
+   Nunca fala por cima do microfone dele (pra não se ouvir e errar). */
+var vozChat={ligada:false,fila:[],falando:false,ultima:'',ultimoAviso:''};
+try{vozChat.ligada=localStorage.getItem('renderizador-voz-ligada')==='1'}catch(e){}
+function statusVoz(texto){var el=document.getElementById('statusVozChat');if(el)el.textContent=texto}
+function atualizarBotaoVoz(){
+ var b=document.getElementById('botaoVozChat');
+ if(b)b.textContent=vozChat.ligada?'🔊 Voz respondendo ao vivo: LIGADA':'🔊 Voz respondendo ao vivo: desligada';
+}
+function melhorVozPtBr(){
+ var vozes=(window.speechSynthesis?speechSynthesis.getVoices():[])||[];
+ var pt=vozes.filter(function(v){return /^pt[-_]BR/i.test(v.lang)});
+ var preferidas=['Google português do Brasil','Microsoft Francisca','Microsoft Antonio','Luciana','Felipe'];
+ for(var i=0;i<preferidas.length;i++){
+  var achou=pt.find(function(v){return v.name.indexOf(preferidas[i])>-1});
+  if(achou)return achou;
+ }
+ return pt[0]||vozes.find(function(v){return /^pt/i.test(v.lang)})||null;
+}
+function limparTextoPraFalar(texto){
+ return limparSegredos(String(texto||''))
+  .replace(/```[\s\S]*?```/g,' ')
+  .replace(/<[^>]+>/g,' ')
+  .replace(/https?:\/\/\S+/g,'link')
+  .replace(/[*_#>`|]/g,' ')
+  .replace(/K-A\.I/g,'Kai').replace(/K-B\.D/g,'K B D').replace(/K-O\.R/g,'K O R')
+  .replace(/K-ONVERSA/g,'Conversa').replace(/S\.O\.K/g,'Sok').replace(/K-TP/g,'K T P')
+  .replace(/K\.L/g,'K L').replace(/\s+/g,' ').trim();
+}
+function falarAgora(){
+ if(!vozChat.ligada||vozChat.falando||!vozChat.fila.length)return;
+ if(typeof micChat!=='undefined'&&micChat.ativo)return; /* espera ele terminar de falar */
+ if(!window.speechSynthesis){statusVoz('Este navegador não tem voz falada.');return}
+ var texto=vozChat.fila.shift();
+ vozChat.falando=true;
+ var fala=new SpeechSynthesisUtterance(texto);
+ fala.lang='pt-BR';fala.rate=1.05;fala.pitch=1;
+ var voz=melhorVozPtBr();if(voz)fala.voice=voz;
+ fala.onend=fala.onerror=function(){vozChat.falando=false;falarAgora()};
+ speechSynthesis.speak(fala);
+}
+function falarTexto(texto,guardarUltima){
+ if(!vozChat.ligada)return;
+ var limpo=limparTextoPraFalar(texto);
+ if(!limpo)return;
+ if(guardarUltima)vozChat.ultima=limpo;
+ /* frases curtas, uma por vez, pra conversar natural sem travar */
+ var frases=limpo.match(/[^.!?…]+[.!?…]*/g)||[limpo];
+ frases.forEach(function(f){f=f.trim();if(f)vozChat.fila.push(f.slice(0,280))});
+ falarAgora();
+}
+function alternarVozChat(botao){
+ vozChat.ligada=!vozChat.ligada;
+ try{localStorage.setItem('renderizador-voz-ligada',vozChat.ligada?'1':'0')}catch(e){}
+ atualizarBotaoVoz();
+ if(vozChat.ligada){
+  statusVoz('🔊 Voz ligada: respondo falando e conto o que estou fazendo na hora.');
+  falarTexto('Pronto, KORVIL. Voz ligada. Pode falar comigo que eu respondo conversando, em tempo real.',false);
+ }else{
+  pararVozChat(null);statusVoz('Voz desligada. Respondo só em texto.');
+ }
+}
+function pararVozChat(botao){
+ vozChat.fila=[];vozChat.falando=false;
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ if(botao)aviso(botao,'Voz parada');
+}
+function ouvirUltimaResposta(botao){
+ if(!vozChat.ultima){statusVoz('Ainda não tem resposta pra ouvir.');return}
+ var estavaLigada=vozChat.ligada;vozChat.ligada=true;
+ falarTexto(vozChat.ultima,false);
+ vozChat.ligada=estavaLigada;
+}
+/* Toda resposta do chat sai em texto e em voz ao mesmo tempo */
+var falarNoChatOriginal=window.falarNoChat;
+window.falarNoChat=function(texto){
+ falarNoChatOriginal(texto);
+ falarTexto(texto,true);
+};
+/* Conta o que está fazendo na hora, sem repetir o mesmo aviso */
+function narrarAviso(texto){
+ if(!vozChat.ligada||!texto)return;
+ var limpo=limparTextoPraFalar(texto);
+ if(!limpo||limpo===vozChat.ultimoAviso)return;
+ if(/ouvindo|transcrevendo|barrinha/i.test(limpo))return;
+ vozChat.ultimoAviso=limpo;
+ falarTexto(limpo,false);
+}
+['statusMic','statusVisao','statusSalvar'].forEach(function(nome){
+ var original=window[nome];
+ if(typeof original==='function'){
+  window[nome]=function(texto){original(texto);narrarAviso(texto)};
+ }
+});
+/* Apertou o microfone: a voz cala na hora pra ouvir ele certinho */
+var alternarMicrofoneAnterior=window.alternarMicrofoneChat;
+window.alternarMicrofoneChat=async function(botao){
+ if(!micChat.ativo)pararVozChat(null);
+ await alternarMicrofoneAnterior(botao);
+ if(!micChat.ativo)falarAgora(); /* terminou de falar: solta a voz guardada */
+};
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
+atualizarBotaoVoz();
+if(vozChat.ligada)statusVoz('🔊 Voz respondendo ao vivo: LIGADA. Toca em qualquer botão pra liberar o som do navegador.');
+</script>
 </body></html>
