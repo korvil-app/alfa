@@ -1,0 +1,112 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estruturário KORVIL — com Biblioteca ilustrativa</title><style>body{margin:0;background:#040814;color:#eef4ff;font-family:Arial,sans-serif}main{max-width:900px;margin:auto;padding:76px 18px 40px}h1{color:#f5c542}h2{color:#00e5ff}a{color:#00e5ff}.card{background:#0a1230;border:1px solid #1e3a8a;border-left:4px solid #f5c542;border-radius:14px;padding:16px;margin:12px 0}.link{display:block;background:#0a1230;border:1px solid #1e3a8a;border-radius:12px;padding:14px;margin:9px 0;text-decoration:none;color:#fff}.link small{color:#f5c542}pre{background:#02040d;border:1px solid #333;border-radius:12px;padding:14px;overflow:auto;color:#7CFC98}.top{position:fixed;top:0;left:0;right:0;background:#040814ee;border-bottom:2px solid #f5c542;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:9}.btn{background:#12245e;color:#fff;border:1px solid #00e5ff;border-radius:10px;padding:10px 14px;cursor:pointer}
+#menu{position:fixed;top:58px;right:14px;background:#0a1230;border:1px solid #f5c542;border-radius:14px;padding:12px;z-index:20;display:none;min-width:220px}
+#menu button{display:block;width:100%;margin:6px 0;text-align:left}
+.hidden{display:none} .path{color:#9db8ff;font-size:14px}
+</style></head><body>
+<div class="top"><b>📖 ESTRUTURÁRIO KORVIL</b><button class="btn" id="menuBtn" aria-label="Abrir menu">☰ Menu</button></div>
+<nav id="menu">
+<button class="btn" onclick="show('estruturario')">📖 Estruturário</button>
+<button class="btn" onclick="show('biblioteca');renderBibHome()">📚 Biblioteca</button>
+<button class="btn" onclick="downloadFile()">⬇ Baixar arquivo completo</button>
+<button class="btn" onclick="copyCode()">📋 Copiar código completo</button>
+</nav>
+<main>
+<section id="estruturario">
+<h1>ESTRUTURÁRIO KORVIL</h1>
+<p><i>Versão 0.1 — criado em 12/12/2026, por KORVIL, o criador.</i></p>
+<div class="card"><h2>O que é o Estruturário</h2><p><b>Estruturário</b> é uma palavra nova, criada por KORVIL: <i>estrutura</i> + <i>inventário</i> + <i>-ário</i> (o lugar onde se guarda, como em dicionário). Ela não existe em nenhum dicionário — nasceu aqui.</p><p>O Estruturário é o dicionário de todo o mundo KORVIL: o registro vivo de cada criação, com nome, forma, função, regras e estado. É como um grimório, mas de coisas reais: serve primeiro ao criador, para ele ter lógica e seguir as regras ao criar o mundo inteiro. Depois, pode vir a servir também às pessoas e aos clientes.</p></div>
+<div class="card"><h2>Regras de criação</h2><ol><li><b>Tudo único, tudo novo.</b> Nenhum nome é copiado de outro lugar.</li><li><b>Realista e inovador, sem ser ficção.</b></li><li><b>Cada nome tem raiz real:</b> nome único + origem real + função + estado.</li><li><b>Estado honesto.</b> Só é real e funcionando o que foi testado.</li><li><b>Letra por letra.</b> Nome, acento e pontuação exatos.</li><li><b>Nada se apaga, só se acrescenta e se organiza.</b></li><li><b>Alfa é a fonte.</b> Tudo volta organizado para o Alfa.</li></ol></div>
+<div class="card"><h2>Vocabulário próprio</h2><p><b>Criado</b> — forma de IA criada por KORVIL, com nome, forma e função próprias. Exemplo: o Kai é um Criado em forma de corvo cibernético.</p><p><b>Estruturário</b> — este registro: o dicionário de todo o mundo KORVIL.</p><p><b>Comando</b> — palavra ou gesto que faz uma criação agir. Não é feitiço; é instrução real.</p><p><b>Forma</b> — o desenho de uma criação. <b>Estado</b> — em que ponto ela está, da ideia até o físico.</p></div>
+<div class="card"><h2>Estados de uma criação</h2><ol><li>Ideia registrada</li><li>Virtual em construção</li><li>Virtual funcionando</li><li>Integrado no S.O.K.</li><li>Físico</li></ol></div>
+<div class="card"><h2>Registro das criações</h2>
+<p><b>Trindade:</b> K-A.I / Kai — Arquiteto, corvo cibernético. K-B.D / KBD — Engenheiro, lógica e dados. K-O.R / Core — Construtor, tudo que é visual.</p>
+<p><b>Estrutura:</b> Alfa — fonte e backup. S.O.K. — Sistema Operacional KORVIL. Forja — máquina geradora. Ômega — conclusão final.</p>
+<p><b>Setores:</b> SISTEMA K — serviços e tecnologias. K-TP — Treinamento Personalizado, nunca ignora dor. K-AFORTUNADO — empreendedorismo e finanças, nunca inventa números. K-ALMA — saúde e beleza, nunca diagnostica.</p>
+<p><b>Novas criações:</b> K.L — KORVIL Loja. K-OMFOME — comida e delivery. K-ONVERSA — conversa e mensagens. K-EDITOR — edição de imagem e vídeo.</p>
+<p>Total registrado no original: <b>15 IAs</b>. Atualização posterior: <b>K-LONE</b>, a 16ª IA, clonadora e recriadora sem plágio.</p></div>
+<div class="card"><h2>Próximos materiais</h2><ol><li>Definir a forma de cada Criado “a definir”.</li><li>Registrar significado e origem de cada nome.</li><li>Criar comandos de voz e gesto de cada IA.</li><li>Registrar cada ferramenta e sistema.</li><li>Decidir o que um dia será mostrado aos clientes.</li></ol>
+<p>👉 Toque em <b>☰ Menu</b>, no canto superior direito, e depois em <b>📚 Biblioteca</b> para ver a ilustração completa do fluxo.</p></div>
+</section>
+<section id="biblioteca" class="hidden"><div id="bibApp"></div></section>
+</main>
+<script>
+const CATS = [["01-ias", "Todas as IAs", ["Kai", "K-B.D", "K-O.R", "K-ONVERSA", "K-EDITOR", "K-LONE", "Setores: K-ALMA, K-AFORTUNADO, K-TP e SISTEMA K", "Estrutura: Alfa, Ômega, S.O.K. e Forja", "Extensões: K.L Loja e K-OMFOME", "Combinações entre IAs"]], ["02-setores", "Setores", ["K-ALMA — saúde e beleza", "K-AFORTUNADO — empreendedorismo e finanças", "K-TP — Treinamento Personalizado", "SISTEMA K — serviços e tecnologias", "Projeto Transformação", "Desenvolvimento Humano", "Cursos", "Negócios", "Atendimento ao cliente", "Regras dos setores"]], ["03-servicos", "Serviços", ["Treino personalizado", "Saúde e beleza", "Finanças e negócios", "Documentos e serviços", "Tecnologia e sistemas", "Consultorias", "Cursos e formação", "Loja e produtos", "Comida e delivery", "Suporte e atendimento"]], ["04-extensoes", "Extensões", ["K.L KORVIL Loja", "K-OMFOME", "Produtos oficiais", "Comissão e dropshipping", "Checkout", "Delivery", "Catálogo", "Promoções", "Fornecedores", "Regras das extensões"]], ["05-projetos", "Projetos", ["Projeto Transformação", "Central KORVIL", "KORVIL APP", "Estruturário", "Mundo KORVIL", "Prompt Master Universal", "Forja", "Câmeras de casa", "Controlador universal", "Novos projetos"]], ["06-codigos-comandos", "Códigos, comandos e prompts", ["Prompt Mestre Universal", "Comandos de voz", "Comandos combinados", "Códigos do Kai", "Códigos do K-B.D", "Códigos do K-LONE", "Códigos da K-ONVERSA", "Automações do S.O.K.", "Linguagem K-O.D", "Regras de código"]], ["07-cursos-conteudos", "Cursos e conteúdos", ["Desenvolvimento Humano", "Treino e fitness", "Saúde e bem-estar", "Finanças", "Negócios", "Tecnologia", "Profissões", "Estudos antigos", "Estudos novos", "Biblioteca de conteúdos"]], ["08-loja-comida", "Loja e comida", ["K.L — vitrine", "K.L — produtos", "K.L — checkout", "K-OMFOME — restaurantes", "K-OMFOME — cardápios", "K-OMFOME — delivery", "Produtos oficiais KORVIL", "Promoções", "Pedidos", "Regras de venda"]], ["09-sistema-automacoes", "Sistema e automações", ["Alfa — fonte", "Ômega — conclusão", "S.O.K. — sistema operacional", "Forja — construção", "Pesquisa rápida combinada", "Biblioteca de links", "Automações", "Aparelhos e controladores", "Câmeras", "Atualizações do ecossistema"]], ["10-biblioteca-geral", "Biblioteca geral", ["Profissões", "Serviços gerais", "Saúde", "Dinheiro", "Tecnologia", "Educação", "Esporte", "Beleza", "Comida", "Assuntos gerais"]]];
+const TYPES = ["CONTEÚDO","CÓDIGO","MAIS 10 LINKS","PÁGINA RENDERIZADA"];
+const app = document.getElementById('bibApp');
+document.getElementById('menuBtn').onclick = () => { const m=document.getElementById('menu'); m.style.display = m.style.display==='block' ? 'none' : 'block'; };
+function show(id){ document.getElementById('estruturario').classList.toggle('hidden', id!=='estruturario'); document.getElementById('biblioteca').classList.toggle('hidden', id!=='biblioteca'); document.getElementById('menu').style.display='none'; window.scrollTo(0,0); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function head(path,title){ return '<p class="path">'+esc(path)+'</p><h1>'+esc(title)+'</h1>'; }
+function renderBibHome(){
+  app.innerHTML = head('alfa/estruturario/biblioteca/index.html','📚 Biblioteca KORVIL') +
+  '<p>Ilustração completa do fluxo, sem mexer em repositório nenhum. 10 arquivos, cada um com 10 links.</p>' +
+  CATS.map((c,i)=>'<a class="link" href="#" onclick="renderCat('+i+');return false">'+(i+1)+'. '+esc(c[1])+' <small>[MAIS 10 LINKS]</small></a>').join('') +
+  '<a class="link" href="#" onclick="show(\'estruturario\');return false">← Voltar ao Estruturário</a>';
+  window.scrollTo(0,0);
+}
+function renderCat(i){
+  const c = CATS[i];
+  app.innerHTML = head('alfa/estruturario/biblioteca/'+c[0]+'.html', c[1]) +
+  c[2].map((item,j)=>'<a class="link" href="#" onclick="renderItem('+i+','+j+');return false">'+(j+1)+'. '+esc(item)+' <small>['+TYPES[(i+j)%4]+']</small></a>').join('') +
+  '<a class="link" href="#" onclick="renderBibHome();return false">← Biblioteca</a>';
+  window.scrollTo(0,0);
+}
+function renderItem(i,j){
+  const c=CATS[i], item=c[2][j], type=TYPES[(i+j)%4];
+  if(item==='Kai'){ renderKai(); return; }
+  let body='';
+  if(type==='CÓDIGO') body='<p>Arquivo só de código/comando, no repositório da IA dona na versão real.</p><pre>// comando ilustrativo\nkorvil.executar({ assunto: "'+esc(item)+'", ia: "dona-do-nicho" });</pre>';
+  else if(type==='PÁGINA RENDERIZADA') body='<div class="card"><h2>Página renderizada real (ilustração)</h2><p>Aqui abre a página pronta, igual à que a pessoa vê no app, sem mostrar código.</p><button class="btn">Entrar</button></div>';
+  else if(type==='MAIS 10 LINKS') body=Array.from({length:10},(_,k)=>'<a class="link" href="#" onclick="renderSub('+i+','+j+','+k+');return false">'+(k+1)+'. '+esc(item)+' — parte '+(k+1)+' <small>[CONTEÚDO]</small></a>').join('');
+  else body='<div class="card"><p>Arquivo só de texto/conteúdo: explicação curta e oficial, com fonte e data quando for pesquisa importante.</p></div>';
+  app.innerHTML = head('repositório da IA dona/biblioteca/'+c[0]+'.html#item-'+(j+1), item) + body +
+  '<div class="card"><b>Relacionados:</b><br><a href="#" onclick="renderCat('+i+');return false">← '+esc(c[1])+'</a> · <a href="#" onclick="renderBibHome();return false">Biblioteca</a></div>';
+  window.scrollTo(0,0);
+}
+function renderSub(i,j,k){
+  const item=CATS[i][2][j]+' — parte '+(k+1);
+  app.innerHTML = head('biblioteca/'+CATS[i][0]+'.html#parte-'+(k+1), item) +
+  '<div class="card"><p>Conteúdo desta parte. Na versão real, texto, código ou página renderizada moram só no repositório da IA dona; aqui é só o link/âncora.</p></div>' +
+  '<a class="link" href="#" onclick="renderItem('+i+','+j+');return false">← Voltar</a>';
+  window.scrollTo(0,0);
+}
+function renderKai(){
+  const items=[['Sobre o Kai','CONTEÚDO',"renderKaiPage('sobre')"],['Funções do Kai','MAIS 10 LINKS',"renderKaiList('Funções do Kai')"],['Prompts do Kai','MAIS 10 LINKS','renderPrompts()'],['Códigos do Kai','CÓDIGO',"renderKaiPage('codigo')"],['Comandos do Kai','CÓDIGO',"renderKaiPage('comandos')"],['Conteúdos do Kai','CONTEÚDO',"renderKaiPage('conteudos')"],['Projetos do Kai','MAIS 10 LINKS',"renderKaiList('Projetos do Kai')"],['Kai + outras IAs','OUTRO REPOSITÓRIO',"renderKaiList('Kai + outras IAs')"],['Página renderizada do Kai','PÁGINA RENDERIZADA',"renderKaiPage('pagina')"],['Voltar ao KORVIL','BIBLIOTECA','renderBibHome()']];
+  app.innerHTML = head('repositório kai/biblioteca/index.html','Kai') +
+  items.map((x,i)=>'<a class="link" href="#" onclick="'+x[2]+';return false">'+(i+1)+'. '+x[0]+' <small>['+x[1]+']</small></a>').join('');
+  window.scrollTo(0,0);
+}
+function renderKaiList(title){
+  app.innerHTML = head('kai/biblioteca/',title) + Array.from({length:10},(_,k)=>'<a class="link" href="#" onclick="renderKai();return false">'+(k+1)+'. '+esc(title)+' — parte '+(k+1)+' <small>[LINK]</small></a>').join('') +
+  '<a class="link" href="#" onclick="renderKai();return false">← Kai</a>'; window.scrollTo(0,0);
+}
+function renderPrompts(){
+  const p=['Prompt Mestre Universal','Prompt de criação','Prompt de estudo','Prompt de código','Prompt de negócio','Prompt de treino','Prompt de conteúdo','Prompt de pesquisa','Prompt de automação','Prompt de revisão'];
+  app.innerHTML = head('kai/biblioteca/prompts.html','Prompts do Kai') + p.map((x,i)=>'<a class="link" href="#" onclick="renderPrompt(\''+x+'\');return false">'+(i+1)+'. '+x+' <small>[CONTEÚDO]</small></a>').join('') +
+  '<a class="link" href="#" onclick="renderKai();return false">← Kai</a>'; window.scrollTo(0,0);
+}
+function renderPrompt(name){
+  app.innerHTML = head('kai/biblioteca/prompts.html#'+name.toLowerCase().replaceAll(' ','-'), name) +
+  '<div class="card"><p>Arquivo só de texto: aqui fica o prompt completo e oficial, igual ao original, com links relacionados no final.</p></div>' +
+  '<div class="card"><a href="#" onclick="renderPrompts();return false">← Prompts</a> · <a href="#" onclick="renderKaiPage(\'codigo\');return false">Códigos do Kai</a> · <a href="#" onclick="renderBibHome();return false">Biblioteca</a></div>';
+  window.scrollTo(0,0);
+}
+function renderKaiPage(kind){
+  const pages={
+    sobre:['Sobre o Kai','<div class="card"><p>Arquiteto. Forma: corvo cibernético. Função: ideias, conversa, assistência inteligente e unir todas as IAs.</p></div>'],
+    codigo:['Códigos do Kai','<p>Arquivo só de código.</p><pre>// Kai chama a IA dona, sem duplicar função\nkorvil.chamar({ ia: "kbd", comando: "pesquisar", assunto });</pre>'],
+    comandos:['Comandos do Kai','<pre>comando: pesquisar-combinado\nfluxo: K-B.D pesquisa → K-LONE extrai → Kai resume → K-ONVERSA fala</pre>'],
+    conteudos:['Conteúdos do Kai','<div class="card"><p>Arquivo só de texto/conteúdo do Kai.</p></div>'],
+    pagina:['Página renderizada do Kai','<div class="card"><h2>⚡ Kai</h2><p>Assim a pessoa vê a página pronta, renderizada, sem código aparecendo.</p><button class="btn">Conversar</button></div>']
+  };
+  const p=pages[kind];
+  app.innerHTML=head('kai/biblioteca/'+kind+'.html',p[0])+p[1]+'<a class="link" href="#" onclick="renderKai();return false">← Kai</a>';
+  window.scrollTo(0,0);
+}
+function downloadFile(){
+  const blob=new Blob(['<!doctype html>\n'+document.documentElement.outerHTML],{type:'text/html'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='estruturario-korvil-com-biblioteca.html'; a.click();
+}
+async function copyCode(){ try{ await navigator.clipboard.writeText('<!doctype html>\n'+document.documentElement.outerHTML); alert('Código completo copiado.'); }catch(e){ alert('Não consegui copiar neste aparelho. Use Baixar arquivo completo.'); } }
+</script></body></html>

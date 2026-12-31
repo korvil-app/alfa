@@ -1,0 +1,47 @@
+{
+ "cerebro_classificacao_5_ciclos": [
+  0.975,
+  0.97,
+  0.935,
+  0.985,
+  0.975
+ ],
+ "memoria_recall_at_5": 1.0,
+ "exercicio_memoria_conceitos_27": "27/27",
+ "calculo": "5/5 conferidas; combinacoes pares+trios=3276",
+ "conhecimento_conceitos": {
+  "quem cuida de voz e conversa": "konversa",
+  "camera scanner olhos": "kor",
+  "prompt cria prompts": "genesis",
+  "cofre senha seguranca alerta": "armageddon",
+  "clonar copia clones": "klone",
+  "treinamento de tudo treina": "ktp",
+  "cerebro memoria cabeca": "alfa",
+  "loja vendas armadura": "kloja",
+  "comida delivery nutricao": "komfome",
+  "acelerar pernas movimentar": "apocalipse"
+ },
+ "conhecimento_acerto": "10/10",
+ "aprendizado_correcao": {
+  "antes": "korvil-app",
+  "depois": "alfa"
+ },
+ "pensamento_fora_da_logica": {
+  "dona": "keditor",
+  "confianca": 0.0,
+  "fora_da_logica": true
+ },
+ "todas_todas_funcoes": {
+  "ias": 27,
+  "funcoes_por_ia": 12,
+  "execucoes": 324,
+  "combinacoes_pares_trios": 3276
+ },
+ "ktp_10_rodadas": {
+  "nivel_medio_antes": 1.496,
+  "nivel_medio_depois": 1.596,
+  "meta": "nota 50"
+ },
+ "tempo_s": 3.72,
+ "nivel_real": "peso de memória/classificador + treinos executados aqui; treino neural LoRA ainda precisa GPU/PC e pesos base no aparelho"
+}

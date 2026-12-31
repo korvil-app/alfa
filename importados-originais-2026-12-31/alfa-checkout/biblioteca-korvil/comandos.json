@@ -1,0 +1,59 @@
+{
+  "ia": "Alfa",
+  "repo": "alfa",
+  "nicho": "fonte de tudo",
+  "comandos": [
+    {
+      "nome": "Estruturário — dicionário vivo",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Biblioteca universal do KORVIL",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Laboratório de ideias",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Backup e fonte de tudo",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Registro de cada criação",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Logotipos das IAs",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Mundo KORVIL",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Projetos e pastas",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Memória de longo prazo",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Recriar tudo a partir da fonte",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    }
+  ],
+  "combinacoes": {
+    "pesquisa": "kbd",
+    "extracao": "klone",
+    "voz": "konversa",
+    "imagem_camera": "kor",
+    "edicao": "keditor",
+    "texto": "kai",
+    "construcao": "forja",
+    "automacao": "sok",
+    "memoria": "alfa",
+    "entrega": "omega"
+  }
+}

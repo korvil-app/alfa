@@ -1,0 +1,12 @@
+# Pronto para ativar no GitHub Actions (GPU/PC) — nao ativado aqui
+name: treino-alfa-lora
+on: workflow_dispatch
+jobs:
+  treino:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r funcionamento-real/fluxo-pesos/requirements-treino.txt
+      - run: python funcionamento-real/fluxo-pesos/treino-lora.py --dados treino-alfa-v2.jsonl
