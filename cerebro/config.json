@@ -1,0 +1,11 @@
+{
+ "ia": "alfa",
+ "funcao": "cerebro",
+ "versao": "v2-frente1-2026-12-31",
+ "base_codigo_aberto": "Transformers.js (Hugging Face, Apache-2.0) e WebLLM (MLC, Apache-2.0)",
+ "cdn_oficial": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3",
+ "offline_principal": "responder extrativo sobre documentos dados, resumo extrativo e classificacao por palavras — sem modelo, sem API",
+ "exige_download": "Biblioteca: download do CDN na 1a vez (internet). Modelo: pesos baixados do Hugging Face na 1a vez, tamanho conforme o modelo escolhido (de dezenas de MB a GBs); WebLLM exige ainda WebGPU e modelo de GBs. Depois, cache do navegador. Sem esse download NAO ha geracao por modelo — so o offline abaixo.",
+ "teste": "node teste-offline.mjs",
+ "api": "so agrega; nenhuma chave neste pacote"
+}
