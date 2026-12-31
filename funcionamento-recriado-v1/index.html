@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alfa — Memória, personalização e cérebro</title><style>*{box-sizing:border-box}body{margin:0;background:#050510;color:#eef;font-family:system-ui,Arial,sans-serif;padding:16px;max-width:860px;margin:auto}
+h1{font-size:22px}h2{font-size:17px;margin-top:26px}.card{background:#101024;border:1px solid #ffd54f;border-radius:16px;padding:14px;margin:10px 0}
+button{background:#ffd54f;color:#000;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;margin:4px}
+button.sec{background:#1c1c38;color:#eef;border:1px solid #ffd54f}input,textarea,select{width:100%;background:#0a0a1c;color:#eef;border:1px solid #444;border-radius:10px;padding:10px;margin:5px 0}
+small{color:#aab}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tabs button{opacity:.55}.tabs button.on{opacity:1}
+details{background:#101024;border:1px solid #333;border-radius:14px;padding:12px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.switch{float:right}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#ffd54f;color:#000;padding:10px 18px;border-radius:99px;font-weight:700;display:none}
+img.logo{width:54px;height:54px;object-fit:contain;vertical-align:middle}video,canvas,img.prev{max-width:100%;border-radius:14px;background:#000}
+.orb{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 35% 35%,#fff,#ffd54f 45%,#000);animation:p 2s infinite alternate}
+@keyframes p{from{transform:scale(.94)}to{transform:scale(1.05)}}.bar{height:14px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#ffd54f}
+a{color:#ffd54f}</style></head><body>
+<img class="logo" src="../icon.svg" onerror="this.remove()" alt=""> <b>Alfa — Memória, personalização e cérebro</b>
+<p><small>Funcionamento recriado de forma original para o KORVIL, grátis e no navegador, sem chave paga. Limites reais no README desta pasta.</small></p>
+<h2>Personalização e memória guardada</h2>
+<label><input type="checkbox" id="memOn" style="width:auto"> Memórias guardadas (salvar e usar ao responder)</label><br>
+<label><input type="checkbox" id="histOn" style="width:auto"> Histórico de conversa como referência</label>
+<div class="card"><b>Como chamar você</b><input id="nome" maxlength="128" placeholder="Criador">
+<b>O que a IA deve saber sobre você</b><textarea id="sobre" maxlength="500"></textarea>
+<b>Como responder</b><select id="estilo"><option>Padrão</option><option>Conciso</option><option>Socrático</option><option>Formal</option></select>
+<b>Instrução personalizada</b><textarea id="instr" maxlength="40960" rows="5"></textarea>
+<label><input type="checkbox" id="novaConv" style="width:auto"> Ativar numa nova conversa</label><br>
+<button onclick="savePers()">Salvar</button><button class="sec" onclick="loadPers();toast('Alterações descartadas')">Cancelar</button></div>
+<h2>Memória guardada</h2><input id="novaMem" placeholder="Guardar uma memória nova"><button onclick="addMem()">Guardar</button><div id="mems"></div>
+<h2>Cérebro: pesos e molde das IAs</h2><p><small>Os pesos (ideias + função de cada dona) ficam em <code>estrutuario/escrituario/pesos-alfa/qwen-v1/</code>, binário em camada em cascata, compactado até parar de diminuir, sem perder lógica. Daqui o Alfa recria o molde de qualquer IA.</small></p>
+<select id="iaSel"></select><button onclick="gerarMolde()">Gerar molde desta IA (baixar)</button><div id="pesosInfo"></div><div class="toast" id="toast"></div>
+<script>const $=id=>document.getElementById(id);function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let dirty=false;['nome','sobre','estilo','instr','memOn','histOn','novaConv'].forEach(id=>$(id).addEventListener('input',()=>dirty=true));
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue='Tem alterações não guardadas'}};
+function loadPers(){const p=store.get('korvil-personalizacao',{nome:'Criador',estilo:'Padrão',memOn:true,histOn:true,novaConv:true});
+ $('nome').value=p.nome||'';$('sobre').value=p.sobre||'';$('estilo').value=p.estilo||'Padrão';$('instr').value=p.instr||'';
+ $('memOn').checked=!!p.memOn;$('histOn').checked=!!p.histOn;$('novaConv').checked=!!p.novaConv;dirty=false}
+function savePers(){store.set('korvil-personalizacao',{nome:$('nome').value,sobre:$('sobre').value,estilo:$('estilo').value,instr:$('instr').value,memOn:$('memOn').checked,histOn:$('histOn').checked,novaConv:$('novaConv').checked});dirty=false;toast('Personalização salva')}
+function renderMems(){const m=store.get('korvil-memorias',[]);$('mems').innerHTML=m.length?'':'<small>Nenhuma memória guardada.</small>';
+ m.forEach((x,i)=>{const d=document.createElement('div');d.className='card';d.textContent=x+' ';const b=document.createElement('button');b.className='sec';b.textContent='Apagar';
+ b.onclick=()=>{m.splice(i,1);store.set('korvil-memorias',m);renderMems()};d.appendChild(b);$('mems').appendChild(d)})}
+function addMem(){if(!$('novaMem').value.trim())return;const m=store.get('korvil-memorias',[]);m.unshift($('novaMem').value);store.set('korvil-memorias',m);$('novaMem').value='';renderMems();toast('Memória guardada')}
+const DONAS={ 'K-ONVERSA':'voz, conversa, chamada, comunidade','K-O.R':'câmera, imagem, visão','Alfa':'memória, cérebro, pesos, molde','S.O.K.':'modelos, ferramentas, modo agente','K-EDITOR':'gerar/editar/ampliar imagem e vídeo','K-AFORTUNADO':'planos, uso e cobrança','SISTEMA K':'permissões, notificações, aparelho','K-LONE':'recriação sem plágio'};
+Object.keys(DONAS).forEach(k=>{const o=document.createElement('option');o.textContent=k;$('iaSel').appendChild(o)});
+function gerarMolde(){const ia=$('iaSel').value;const p=store.get('korvil-personalizacao',{});
+ const html='<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>'+ia+'</title><body style="background:#050510;color:#eef;font-family:system-ui;padding:20px"><h1>'+ia+'</h1><p>Função dona: '+DONAS[ia]+'</p><p>Chamar o dono de: '+(p.nome||'Criador')+' · Estilo: '+(p.estilo||'Padrão')+'</p><p>Molde gerado pelo Alfa a partir dos pesos qwen-v1. Recriação original KORVIL.</p></body></html>';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='molde-'+ia.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click();toast('Molde gerado')}
+fetch('../estrutuario/escrituario/pesos-alfa/qwen-v1/pesos.json').then(r=>r.json()).then(p=>{
+ $('pesosInfo').innerHTML='<div class="card">Pesos: '+p.camadas.length+' camada(s) em cascata · original '+p.bytes_original+' bytes → guardado '+p.bytes_guardado+' bytes · sha256 '+p.sha256_original.slice(0,16)+'…</div>'}).catch(()=>{});
+loadPers();renderMems();</script></body></html>

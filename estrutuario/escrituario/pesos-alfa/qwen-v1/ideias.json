@@ -1,0 +1,79 @@
+{
+ "origem": "gravacoes do Criador 2026-12-31, recriacao original sem plagio, sem apagar credito",
+ "funcoes_por_dona": {
+  "K-ONVERSA": [
+   "vozes feminino/masculino/minha",
+   "design de voz",
+   "clonar voz",
+   "chamada de voz",
+   "comunidade de criacoes",
+   "conversa"
+  ],
+  "K-O.R": [
+   "camera",
+   "visao",
+   "foto",
+   "leitura de codigo",
+   "ampliacao local"
+  ],
+  "Alfa": [
+   "memoria guardada",
+   "personalizacao",
+   "cerebro",
+   "pesos em cascata",
+   "molde das IAs"
+  ],
+  "S.O.K.": [
+   "modelos por funcao",
+   "modelo padrao mais recente",
+   "ferramentas liga-desliga",
+   "modo agente padrao/avancado",
+   "projeto/plugin/skill",
+   "configuracoes",
+   "sobre/contrato/uso/privacidade"
+  ],
+  "K-EDITOR": [
+   "gerar imagem",
+   "editar imagem",
+   "ampliar imagem",
+   "gerar video",
+   "resolucao/proporcao/duracao",
+   "custo antes de gerar"
+  ],
+  "K-AFORTUNADO": [
+   "planos Lite/Plus/Pro",
+   "uso semanal com barra e %",
+   "historico de uso",
+   "renovacao"
+  ],
+  "SISTEMA K": [
+   "permissoes",
+   "notificacoes por canal",
+   "tema/idioma",
+   "feedback tatil",
+   "conta/perfil"
+  ],
+  "K-LONE": [
+   "registro de recriacao sem plagio",
+   "mapa funcao-dona-repo"
+  ]
+ },
+ "ferramentas": [
+  "extracao de pagina web",
+  "pesquisa por imagens",
+  "pesquisa na web com fontes",
+  "geracao de imagens",
+  "interpretador de codigo",
+  "recuperar memorias historicas",
+  "edicao de imagens",
+  "atualizar memoria",
+  "ampliacao local da imagem"
+ ],
+ "estilos": [
+  "Padrao",
+  "Conciso",
+  "Socratico",
+  "Formal"
+ ],
+ "regra": "cada funcao so na dona; as outras ligam; so adicionar, nunca apagar nem duplicar"
+}

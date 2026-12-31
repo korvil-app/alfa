@@ -1,0 +1,14 @@
+{
+ "formato": "json -> gzip+b64 em cascata ate parar de diminuir (menor camada, sem perder logica)",
+ "camadas": [
+  {
+   "bytes_antes": 1442,
+   "bytes_depois": 1016
+  }
+ ],
+ "bytes_original": 1442,
+ "bytes_guardado": 1016,
+ "sha256_original": "0a75f8ecad50127645543bbe61cb9b5f1a852e68079e4335a7c3c60a8b597596",
+ "arquivo": "pesos.b64",
+ "decodificar": "repetir len(camadas) vezes: base64-decode + gunzip; conferir sha256"
+}
